@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { DrawnRing } from "@/components/ui/drawn-ring";
 import { LogoMark } from "@/components/ui/logo";
 import { Display, Lead } from "@/components/ui/typography";
 
@@ -10,6 +11,12 @@ export function Hero() {
       <div
         aria-hidden
         className="animate-glow-drift pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-beige/5 blur-3xl"
+      />
+      {/* Oversized Loop ring drawing itself on behind the headline. */}
+      <DrawnRing
+        delay={0.4}
+        strokeWidth={6}
+        className="pointer-events-none absolute top-1/2 left-1/2 h-136 w-136 -translate-x-1/2 -translate-y-1/2 text-beige/5"
       />
       <Container className="relative py-28 sm:py-36">
         <div className="mx-auto max-w-3xl text-center">
