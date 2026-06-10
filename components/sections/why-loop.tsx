@@ -31,11 +31,11 @@ export function WhyLoop() {
 
       <Reveal className="mt-14 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2">
         {reasons.map((reason) => (
-          <div key={reason.title} className="bg-black p-7 sm:p-8">
+          <div key={reason.title} className="bg-background p-7 sm:p-8">
             <h3 className="text-lg font-semibold tracking-tight">
               {reason.title}
             </h3>
-            <p className="mt-2 text-pretty text-beige/70">{reason.body}</p>
+            <p className="mt-2 text-pretty text-foreground/70">{reason.body}</p>
           </div>
         ))}
       </Reveal>

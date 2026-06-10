@@ -27,7 +27,7 @@ export function ScrollProgress() {
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       style={{ opacity, pointerEvents }}
-      className="fixed right-5 bottom-5 z-40 hidden h-12 w-12 items-center justify-center rounded-full border border-border bg-black/70 backdrop-blur-sm transition-colors hover:border-border-strong sm:flex"
+      className="fixed right-5 bottom-5 z-40 hidden h-12 w-12 items-center justify-center rounded-full border border-border bg-background/70 backdrop-blur-sm transition-colors hover:border-border-strong sm:flex"
     >
       <svg viewBox="0 0 100 100" fill="none" aria-hidden className="h-6 w-6">
         <path
@@ -36,7 +36,7 @@ export function ScrollProgress() {
           strokeOpacity={0.15}
           strokeWidth={11}
           strokeLinecap="round"
-          className="text-beige"
+          className="text-foreground"
         />
         <m.path
           d={RING_PATH}

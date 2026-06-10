@@ -10,7 +10,7 @@ export default function NotFound() {
       <Display as="h1" className="mt-8 text-6xl sm:text-7xl">
         Lost the loop
       </Display>
-      <p className="mt-4 max-w-md text-pretty text-beige/70">
+      <p className="mt-4 max-w-md text-pretty text-foreground/70">
         This page doesn&apos;t exist — or it moved. Let&apos;s get you back on
         track.
       </p>

@@ -46,7 +46,9 @@ export function SectionHeader({
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-lg text-pretty text-beige/70">{description}</p>
+        <p className="mt-4 text-lg text-pretty text-foreground/70">
+          {description}
+        </p>
       ) : null}
     </Reveal>
   );
