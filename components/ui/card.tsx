@@ -21,7 +21,7 @@ export function Card({
       className={cn(
         "rounded-card border border-border bg-surface p-6 sm:p-8",
         interactive &&
-          "transition-colors duration-300 hover:border-border-strong hover:bg-surface-raised",
+          "transition duration-300 hover:-translate-y-1 hover:border-border-strong hover:bg-surface-raised hover:shadow-xl hover:shadow-black/30",
         className,
       )}
       {...props}

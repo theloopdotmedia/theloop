@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/container";
+import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
@@ -35,7 +36,7 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div className={cn("max-w-2xl", className)}>
+    <Reveal className={cn("max-w-2xl", className)}>
       {eyebrow ? (
         <p className="mb-4 text-sm font-medium tracking-wide text-orange">
           {eyebrow}
@@ -47,6 +48,6 @@ export function SectionHeader({
       {description ? (
         <p className="mt-4 text-lg text-pretty text-beige/70">{description}</p>
       ) : null}
-    </div>
+    </Reveal>
   );
 }

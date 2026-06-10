@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeader } from "@/components/ui/section";
 
 const reasons = [
@@ -28,7 +29,7 @@ export function WhyLoop() {
         description="We're a small studio by design. That means senior hands on your problem and a short path from idea to shipped."
       />
 
-      <div className="mt-14 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2">
+      <Reveal className="mt-14 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2">
         {reasons.map((reason) => (
           <div key={reason.title} className="bg-black p-7 sm:p-8">
             <h3 className="text-lg font-semibold tracking-tight">
@@ -37,7 +38,7 @@ export function WhyLoop() {
             <p className="mt-2 text-pretty text-beige/70">{reason.body}</p>
           </div>
         ))}
-      </div>
+      </Reveal>
     </Section>
   );
 }

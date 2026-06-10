@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Cta } from "@/components/sections/cta";
 import { PageHeader } from "@/components/sections/page-header";
 import { ProjectCard } from "@/components/sections/project-card";
+import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { projects } from "@/config/projects";
 
@@ -23,8 +24,14 @@ export default function WorkPage() {
 
       <Section>
         <div className="grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {projects.map((project, index) => (
+            <Reveal
+              key={project.slug}
+              delay={(index % 2) * 80}
+              className="h-full"
+            >
+              <ProjectCard project={project} />
+            </Reveal>
           ))}
         </div>
       </Section>
