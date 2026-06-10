@@ -5,6 +5,8 @@ import { Bebas_Neue, Manrope } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { MotionProvider } from "@/components/providers/motion-provider";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { siteConfig } from "@/config/site";
 
 /*
@@ -70,11 +72,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sans.variable} ${display.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <ScrollProgress />
+        </MotionProvider>
       </body>
     </html>
   );

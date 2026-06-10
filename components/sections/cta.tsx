@@ -17,6 +17,12 @@ export function Cta({
     <section className="border-t border-border py-24 sm:py-32">
       <Container>
         <Reveal className="relative overflow-hidden rounded-card border border-border bg-beige px-8 py-16 text-center text-black sm:px-16 sm:py-20">
+          {/* Slow-spinning ring in the corner — "always in the loop". */}
+          <LogoMark
+            aria-hidden
+            title=""
+            className="animate-spin-slow pointer-events-none absolute -top-24 -right-24 h-72 w-72 text-black/5"
+          />
           <LogoMark aria-hidden className="mx-auto h-10 w-10 text-black/80" />
           <h2 className="mx-auto mt-6 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
             {title}
