@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/*
+ * Brand design tokens.
+ * These map the Loop palette and type scale into Tailwind v4 utilities,
+ * so `bg-beige`, `text-orange`, `font-display`, etc. are available everywhere.
+ * Fonts are injected as CSS variables by next/font in app/layout.tsx.
+ */
+@theme {
+  --color-beige: #f5eeda;
+  --color-black: #111111;
+  --color-white: #ffffff;
+  --color-orange: #b45f4d;
+  --color-orange-hover: #a3543f;
+
+  --color-surface: #161616;
+  --color-surface-raised: #1c1c1c;
+  --color-border: #2a2a2a;
+  --color-border-strong: #333333;
+  --color-muted: #8a8a85;
+
+  --font-sans: var(--font-aeonik), "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-bebas), "Inter", "Helvetica Neue", sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-beige);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+::selection {
+  background-color: var(--color-orange);
+  color: var(--color-beige);
+}
+
+/* Visible, on-brand focus ring for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Utility: subtle entrance used by sections via the .reveal class. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
