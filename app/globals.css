@@ -13,20 +13,51 @@
   --color-orange: #b45f4d;
   --color-orange-hover: #a3543f;
 
-  --color-surface: #161616;
-  --color-surface-raised: #1c1c1c;
-  --color-border: #2a2a2a;
-  --color-border-strong: #333333;
-  --color-muted: #8a8a85;
-
   --font-sans: var(--font-aeonik), "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-bebas), "Inter", "Helvetica Neue", sans-serif;
 
   --radius-card: 1.25rem;
 }
 
+/*
+ * Semantic, theme-aware tokens. Utilities like `bg-background` and
+ * `text-foreground` resolve to the variables below, which flip per theme.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--muted);
+}
+
+/* Enables `light:` utilities, mirroring Tailwind's `dark:` variant. */
+@custom-variant light (&:where(.light, .light *));
+
+/* Dark is the default brand theme — also what no-JS visitors get. */
 :root {
   color-scheme: dark;
+  --background: #111111;
+  --foreground: #f5eeda;
+  --surface: #161616;
+  --surface-raised: #1c1c1c;
+  --border: #2a2a2a;
+  --border-strong: #333333;
+  --muted: #8a8a85;
+}
+
+/* Light theme: the brand palette inverted — black ink on beige paper. */
+.light {
+  color-scheme: light;
+  --background: #f5eeda;
+  --foreground: #181612;
+  --surface: #eee5cd;
+  --surface-raised: #e8ddc0;
+  --border: #ddd1b0;
+  --border-strong: #c9bb95;
+  --muted: #6e6855;
 }
 
 html {
@@ -34,8 +65,8 @@ html {
 }
 
 body {
-  background-color: var(--color-black);
-  color: var(--color-beige);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

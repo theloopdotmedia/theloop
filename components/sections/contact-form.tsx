@@ -48,7 +48,7 @@ export function ContactForm() {
         <h3 className="text-2xl font-semibold tracking-tight">
           Thanks — we&apos;re on it.
         </h3>
-        <p className="mx-auto mt-3 max-w-md text-pretty text-beige/70">
+        <p className="mx-auto mt-3 max-w-md text-pretty text-foreground/70">
           Your brief landed with us. Expect a reply within two business days.
         </p>
         <Button
@@ -133,7 +133,7 @@ export function ContactForm() {
         <Button type="submit" size="lg" disabled={status === "submitting"}>
           {status === "submitting" ? "Sending…" : "Send brief"}
         </Button>
-        <p className="text-sm text-beige/40">
+        <p className="text-sm text-foreground/40">
           We reply within two business days.
         </p>
       </div>

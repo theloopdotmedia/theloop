@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <Container className="py-20 sm:py-28">
           <Link
             href="/work"
-            className="text-sm text-beige/50 transition-colors hover:text-beige"
+            className="text-sm text-foreground/50 transition-colors hover:text-foreground"
           >
             ← All work
           </Link>
@@ -66,32 +66,34 @@ export default async function ProjectPage({ params }: PageProps) {
           <div>
             <div
               aria-hidden
-              className="flex aspect-[16/9] items-center justify-center rounded-card border border-border bg-gradient-to-br from-surface-raised to-black"
+              className="flex aspect-[16/9] items-center justify-center rounded-card border border-border bg-gradient-to-br from-surface-raised to-background"
             >
-              <span className="font-display text-8xl text-beige/10">
+              <span className="font-display text-8xl text-foreground/10">
                 {project.title}
               </span>
             </div>
             <h2 className="mt-12 text-sm font-medium tracking-wide text-orange">
               Overview
             </h2>
-            <p className="mt-4 text-lg text-pretty text-beige/80">
+            <p className="mt-4 text-lg text-pretty text-foreground/80">
               {project.description}
             </p>
           </div>
 
           <aside className="space-y-8 lg:border-l lg:border-border lg:pl-12">
             <div>
-              <h3 className="text-sm font-medium text-beige/50">Client</h3>
-              <p className="mt-2 text-beige">{project.client}</p>
+              <h3 className="text-sm font-medium text-foreground/50">Client</h3>
+              <p className="mt-2 text-foreground">{project.client}</p>
             </div>
             <div>
-              <h3 className="text-sm font-medium text-beige/50">Services</h3>
+              <h3 className="text-sm font-medium text-foreground/50">
+                Services
+              </h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {project.services.map((service) => (
                   <li
                     key={service}
-                    className="rounded-full border border-border px-3 py-1 text-xs text-beige/70"
+                    className="rounded-full border border-border px-3 py-1 text-xs text-foreground/70"
                   >
                     {service}
                   </li>
@@ -99,12 +101,14 @@ export default async function ProjectPage({ params }: PageProps) {
               </ul>
             </div>
             <div>
-              <h3 className="text-sm font-medium text-beige/50">Outcomes</h3>
+              <h3 className="text-sm font-medium text-foreground/50">
+                Outcomes
+              </h3>
               <ul className="mt-3 space-y-2">
                 {project.outcomes.map((outcome) => (
                   <li
                     key={outcome}
-                    className="flex gap-3 text-pretty text-beige/80"
+                    className="flex gap-3 text-pretty text-foreground/80"
                   >
                     <span aria-hidden className="text-orange">
                       —

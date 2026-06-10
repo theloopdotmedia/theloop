@@ -17,12 +17,12 @@ export function ProjectCard({ project }: { project: Project }) {
       <Card interactive className="h-full p-0">
         <div
           aria-hidden
-          className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-t-card bg-gradient-to-br from-surface-raised to-black"
+          className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-t-card bg-gradient-to-br from-surface-raised to-background"
         >
-          <span className="font-display text-7xl text-beige/10 transition-transform duration-500 group-hover:scale-105">
+          <span className="font-display text-7xl text-foreground/10 transition-transform duration-500 group-hover:scale-105">
             {project.title}
           </span>
-          <span className="absolute top-4 left-4 rounded-full border border-border-strong bg-black/40 px-3 py-1 text-xs text-beige/70">
+          <span className="absolute top-4 left-4 rounded-full border border-border-strong bg-background/40 px-3 py-1 text-xs text-foreground/70">
             {project.category}
           </span>
         </div>
@@ -31,10 +31,12 @@ export function ProjectCard({ project }: { project: Project }) {
             <h3 className="text-xl font-semibold tracking-tight">
               {project.title}
             </h3>
-            <span className="text-sm text-beige/40">{project.year}</span>
+            <span className="text-sm text-foreground/40">{project.year}</span>
           </div>
-          <p className="mt-1 text-sm text-beige/50">{project.client}</p>
-          <p className="mt-3 text-pretty text-beige/70">{project.summary}</p>
+          <p className="mt-1 text-sm text-foreground/50">{project.client}</p>
+          <p className="mt-3 text-pretty text-foreground/70">
+            {project.summary}
+          </p>
           <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-orange">
             View case study
             <span

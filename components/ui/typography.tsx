@@ -50,7 +50,10 @@ export function Lead({
 }) {
   return (
     <p
-      className={cn("text-lg text-pretty text-beige/70 sm:text-xl", className)}
+      className={cn(
+        "text-lg text-pretty text-foreground/70 sm:text-xl",
+        className,
+      )}
     >
       {children}
     </p>

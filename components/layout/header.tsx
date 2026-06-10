@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { mainNav } from "@/config/nav";
 import { cn } from "@/lib/utils";
 
@@ -23,12 +24,12 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-black/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-md">
       <Container as="nav" className="flex h-16 items-center justify-between">
         <Link
           href="/"
           aria-label="Loop home"
-          className="group text-beige transition-opacity hover:opacity-80"
+          className="group text-foreground transition-opacity hover:opacity-80"
         >
           <Logo />
         </Link>
@@ -45,8 +46,8 @@ export function Header() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "text-sm transition-colors hover:text-beige",
-                      active ? "text-beige" : "text-beige/60",
+                      "text-sm transition-colors hover:text-foreground",
+                      active ? "text-foreground" : "text-foreground/60",
                     )}
                   >
                     {item.label}
@@ -55,40 +56,44 @@ export function Header() {
               );
             })}
           </ul>
+          <ThemeToggle />
           <Button href="/contact" size="sm">
             Start a project
           </Button>
         </div>
 
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="relative flex h-4 w-6 flex-col justify-between">
-            <span
-              className={cn(
-                "h-0.5 w-full bg-beige transition-transform duration-300",
-                open && "translate-y-[7px] rotate-45",
-              )}
-            />
-            <span
-              className={cn(
-                "h-0.5 w-full bg-beige transition-opacity duration-300",
-                open && "opacity-0",
-              )}
-            />
-            <span
-              className={cn(
-                "h-0.5 w-full bg-beige transition-transform duration-300",
-                open && "-translate-y-[7px] -rotate-45",
-              )}
-            />
-          </span>
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="relative flex h-4 w-6 flex-col justify-between">
+              <span
+                className={cn(
+                  "h-0.5 w-full bg-foreground transition-transform duration-300",
+                  open && "translate-y-[7px] rotate-45",
+                )}
+              />
+              <span
+                className={cn(
+                  "h-0.5 w-full bg-foreground transition-opacity duration-300",
+                  open && "opacity-0",
+                )}
+              />
+              <span
+                className={cn(
+                  "h-0.5 w-full bg-foreground transition-transform duration-300",
+                  open && "-translate-y-[7px] -rotate-45",
+                )}
+              />
+            </span>
+          </button>
+        </div>
       </Container>
 
       {open ? (
@@ -101,7 +106,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-2 py-3 text-base text-beige/80 transition-colors hover:bg-surface hover:text-beige"
+                className="rounded-lg px-2 py-3 text-base text-foreground/80 transition-colors hover:bg-surface hover:text-foreground"
               >
                 {item.label}
               </Link>

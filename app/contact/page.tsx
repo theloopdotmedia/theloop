@@ -55,10 +55,10 @@ export default function ContactPage() {
                       rel="noreferrer"
                       className="group flex items-center justify-between gap-4 border-b border-border py-2 transition-colors hover:border-border-strong"
                     >
-                      <span className="text-beige/80 transition-colors group-hover:text-beige">
+                      <span className="text-foreground/80 transition-colors group-hover:text-foreground">
                         {social.label}
                       </span>
-                      <span className="text-sm text-beige/40">
+                      <span className="text-sm text-foreground/40">
                         {social.handle}
                       </span>
                     </a>
@@ -67,7 +67,9 @@ export default function ContactPage() {
               </ul>
             </div>
 
-            <p className="text-pretty text-beige/50">{siteConfig.tagline}</p>
+            <p className="text-pretty text-foreground/50">
+              {siteConfig.tagline}
+            </p>
           </Reveal>
         </div>
       </Container>

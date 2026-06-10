@@ -61,8 +61,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111111",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5eeda" },
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+  ],
 };
+
+/*
+ * Applies the saved (or system-preferred) theme before first paint so light
+ * users never see a dark flash. Runs inline at the top of <body>; the `light`
+ * class on <html> drives the token overrides in globals.css. Dark is the
+ * default, so no-JS visitors get the core brand theme.
+ */
+const themeInitScript = `try {
+  var theme = localStorage.getItem("theme");
+  if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches)) {
+    document.documentElement.classList.add("light");
+  }
+} catch (e) {}`;
 
 export default function RootLayout({
   children,
@@ -70,8 +86,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html
+      lang="en"
+      className={`${sans.variable} ${display.variable}`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-dvh flex-col">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <MotionProvider>
           <Header />
           <main id="main" className="flex-1">

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-beige placeholder:text-beige/30 transition-colors focus:border-orange focus:outline-none";
+  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-foreground placeholder:text-foreground/30 transition-colors focus:border-orange focus:outline-none";
 
 interface LabelWrapProps {
   label: string;
@@ -21,12 +21,15 @@ export function FieldWrap({
 }: LabelWrapProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-beige/80">
+      <label
+        htmlFor={htmlFor}
+        className="text-sm font-medium text-foreground/80"
+      >
         {label}
         {required ? <span className="ml-1 text-orange">*</span> : null}
       </label>
       {children}
-      {hint ? <p className="text-xs text-beige/40">{hint}</p> : null}
+      {hint ? <p className="text-xs text-foreground/40">{hint}</p> : null}
     </div>
   );
 }

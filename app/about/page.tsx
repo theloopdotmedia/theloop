@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       <Section>
         <Reveal className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-6 text-lg text-pretty text-beige/80">
+          <div className="space-y-6 text-lg text-pretty text-foreground/80">
             <p>
               Loop started from a simple frustration: most AI work stops at the
               demo. A flashy prototype, a wrapper around an API, and nothing
@@ -65,7 +65,7 @@ export default function AboutPage() {
             <p className="mt-4 text-xl font-semibold tracking-tight">
               Independent studio
             </p>
-            <p className="mt-3 text-pretty text-beige/70">
+            <p className="mt-3 text-pretty text-foreground/70">
               Founded by an engineer-designer who&apos;s shipped AI products
               across startups and enterprises. Loop pairs deep technical work
               with a designer&apos;s eye — so what we build is both capable and
@@ -79,11 +79,13 @@ export default function AboutPage() {
         <SectionHeader eyebrow="How we think" title="Principles" />
         <Reveal className="mt-12 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-3">
           {principles.map((principle) => (
-            <div key={principle.title} className="bg-black p-7 sm:p-8">
+            <div key={principle.title} className="bg-background p-7 sm:p-8">
               <h3 className="text-lg font-semibold tracking-tight">
                 {principle.title}
               </h3>
-              <p className="mt-2 text-pretty text-beige/70">{principle.body}</p>
+              <p className="mt-2 text-pretty text-foreground/70">
+                {principle.body}
+              </p>
             </div>
           ))}
         </Reveal>
@@ -105,7 +107,7 @@ export default function AboutPage() {
                   —
                 </span>
                 <span className="font-medium">{service.title}</span>
-                <span className="text-beige/50">{service.summary}</span>
+                <span className="text-foreground/50">{service.summary}</span>
               </li>
             ))}
           </Reveal>
