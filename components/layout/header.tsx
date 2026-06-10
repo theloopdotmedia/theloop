@@ -28,7 +28,7 @@ export function Header() {
         <Link
           href="/"
           aria-label="Loop home"
-          className="text-beige transition-opacity hover:opacity-80"
+          className="group text-beige transition-opacity hover:opacity-80"
         >
           <Logo />
         </Link>
@@ -92,7 +92,10 @@ export function Header() {
       </Container>
 
       {open ? (
-        <div id="mobile-menu" className="border-t border-border md:hidden">
+        <div
+          id="mobile-menu"
+          className="animate-menu-in border-t border-border md:hidden"
+        >
           <Container className="flex flex-col gap-1 py-4">
             {mainNav.map((item) => (
               <Link

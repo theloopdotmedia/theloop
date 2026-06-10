@@ -12,7 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group block focus-visible:outline-none"
+      className="group block h-full focus-visible:outline-none"
     >
       <Card interactive className="h-full p-0">
         <div

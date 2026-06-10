@@ -40,7 +40,8 @@ interface LogoProps {
 export function Logo({ withWordmark = true, className }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className="h-7 w-7" />
+      {/* Spins a full turn when a wrapping link has the `group` class. */}
+      <LogoMark className="h-7 w-7 transition-transform duration-700 ease-in-out group-hover:rotate-360" />
       {withWordmark ? (
         <span className="font-display text-2xl leading-none tracking-wide">
           {siteConfig.wordmark}

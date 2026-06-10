@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/sections/contact-form";
 import { PageHeader } from "@/components/sections/page-header";
 import { Container } from "@/components/ui/container";
+import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -24,11 +25,11 @@ export default function ContactPage() {
 
       <Container className="py-16 sm:py-24">
         <div className="grid gap-16 lg:grid-cols-[1.5fr_1fr]">
-          <div>
+          <Reveal>
             <ContactForm />
-          </div>
+          </Reveal>
 
-          <aside className="space-y-10">
+          <Reveal as="aside" delay={120} className="space-y-10">
             <div>
               <h2 className="text-sm font-medium tracking-wide text-orange">
                 Direct
@@ -67,7 +68,7 @@ export default function ContactPage() {
             </div>
 
             <p className="text-pretty text-beige/50">{siteConfig.tagline}</p>
-          </aside>
+          </Reveal>
         </div>
       </Container>
     </>

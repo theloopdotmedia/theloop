@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { LogoMark } from "@/components/ui/logo";
+import { Reveal } from "@/components/ui/reveal";
 
 interface CtaProps {
   title?: string;
@@ -15,7 +16,7 @@ export function Cta({
   return (
     <section className="border-t border-border py-24 sm:py-32">
       <Container>
-        <div className="relative overflow-hidden rounded-card border border-border bg-beige px-8 py-16 text-center text-black sm:px-16 sm:py-20">
+        <Reveal className="relative overflow-hidden rounded-card border border-border bg-beige px-8 py-16 text-center text-black sm:px-16 sm:py-20">
           <LogoMark aria-hidden className="mx-auto h-10 w-10 text-black/80" />
           <h2 className="mx-auto mt-6 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
             {title}
@@ -28,7 +29,7 @@ export function Cta({
               Start a project
             </Button>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

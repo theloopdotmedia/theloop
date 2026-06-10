@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Cta } from "@/components/sections/cta";
 import { PageHeader } from "@/components/sections/page-header";
 import { Container } from "@/components/ui/container";
+import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { services } from "@/config/services";
 
@@ -37,7 +38,7 @@ export default function AboutPage() {
       />
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <Reveal className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-6 text-lg text-pretty text-beige/80">
             <p>
               Loop started from a simple frustration: most AI work stops at the
@@ -71,12 +72,12 @@ export default function AboutPage() {
               a pleasure to use.
             </p>
           </aside>
-        </div>
+        </Reveal>
       </Section>
 
       <Section className="border-t border-border">
         <SectionHeader eyebrow="How we think" title="Principles" />
-        <div className="mt-12 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-3">
+        <Reveal className="mt-12 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-3">
           {principles.map((principle) => (
             <div key={principle.title} className="bg-black p-7 sm:p-8">
               <h3 className="text-lg font-semibold tracking-tight">
@@ -85,7 +86,7 @@ export default function AboutPage() {
               <p className="mt-2 text-pretty text-beige/70">{principle.body}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </Section>
 
       <Section className="border-t border-border">
@@ -94,7 +95,7 @@ export default function AboutPage() {
           title="Capabilities at a glance"
         />
         <Container className="mt-10 px-0">
-          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <Reveal as="ul" className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {services.map((service) => (
               <li
                 key={service.id}
@@ -107,7 +108,7 @@ export default function AboutPage() {
                 <span className="text-beige/50">{service.summary}</span>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Container>
       </Section>
 

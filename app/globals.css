@@ -83,3 +83,60 @@ body {
 .reveal {
   animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/*
+ * Scroll-triggered entrance driven by components/ui/reveal.tsx.
+ * The hidden state only applies when scripting is available, so content
+ * never disappears for crawlers or users without JavaScript.
+ */
+@media (scripting: enabled) {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.reveal-on-scroll {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slow breathing drift for the hero glow. Keeps the -50% X offset from the
+   static `-translate-x-1/2` utility so reduced-motion users stay centered. */
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(-50%) translateY(2rem) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-glow-drift {
+  animation: glow-drift 9s ease-in-out infinite;
+}
+
+/* Entrance for the mobile nav panel. */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-in {
+  animation: menu-in 0.25s ease-out both;
+}

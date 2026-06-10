@@ -1,5 +1,6 @@
 import { ProjectCard } from "@/components/sections/project-card";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { featuredProjects } from "@/config/projects";
 
@@ -18,8 +19,10 @@ export function SelectedWork() {
       </div>
 
       <div className="mt-14 grid gap-6 lg:grid-cols-3">
-        {featuredProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {featuredProjects.map((project, index) => (
+          <Reveal key={project.slug} delay={index * 80} className="h-full">
+            <ProjectCard project={project} />
+          </Reveal>
         ))}
       </div>
     </Section>
