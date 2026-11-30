@@ -1,7 +1,10 @@
 import Link from "next/link";
 
+import { BackToTop } from "@/components/layout/back-to-top";
 import { Container } from "@/components/ui/container";
-import { Logo } from "@/components/ui/logo";
+import { CopyEmail } from "@/components/ui/copy-email";
+import { LiveClock, StatusDot } from "@/components/ui/live-clock";
+import { Wordmark } from "@/components/ui/logo";
 import { mainNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
 
@@ -9,30 +12,34 @@ const socials = Object.values(siteConfig.socials);
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background">
-      <Container className="py-16">
-        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
-          <div className="max-w-sm">
-            <Logo />
-            <p className="mt-5 text-pretty text-foreground/60">
-              {siteConfig.tagline}
+    <footer className="relative overflow-hidden border-t border-border bg-background pt-20 sm:pt-28">
+      <Container>
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="label text-muted">Get in touch</p>
+            <CopyEmail
+              className="mt-5"
+              linkClassName="text-[clamp(1.75rem,3.6vw,3.25rem)] leading-none font-medium tracking-[-0.045em]"
+            />
+            <p className="mt-6 max-w-sm text-muted">
+              Tell us what you&apos;re building. We reply within{" "}
+              {siteConfig.replyTime}.
             </p>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="mt-5 inline-block text-foreground transition-colors hover:text-orange"
-            >
-              {siteConfig.email}
-            </a>
           </div>
 
-          <nav aria-label="Footer">
-            <h3 className="text-sm font-medium text-foreground/50">Studio</h3>
-            <ul className="mt-4 space-y-3">
+          <nav aria-label="Footer" className="lg:col-span-2">
+            <p className="label text-muted">Sitemap</p>
+            <ul className="mt-5 grid gap-2.5">
+              <li>
+                <Link href="/" className="transition-colors hover:text-accent">
+                  Home
+                </Link>
+              </li>
               {mainNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-foreground/80 transition-colors hover:text-foreground"
+                    className="transition-colors hover:text-accent"
                   >
                     {item.label}
                   </Link>
@@ -41,31 +48,65 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
-            <h3 className="text-sm font-medium text-foreground/50">Follow</h3>
-            <ul className="mt-4 space-y-3">
+          <div className="lg:col-span-2">
+            <p className="label text-muted">Follow</p>
+            <ul className="mt-5 grid gap-2.5">
               {socials.map((social) => (
                 <li key={social.href}>
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-foreground/80 transition-colors hover:text-foreground"
+                    className="group inline-flex items-center gap-1.5 transition-colors hover:text-accent"
                   >
-                    {social.label}{" "}
-                    <span className="text-foreground/40">{social.handle}</span>
+                    {social.label}
+                    <span
+                      aria-hidden
+                      className="text-dim transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      ↗
+                    </span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 text-sm text-foreground/40 sm:flex-row sm:items-center sm:justify-between">
+          <div className="lg:col-span-2">
+            <p className="label text-muted">Studio</p>
+            <ul className="mt-5 grid gap-2.5">
+              <li>
+                {siteConfig.location.city}, {siteConfig.location.country}
+              </li>
+              <li>
+                <LiveClock className="text-muted" />
+              </li>
+              <li className="text-muted">
+                <StatusDot>{siteConfig.status}</StatusDot>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </Container>
+
+      {/* Edge-to-edge wordmark — the dot keeps riding the loop. */}
+      <div className="mt-20 px-4 sm:mt-28 sm:px-8 lg:px-10" aria-hidden>
+        <Wordmark
+          orbit
+          className="mx-auto w-full max-w-[1600px] text-foreground"
+          title=""
+        />
+      </div>
+
+      <Container>
+        <div className="mt-8 flex flex-col gap-3 border-t border-border py-6 label text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.name}. Minimal by design.
           </p>
-          <p>Minimal by design. Smart by content.</p>
+          <p className="hidden md:block">
+            Smart by content. Always in the loop.
+          </p>
+          <BackToTop />
         </div>
       </Container>
     </footer>
