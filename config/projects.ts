@@ -1,19 +1,32 @@
+import type { Pillar } from "@/config/services";
+
 /**
- * Project / case-study data. Realistic placeholders — swap copy and add a
- * `cover` image path later without touching the components that render these.
- *
- * Each project is addressable at /work/[slug].
+ * Project / case-study data. These are illustrative placeholders — swap the
+ * copy for real case studies without touching the components that render
+ * them. Each project is addressable at /work/[slug].
  */
+export interface ProjectResult {
+  value: string;
+  label: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
   client: string;
   year: string;
   category: string;
+  /** Pillars this project belongs to — drives the /work filter. */
+  disciplines: Pillar["id"][];
   summary: string;
-  description: string;
+  challenge: string;
+  approach: string;
+  outcome: string;
   services: string[];
-  outcomes: string[];
+  stack: string[];
+  results: ProjectResult[];
+  /** Cover art pattern and hue (degrees) for the generated cover. */
+  cover: { pattern: "orbit" | "grid" | "stack" | "wave"; hue: number };
   featured: boolean;
 }
 
@@ -24,16 +37,23 @@ export const projects: Project[] = [
     client: "Atlas Capital",
     year: "2025",
     category: "Agentic system",
+    disciplines: ["ai", "product"],
     summary:
-      "A research agent that reads filings, drafts memos, and cites every claim back to source.",
-    description:
-      "Atlas Capital's analysts spent days assembling diligence memos by hand. We designed an agentic workflow that ingests filings and transcripts, plans its own research steps, and produces sourced memos an analyst can verify line by line. Every output traces back to a citation, so trust is built in rather than assumed.",
-    services: ["Agentic systems", "RAG architecture", "Evaluation"],
-    outcomes: [
-      "Memo drafting cut from days to under an hour",
-      "100% of claims traceable to source",
-      "Eval suite gating every prompt change",
+      "A research agent that reads filings, drafts memos and cites every claim back to source.",
+    challenge:
+      "Atlas Capital's analysts spent days assembling diligence memos by hand, copying figures out of filings and call transcripts. Speed mattered, but a single wrong number in a memo was worse than a slow one.",
+    approach:
+      "We designed an agentic workflow that ingests filings and transcripts, plans its own research steps and drafts memos section by section. Every claim carries a citation to the exact passage, and an eval suite gates every prompt change before it ships.",
+    outcome:
+      "Analysts now start from a sourced draft instead of a blank page. They review and verify line by line, and the memo is done the same afternoon.",
+    services: ["Agentic systems", "RAG architecture", "Evals"],
+    stack: ["Python", "LangGraph", "Postgres", "pgvector", "Next.js"],
+    results: [
+      { value: "<1h", label: "Memo drafting, down from days" },
+      { value: "100%", label: "Claims traceable to source" },
+      { value: "0", label: "Prompt changes shipped without evals" },
     ],
+    cover: { pattern: "orbit", hue: 14 },
     featured: true,
   },
   {
@@ -42,16 +62,23 @@ export const projects: Project[] = [
     client: "Ledger",
     year: "2025",
     category: "AI integration",
+    disciplines: ["ai", "product"],
     summary:
-      "A support copilot embedded into an existing dashboard, grounded in the customer's own docs.",
-    description:
-      "Ledger had a mature product and no appetite for a rebuild. We integrated a retrieval-grounded copilot directly into their existing dashboard, wired to their documentation and ticket history. It drafts replies, links sources, and hands off to a human the moment confidence drops.",
+      "A support copilot inside an existing dashboard, grounded in the customer's own docs.",
+    challenge:
+      "Ledger had a mature product, a growing support queue and no appetite for a rebuild. Any AI had to live inside the dashboard agents already used.",
+    approach:
+      "We integrated a retrieval-grounded copilot directly into the existing dashboard, wired to documentation and ticket history. It drafts replies, links its sources and hands off to a human the moment confidence drops.",
+    outcome:
+      "Agents answer faster with citations they can check, and the product team shipped it without a platform migration.",
     services: ["AI integration", "RAG architecture", "Product design"],
-    outcomes: [
-      "First-response time down 60%",
-      "Grounded answers with inline citations",
-      "Shipped without a platform migration",
+    stack: ["TypeScript", "React", "OpenSearch", "Node.js"],
+    results: [
+      { value: "−60%", label: "First-response time" },
+      { value: "Inline", label: "Citations on every answer" },
+      { value: "0", label: "Platform migrations needed" },
     ],
+    cover: { pattern: "grid", hue: 210 },
     featured: true,
   },
   {
@@ -60,16 +87,23 @@ export const projects: Project[] = [
     client: "Northwind",
     year: "2024",
     category: "MCP server",
+    disciplines: ["ai"],
     summary:
-      "A Model Context Protocol server exposing internal tools to any compatible AI client, securely.",
-    description:
-      "Northwind wanted their internal systems usable by AI assistants without handing over raw database access. We designed and built an MCP server with carefully scoped tools and resources, role-aware access, and full audit logging — turning a sprawling internal API into a clean, governed surface for agents.",
+      "A Model Context Protocol server that exposes internal tools to any compatible AI client, securely.",
+    challenge:
+      "Northwind wanted their internal systems usable by AI assistants without handing over raw database access or rebuilding their APIs.",
+    approach:
+      "We designed and built an MCP server with carefully scoped tools and resources, role-aware access and full audit logging, turning a sprawling internal API into one governed surface for agents.",
+    outcome:
+      "Teams now connect the AI client of their choice to the same audited tools, and security reviews one surface instead of many.",
     services: ["MCP servers", "AI integration", "Security review"],
-    outcomes: [
-      "Internal tools exposed through one governed surface",
-      "Scoped, audited access per role",
-      "Reusable across multiple AI clients",
+    stack: ["TypeScript", "MCP SDK", "OAuth", "Postgres"],
+    results: [
+      { value: "1", label: "Governed surface for every agent" },
+      { value: "Per-role", label: "Scoped, audited access" },
+      { value: "4+", label: "AI clients supported" },
     ],
+    cover: { pattern: "stack", hue: 150 },
     featured: true,
   },
   {
@@ -77,17 +111,24 @@ export const projects: Project[] = [
     title: "Harbor",
     client: "Harbor Health",
     year: "2024",
-    category: "AI product",
+    category: "AI product & brand",
+    disciplines: ["product", "brand"],
     summary:
       "A patient onboarding product that turns messy intake into structured, reviewable records.",
-    description:
-      "Harbor Health needed onboarding that felt human but produced clean data. We built an AI product that guides patients through intake in plain language, extracts structured records under the hood, and routes anything uncertain to staff for review — designed and branded end to end.",
-    services: ["AI product", "Brand & experience", "Fine-tuning"],
-    outcomes: [
-      "Intake completion up 35%",
-      "Structured records from free-form input",
-      "Human review built into the flow",
+    challenge:
+      "Harbor Health needed onboarding that felt human to patients but produced clean, structured data for staff.",
+    approach:
+      "We named, branded and built an AI product that guides patients through intake in plain language, extracts structured records under the hood and routes anything uncertain to staff for review.",
+    outcome:
+      "Patients finish intake in one sitting, and staff review exceptions instead of re-typing forms.",
+    services: ["AI product", "Brand & identity", "Fine-tuning"],
+    stack: ["React Native", "Python", "Fine-tuned LLM", "Figma"],
+    results: [
+      { value: "+35%", label: "Intake completion" },
+      { value: "Structured", label: "Records from free-form input" },
+      { value: "Built in", label: "Human review in the flow" },
     ],
+    cover: { pattern: "wave", hue: 32 },
     featured: false,
   },
 ];
@@ -96,4 +137,12 @@ export const featuredProjects = projects.filter((project) => project.featured);
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
+}
+
+/** The project after `slug`, wrapping around — for the "next project" teaser. */
+export function getNextProject(slug: string): Project {
+  const index = projects.findIndex((project) => project.slug === slug);
+  const next = projects[(index + 1) % projects.length];
+  if (!next) throw new Error("No projects configured.");
+  return next;
 }

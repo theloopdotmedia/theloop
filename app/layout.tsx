@@ -1,77 +1,79 @@
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Manrope } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { Cursor } from "@/components/motion/cursor";
 import { MotionProvider } from "@/components/providers/motion-provider";
+import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { siteConfig } from "@/config/site";
 
 /*
- * Type system.
- * `--font-aeonik` is the primary geometric-sans slot. Manrope stands in as a
- * free, geometric substitute for Aeonik — swap the loader here for a licensed
- * Aeonik (e.g. next/font/local) and nothing else needs to change.
- * Bebas Neue drives display titles and accents.
+ * Type system: Geist for everything (the wordmark is drawn from it),
+ * Geist Mono for labels, numbers and the live clock.
  */
-const sans = Manrope({
+const sans = Geist({
   subsets: ["latin"],
-  variable: "--font-aeonik",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const display = Bebas_Neue({
+const mono = Geist_Mono({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bebas",
+  variable: "--font-geist-mono",
   display: "swap",
 });
+
+const title = `${siteConfig.name} — ${siteConfig.positioning}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — AI studio`,
+    default: title,
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
     "AI studio",
-    "AI products",
+    "AI product development",
     "agentic systems",
     "MCP servers",
     "RAG",
-    "AI integration",
-    "fine-tuning",
+    "branding agency",
+    "product design",
+    "Bangalore",
   ],
   openGraph: {
-    title: `${siteConfig.name} — AI studio`,
+    title,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: "website",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — AI studio`,
+    title,
     description: siteConfig.description,
     creator: siteConfig.socials.x.handle,
   },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5eeda" },
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+    { media: "(prefers-color-scheme: light)", color: "#f1efea" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
   ],
 };
 
 /*
  * Applies the saved (or system-preferred) theme before first paint so light
- * users never see a dark flash. Runs inline at the top of <body>; the `light`
- * class on <html> drives the token overrides in globals.css. Dark is the
- * default, so no-JS visitors get the core brand theme.
+ * users never see a dark flash. Dark is the default, so no-JS visitors get
+ * the core brand theme.
  */
 const themeInitScript = `try {
   var theme = localStorage.getItem("theme");
@@ -79,6 +81,22 @@ const themeInitScript = `try {
     document.documentElement.classList.add("light");
   }
 } catch (e) {}`;
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  logo: `${siteConfig.url}/logo.svg`,
+  email: siteConfig.email,
+  description: siteConfig.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: siteConfig.location.city,
+    addressCountry: siteConfig.location.country,
+  },
+  sameAs: Object.values(siteConfig.socials).map((social) => social.href),
+};
 
 export default function RootLayout({
   children,
@@ -88,18 +106,27 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable}`}
+      className={`${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         <MotionProvider>
-          <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <ScrollProgress />
+          <SmoothScroll>
+            <Header />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <ScrollProgress />
+            <Cursor />
+          </SmoothScroll>
         </MotionProvider>
       </body>
     </html>

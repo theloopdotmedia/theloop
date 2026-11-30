@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Reveal, SplitText } from "@/components/motion/reveal";
 import { Cta } from "@/components/sections/cta";
 import { Container } from "@/components/ui/container";
-import { Display, Eyebrow, Lead } from "@/components/ui/typography";
-import { getProjectBySlug, projects } from "@/config/projects";
+import { ProjectCover } from "@/components/ui/project-cover";
+import { SectionLabel } from "@/components/ui/section-label";
+import { getNextProject, getProjectBySlug, projects } from "@/config/projects";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -28,6 +30,7 @@ export async function generateMetadata({
   return {
     title: `${project.title} — ${project.client}`,
     description: project.summary,
+    alternates: { canonical: `/work/${project.slug}` },
   };
 }
 
@@ -39,90 +42,144 @@ export default async function ProjectPage({ params }: PageProps) {
     notFound();
   }
 
+  const next = getNextProject(project.slug);
+  const story = [
+    { label: "Challenge", body: project.challenge },
+    { label: "Approach", body: project.approach },
+    { label: "Outcome", body: project.outcome },
+  ];
+  const meta = [
+    { label: "Client", value: project.client },
+    { label: "Year", value: project.year },
+    { label: "Services", value: project.services.join(", ") },
+    { label: "Stack", value: project.stack.join(", ") },
+  ];
+
   return (
-    <>
-      <section className="border-b border-border">
-        <Container className="py-20 sm:py-28">
-          <Link
-            href="/work"
-            className="text-sm text-foreground/50 transition-colors hover:text-foreground"
-          >
-            ← All work
-          </Link>
-          <div className="reveal mt-8 max-w-3xl">
-            <Eyebrow>
-              {project.category} · {project.year}
-            </Eyebrow>
-            <Display as="h1" className="mt-4 text-5xl sm:text-6xl lg:text-7xl">
-              {project.title}
-            </Display>
-            <Lead className="mt-6 max-w-2xl">{project.summary}</Lead>
+    <article>
+      <section className="pt-[calc(var(--header-h)+2.5rem)] pb-12 sm:pt-[calc(var(--header-h)+4rem)]">
+        <Container>
+          <div className="flex items-baseline justify-between gap-6 border-t border-border pt-4 label text-muted">
+            <Link
+              href="/work"
+              className="transition-colors hover:text-foreground"
+            >
+              ← All work
+            </Link>
+            <span>{project.category}</span>
           </div>
+          <SplitText
+            as="h1"
+            immediate
+            delay={100}
+            stop
+            text={project.title}
+            className="mt-12 display-xl sm:mt-16"
+          />
+          <p
+            className="mt-8 max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.2] font-medium tracking-[-0.03em] text-pretty text-muted"
+            style={{ animation: "fade-in 1s ease-out 0.5s both" }}
+          >
+            {project.summary}
+          </p>
         </Container>
       </section>
 
-      <Container className="py-16 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-          <div>
-            <div
-              aria-hidden
-              className="flex aspect-[16/9] items-center justify-center rounded-card border border-border bg-gradient-to-br from-surface-raised to-background"
-            >
-              <span className="font-display text-8xl text-foreground/10">
-                {project.title}
-              </span>
-            </div>
-            <h2 className="mt-12 text-sm font-medium tracking-wide text-orange">
-              Overview
-            </h2>
-            <p className="mt-4 text-lg text-pretty text-foreground/80">
-              {project.description}
-            </p>
-          </div>
+      <Container>
+        <div
+          className="overflow-hidden rounded-md"
+          style={{ animation: "fade-in 1.2s ease-out 0.6s both" }}
+        >
+          <ProjectCover project={project} />
+        </div>
 
-          <aside className="space-y-8 lg:border-l lg:border-border lg:pl-12">
-            <div>
-              <h3 className="text-sm font-medium text-foreground/50">Client</h3>
-              <p className="mt-2 text-foreground">{project.client}</p>
+        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-b border-border pb-10 lg:grid-cols-4">
+          {meta.map((item) => (
+            <div key={item.label} className="grid content-start gap-2">
+              <dt className="label text-muted">{item.label}</dt>
+              <dd className="text-pretty">{item.value}</dd>
             </div>
-            <div>
-              <h3 className="text-sm font-medium text-foreground/50">
-                Services
-              </h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {project.services.map((service) => (
-                  <li
-                    key={service}
-                    className="rounded-full border border-border px-3 py-1 text-xs text-foreground/70"
-                  >
-                    {service}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-foreground/50">
-                Outcomes
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {project.outcomes.map((outcome) => (
-                  <li
-                    key={outcome}
-                    className="flex gap-3 text-pretty text-foreground/80"
-                  >
-                    <span aria-hidden className="text-orange">
-                      —
-                    </span>
-                    {outcome}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
+          ))}
+        </dl>
+      </Container>
+
+      <section className="py-20 sm:py-32">
+        <Container className="grid gap-16 sm:gap-24">
+          {story.map((block, i) => (
+            <Reveal key={block.label} className="grid gap-6 lg:grid-cols-12">
+              <p className="label text-accent lg:col-span-3">
+                {(i + 1).toString().padStart(2, "0")}{" "}
+                <span className="text-muted">{block.label}</span>
+              </p>
+              <p className="text-[clamp(1.375rem,2.6vw,2.375rem)] leading-[1.2] font-medium tracking-[-0.035em] text-pretty lg:col-span-8">
+                {block.body}
+              </p>
+            </Reveal>
+          ))}
+        </Container>
+      </section>
+
+      <Container>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="overflow-hidden rounded-md">
+            <ProjectCover project={project} variant={1} showTitle={false} />
+          </div>
+          <div className="overflow-hidden rounded-md">
+            <ProjectCover project={project} variant={2} showTitle={false} />
+          </div>
         </div>
       </Container>
 
-      <Cta title="Want results like these?" />
-    </>
+      <section className="py-20 sm:py-32">
+        <Container>
+          <SectionLabel>Results</SectionLabel>
+          <dl className="mt-10 grid gap-y-10 sm:grid-cols-3">
+            {project.results.map((result, i) => (
+              <Reveal
+                key={result.label}
+                delay={i * 80}
+                className="flex flex-col gap-4 border-border sm:border-r sm:pr-6 sm:not-first:pl-6 sm:last:border-r-0"
+              >
+                <dt className="order-2 label text-muted">{result.label}</dt>
+                <dd className="order-1 text-[clamp(3rem,6vw,6rem)] leading-[0.9] font-medium tracking-[-0.06em]">
+                  {result.value}
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      {/* Next project */}
+      <section className="border-t border-border">
+        <Container>
+          <Link
+            href={`/work/${next.slug}`}
+            data-cursor="Next"
+            className="group grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:items-center"
+          >
+            <div className="lg:col-span-7">
+              <p className="label text-muted">Next project</p>
+              <p className="mt-6 display-lg transition-transform duration-700 ease-out-expo group-hover:translate-x-3">
+                {next.title}
+                <span aria-hidden className="stop" />
+              </p>
+              <p className="mt-6 label text-muted">
+                {next.category} · {next.year}
+              </p>
+            </div>
+            <div className="overflow-hidden rounded-md lg:col-span-5">
+              <div className="transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]">
+                <ProjectCover project={next} showTitle={false} />
+              </div>
+            </div>
+          </Link>
+        </Container>
+      </section>
+
+      <Cta
+        title={[{ text: "Want results" }, { text: "like these", tone: "dim" }]}
+      />
+    </article>
   );
 }

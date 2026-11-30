@@ -2,28 +2,77 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "inverse";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50";
+  "group/btn relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full font-medium whitespace-nowrap transition-colors duration-300 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-orange text-beige hover:bg-orange-hover",
+  primary: "bg-signal text-ink",
   secondary:
-    "border border-border-strong bg-transparent text-foreground hover:border-foreground hover:bg-foreground/5",
-  ghost: "bg-transparent text-foreground/70 hover:text-foreground",
+    "border border-border-strong text-foreground hover:border-foreground",
+  inverse: "bg-foreground text-background",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-6 text-sm",
-  lg: "h-13 px-8 text-base",
+  sm: "h-9 pl-4 pr-3.5 text-sm",
+  md: "h-12 pl-6 pr-5 text-[0.9375rem]",
+  lg: "h-16 pl-8 pr-7 text-lg",
 };
+
+type Arrow = "right" | "down" | "up-right" | "none";
+
+const arrowPaths: Record<Exclude<Arrow, "none">, string> = {
+  right: "M3 8h10M9 4l4 4-4 4",
+  down: "M8 3v10M4 9l4 4 4-4",
+  "up-right": "M4.5 11.5l7-7M5.5 4.5h6v6",
+};
+
+/** An arrow that slides out and back in on hover. */
+function ArrowIcon({ direction }: { direction: Exclude<Arrow, "none"> }) {
+  const exit =
+    direction === "down"
+      ? "group-hover/btn:translate-y-[150%]"
+      : direction === "up-right"
+        ? "group-hover/btn:translate-x-[150%] group-hover/btn:-translate-y-[150%]"
+        : "group-hover/btn:translate-x-[150%]";
+  const enter =
+    direction === "down"
+      ? "-translate-y-[150%] group-hover/btn:translate-y-0"
+      : direction === "up-right"
+        ? "-translate-x-[150%] translate-y-[150%] group-hover/btn:translate-0"
+        : "-translate-x-[150%] group-hover/btn:translate-x-0";
+
+  const svg = (className: string) => (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={cn(
+        "absolute inset-0 h-4 w-4 transition-transform duration-500 ease-out-expo",
+        className,
+      )}
+    >
+      <path d={arrowPaths[direction]} />
+    </svg>
+  );
+
+  return (
+    <span aria-hidden className="relative h-4 w-4 overflow-hidden">
+      {svg(exit)}
+      {svg(enter)}
+    </span>
+  );
+}
 
 interface SharedProps {
   variant?: Variant;
   size?: Size;
+  arrow?: Arrow;
   className?: string;
   children: React.ReactNode;
 }
@@ -41,18 +90,48 @@ type ButtonAsLink = SharedProps &
 type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 /**
- * Shared button. Renders a Next `Link` when `href` is provided, otherwise a
- * native `button`. Keeps CTAs and form actions visually consistent.
+ * Pill button. Renders a Next `Link` when `href` is set, otherwise a native
+ * `button`. The label slides up on hover and the arrow loops through.
  */
 export function Button(props: ButtonProps) {
-  const { variant = "primary", size = "md", className, children } = props;
+  const {
+    variant = "primary",
+    size = "md",
+    arrow = "right",
+    className,
+    children,
+  } = props;
   const classes = cn(base, variants[variant], sizes[size], className);
 
+  const inner = (
+    <>
+      <span className="relative block overflow-hidden">
+        <span className="block transition-transform duration-500 ease-out-expo group-hover/btn:-translate-y-full">
+          {children}
+        </span>
+        <span
+          aria-hidden
+          className="absolute inset-0 block translate-y-full transition-transform duration-500 ease-out-expo group-hover/btn:translate-y-0"
+        >
+          {children}
+        </span>
+      </span>
+      {arrow === "none" ? null : <ArrowIcon direction={arrow} />}
+    </>
+  );
+
   if ("href" in props && props.href !== undefined) {
-    const { href, variant: _v, size: _s, className: _c, ...rest } = props;
+    const {
+      href,
+      variant: _v,
+      size: _s,
+      arrow: _a,
+      className: _c,
+      ...rest
+    } = props;
     return (
       <Link href={href} className={classes} {...rest}>
-        {children}
+        {inner}
       </Link>
     );
   }
@@ -60,13 +139,14 @@ export function Button(props: ButtonProps) {
   const {
     variant: _v,
     size: _s,
+    arrow: _a,
     className: _c,
     href: _h,
     ...rest
   } = props as ButtonAsButton;
   return (
     <button className={classes} {...rest}>
-      {children}
+      {inner}
     </button>
   );
 }

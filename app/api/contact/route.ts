@@ -9,7 +9,8 @@ function isValid(body: Partial<ContactPayload>): body is ContactPayload {
     body.name?.trim() &&
     body.email?.trim() &&
     EMAIL_RE.test(body.email) &&
-    body.brief?.trim(),
+    body.brief?.trim() &&
+    (body.projectTypes === undefined || Array.isArray(body.projectTypes)),
   );
 }
 
@@ -41,6 +42,9 @@ export async function POST(request: Request) {
       name: body.name,
       email: body.email,
       company: body.company,
+      projectTypes: body.projectTypes,
+      budget: body.budget,
+      timeline: body.timeline,
     });
   }
 

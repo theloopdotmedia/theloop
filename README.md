@@ -2,12 +2,11 @@
 
 > Minimal by design. Smart by content. Always in the loop.
 
-Portfolio and contact site for **Loop**, an AI studio that builds AI-powered
-products, agentic systems, MCP servers, RAG architectures, and the branding
-around them.
+Website for **Loop**, an AI studio that designs, builds and brands: agentic
+systems, MCP servers, RAG, full-stack products, identity and websites.
 
-Built with **Next.js 16** (App Router) and **TypeScript**, styled with
-**Tailwind CSS v4**.
+Built with **Next.js 16** (App Router), **TypeScript**, **Tailwind CSS v4**,
+**Motion** (LazyMotion) and **Lenis** for smooth scrolling.
 
 ## Getting started
 
@@ -37,71 +36,61 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 app/                     App Router routes
-  layout.tsx             Root shell: fonts, metadata, header, footer
+  layout.tsx             Root shell: fonts, metadata, JSON-LD, providers
+  template.tsx           Page transition (Signal wipe on client navigation)
   page.tsx               Home
-  about/                 About page
-  work/                  Work index + [slug] case studies
-  contact/               Contact page
+  work/ services/ about/ contact/
   api/contact/route.ts   Contact form endpoint
-  globals.css            Tailwind v4 import + brand design tokens (@theme)
-  icon.svg               App icon
+  sitemap.ts robots.ts opengraph-image.tsx
+  globals.css            Brand tokens, type scale, motion keyframes
+  icon.svg               Favicon (the mark on ink)
 components/
-  ui/                    Primitives: Button, Card, Container, Section,
-                         typography, form fields, Logo
-  layout/                Header (client nav) and Footer
-  sections/              Composed features: Hero, Services, SelectedWork,
-                         WhyLoop, Cta, ProjectCard, PageHeader, ContactForm
-config/                  Data + tokens: site, nav, services, projects, contact
-lib/                     Small helpers (cn)
-public/                  Static assets (logo.svg)
-scripts/                 Tooling helpers
+  ui/                    Primitives: Button, Container, SectionLabel, Logo
+                         (Wordmark, Mark), fields, Marquee, LiveClock,
+                         CopyEmail, ProjectCover, ThemeToggle
+  motion/                Reveal, SplitText, Magnetic, Cursor, Counter
+  layout/                Header, MenuOverlay, Footer
+  providers/             MotionProvider (LazyMotion), SmoothScroll (Lenis)
+  sections/              Page sections; home/ holds the homepage
+config/                  All copy and data: site, nav, services, projects,
+                         studio (process, stats, FAQ…), contact
+lib/                     brand.ts (logo geometry), use-in-view, cn
+public/                  logo.svg, logo-light.svg
 ```
 
-### Reusable components
+## Brand system (v2.1)
 
-The UI is built from small primitives that everything else composes:
+| Token       | Value     | Use                                   |
+| ----------- | --------- | ------------------------------------- |
+| Ink         | `#0A0A0B` | Dark background (default theme)       |
+| Paper       | `#F1EFEA` | Light background                      |
+| Signal      | `#FF4F1F` | The dot, full stops, buttons, cursor  |
+| Signal Deep | `#C8370C` | Orange text on Paper (4.6:1 contrast) |
 
-- **`Container`** — centered max-width + responsive padding.
-- **`Section` / `SectionHeader`** — consistent vertical rhythm and headers.
-- **`Button`** — one component for CTAs and form actions; renders a Next
-  `Link` when given `href`, otherwise a `<button>`.
-- **`Card`** — bordered surface with an optional interactive hover state.
-- **Typography** (`Display`, `Lead`, `Eyebrow`) — the type scale in one place.
-- **Form fields** (`FieldWrap`, `Input`, `Textarea`, `Select`) — shared styling
-  and labels for the contact form.
-- **`Logo` / `LogoMark`** — the Loop symbol, drawn with `currentColor` so it
-  recolors for light and dark surfaces.
+Semantic tokens (`bg-background`, `text-foreground`, `text-muted`, `text-dim`,
+`text-accent`, `border-border`…) flip with the `.light` class on `<html>`.
 
-Feature sections in `components/sections/` compose these primitives and pull
-their content from `config/`, so copy, services, and projects can be edited in
-one place without touching layout code.
-
-## Design tokens
-
-Brand colors, fonts, and radii live in `app/globals.css` under Tailwind v4's
-`@theme`, exposed as utilities like `bg-beige`, `text-orange`, `font-display`.
-
-| Token              | Value                 |
-| ------------------ | --------------------- |
-| Beige              | `#F5EEDA`             |
-| Black              | `#111111`             |
-| Orange (CTA)       | `#B45F4D`             |
-| White              | `#FFFFFF`             |
-| Surfaces / borders | `#161616` – `#333333` |
-
-### Fonts
-
-`next/font` loads **Manrope** (a free, geometric stand-in for **Aeonik**) into
-the `--font-aeonik` slot and **Bebas Neue** for display. To use licensed Aeonik,
-swap the loader in `app/layout.tsx` for `next/font/local` — nothing else changes.
+- **Type:** Geist for everything, Geist Mono for labels (`label` utility).
+  Display sizes are utilities: `display-xl`, `display-lg`, `display-md`,
+  `display-sm`.
+- **Headlines** are two-tone (`SplitText` segments with `tone: "dim"`) and end
+  on the Signal stop (`stop` prop, or `<span className="stop" />`).
+- **Logo:** the wordmark is outlined from Geist Medium, so the ring is the real
+  "o". All geometry lives in `lib/brand.ts`; render it with `<Wordmark />` or
+  `<Mark />` from `components/ui/logo.tsx` (`orbit` makes the dot ride the o,
+  `draw` draws the ring in).
+- **Motion:** draw, orbit, reveal. Everything respects
+  `prefers-reduced-motion`, and reveal states are hidden only when scripting
+  is enabled, so no-JS visitors see all content.
 
 ## Editing content
 
-- **Services** → `config/services.ts`
+- **Services (three pillars)** → `config/services.ts`
+- **Process, stats, principles, engagement models, FAQ** → `config/studio.ts`
 - **Projects / case studies** → `config/projects.ts` (each item is a
   `/work/[slug]` page; set `featured: true` to surface on the home page)
 - **Navigation** → `config/nav.ts`
-- **Contact, socials, taglines** → `config/site.ts`
+- **Contact, socials, taglines, location, hero status** → `config/site.ts`
 - **Form options** → `config/contact.ts`
 
 ## Code quality & automation

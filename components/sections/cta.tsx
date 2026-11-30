@@ -1,44 +1,63 @@
+import { Magnetic } from "@/components/motion/magnetic";
+import { type Segment, SplitText } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { LogoMark } from "@/components/ui/logo";
-import { Reveal } from "@/components/ui/reveal";
+import { CopyEmail } from "@/components/ui/copy-email";
+import { StatusDot } from "@/components/ui/live-clock";
+import { Mark } from "@/components/ui/logo";
+import { SectionLabel } from "@/components/ui/section-label";
+import { siteConfig } from "@/config/site";
 
 interface CtaProps {
-  title?: string;
-  description?: string;
+  index?: number;
+  total?: number;
+  title?: Segment[];
 }
 
-/** Full-width closing call to action, reused at the foot of most pages. */
-export function Cta({
-  title = "Have something in mind?",
-  description = "Tell us what you're building. We'll tell you the sharpest way to build it with AI.",
-}: CtaProps) {
+const defaultTitle: Segment[] = [
+  { text: "Got an idea?" },
+  { text: "Let's close the loop", tone: "dim" },
+];
+
+/** Closing call to action, shared by every page. */
+export function Cta({ index, total, title = defaultTitle }: CtaProps) {
   return (
-    <section className="border-t border-border py-24 sm:py-32">
+    <section className="py-24 sm:py-36" aria-labelledby="cta-title">
       <Container>
-        <Reveal className="relative overflow-hidden rounded-card border border-border bg-foreground px-8 py-16 text-center text-background sm:px-16 sm:py-20">
-          {/* Slow-spinning ring in the corner — "always in the loop". */}
-          <LogoMark
-            aria-hidden
-            title=""
-            className="animate-spin-slow pointer-events-none absolute -top-24 -right-24 h-72 w-72 text-background/5"
+        <SectionLabel
+          index={index}
+          total={total}
+          meta={<StatusDot>{siteConfig.status}</StatusDot>}
+        >
+          Next step
+        </SectionLabel>
+        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-end">
+          <SplitText
+            as="h2"
+            id="cta-title"
+            stop
+            text={title}
+            className="display-xl text-balance lg:col-span-9"
           />
-          <LogoMark
-            aria-hidden
-            className="mx-auto h-10 w-10 text-background/80"
-          />
-          <h2 className="mx-auto mt-6 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {title}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-pretty text-background/70">
-            {description}
-          </p>
-          <div className="mt-8 flex justify-center">
+          <div className="hidden justify-end lg:col-span-3 lg:flex">
+            <Mark
+              orbit
+              period={6000}
+              className="w-full max-w-[12rem] text-foreground"
+            />
+          </div>
+        </div>
+        <div className="mt-14 flex flex-col gap-8 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <Magnetic strength={0.4}>
             <Button href="/contact" size="lg">
               Start a project
             </Button>
+          </Magnetic>
+          <div className="grid gap-2 sm:justify-items-end">
+            <span className="label text-muted">Or write to us</span>
+            <CopyEmail linkClassName="text-xl font-medium tracking-[-0.02em]" />
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

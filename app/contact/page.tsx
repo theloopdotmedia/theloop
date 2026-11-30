@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 
 import { ContactForm } from "@/components/sections/contact-form";
-import { PageHeader } from "@/components/sections/page-header";
+import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
-import { Reveal } from "@/components/ui/reveal";
+import { CopyEmail } from "@/components/ui/copy-email";
+import { LiveClock, StatusDot } from "@/components/ui/live-clock";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Tell Loop what you want to build. Share a brief and we'll reply within two business days.",
+  description: `Tell Loop what you want to build. Four quick questions, and we reply within ${siteConfig.replyTime}.`,
+  alternates: { canonical: "/contact" },
 };
 
 const socials = Object.values(siteConfig.socials);
@@ -17,62 +18,60 @@ const socials = Object.values(siteConfig.socials);
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title="Let's build something"
-        description="Share a few details about your project and we'll get back to you within two business days. Prefer email? Reach us directly below."
+      <PageHero
+        label="Contact"
+        meta={<StatusDot>{siteConfig.status}</StatusDot>}
+        title={[{ text: "Let's close" }, { text: "the loop", tone: "dim" }]}
       />
 
-      <Container className="py-16 sm:py-24">
-        <div className="grid gap-16 lg:grid-cols-[1.5fr_1fr]">
-          <Reveal>
-            <ContactForm />
-          </Reveal>
-
-          <Reveal as="aside" delay={120} className="space-y-10">
-            <div>
-              <h2 className="text-sm font-medium tracking-wide text-orange">
-                Direct
-              </h2>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="mt-3 block text-xl font-medium transition-colors hover:text-orange"
-              >
-                {siteConfig.email}
-              </a>
+      <section className="pb-24 sm:pb-36">
+        <Container>
+          <div className="grid gap-16 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ContactForm />
             </div>
 
-            <div>
-              <h2 className="text-sm font-medium tracking-wide text-orange">
-                Elsewhere
-              </h2>
-              <ul className="mt-3 space-y-3">
-                {socials.map((social) => (
-                  <li key={social.href}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center justify-between gap-4 border-b border-border py-2 transition-colors hover:border-border-strong"
-                    >
-                      <span className="text-foreground/80 transition-colors group-hover:text-foreground">
+            <aside className="grid content-start gap-10 lg:col-span-4 lg:col-start-9">
+              <div className="grid gap-3 border-t border-border pt-4">
+                <p className="label text-muted">Prefer email?</p>
+                <CopyEmail linkClassName="text-xl font-medium tracking-[-0.02em]" />
+              </div>
+              <div className="grid gap-3 border-t border-border pt-4">
+                <p className="label text-muted">Reply time</p>
+                <p className="text-lg">
+                  Within {siteConfig.replyTime}
+                  <span aria-hidden className="stop" />
+                </p>
+              </div>
+              <div className="grid gap-3 border-t border-border pt-4">
+                <p className="label text-muted">Studio</p>
+                <p className="text-lg">
+                  {siteConfig.location.city}, {siteConfig.location.country}
+                </p>
+                <LiveClock className="label text-muted" />
+              </div>
+              <div className="grid gap-3 border-t border-border pt-4">
+                <p className="label text-muted">Elsewhere</p>
+                <ul className="grid gap-2">
+                  {socials.map((social) => (
+                    <li key={social.href}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-baseline justify-between gap-4 transition-colors hover:text-accent"
+                      >
                         {social.label}
-                      </span>
-                      <span className="text-sm text-foreground/40">
-                        {social.handle}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <p className="text-pretty text-foreground/50">
-              {siteConfig.tagline}
-            </p>
-          </Reveal>
-        </div>
-      </Container>
+                        <span className="label text-dim">{social.handle}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </Container>
+      </section>
     </>
   );
 }
