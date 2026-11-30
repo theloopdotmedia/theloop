@@ -1,6 +1,6 @@
 /**
- * Service capabilities shown on the home and about pages.
- * Add or reorder entries here — components render whatever is in this array.
+ * What Loop sells, grouped into three pillars. Components render whatever is
+ * in these arrays, so add, remove or reorder services here.
  */
 export interface Service {
   id: string;
@@ -9,78 +9,143 @@ export interface Service {
   capabilities: string[];
 }
 
-export const services: Service[] = [
+export interface Pillar {
+  id: "ai" | "product" | "brand";
+  /** Short name used in filters and tags. */
+  short: string;
+  title: string;
+  /** Two-tone headline: `lead` in full color, `rest` dimmed. */
+  lead: string;
+  rest: string;
+  summary: string;
+  services: Service[];
+  deliverables: string[];
+}
+
+export const pillars: Pillar[] = [
   {
-    id: "ai-products",
-    title: "AI-powered products",
+    id: "ai",
+    short: "AI",
+    title: "AI systems",
+    lead: "AI systems",
+    rest: "that hold up in production",
     summary:
-      "End-to-end apps where AI is the product, not a feature. We take ideas from prototype to shipped.",
-    capabilities: [
-      "Web and mobile apps",
-      "Prototype to production",
-      "Product strategy",
+      "Agents, retrieval and the infrastructure behind them, built with evals and guardrails from day one so they keep working after the demo.",
+    services: [
+      {
+        id: "agents",
+        title: "Agentic systems",
+        summary:
+          "Agents and workflows that plan, act and use tools to get real work done reliably.",
+        capabilities: [
+          "Multi-step workflows",
+          "Tool use and orchestration",
+          "Guardrails",
+        ],
+      },
+      {
+        id: "mcp",
+        title: "MCP servers",
+        summary:
+          "Model Context Protocol servers that connect models to your systems with scoped, audited access.",
+        capabilities: [
+          "Custom MCP servers",
+          "Tool and resource design",
+          "Secure data access",
+        ],
+      },
+      {
+        id: "rag",
+        title: "RAG architecture",
+        summary:
+          "Retrieval that grounds every answer in your data, built to scale from startup to enterprise.",
+        capabilities: [
+          "Retrieval pipelines",
+          "Vector and hybrid search",
+          "Citations",
+        ],
+      },
+      {
+        id: "fine-tuning",
+        title: "Fine-tuning & evals",
+        summary:
+          "Tune models to your domain and measure them with evaluation harnesses you can trust.",
+        capabilities: ["Datasets", "Eval pipelines", "Benchmarks"],
+      },
+    ],
+    deliverables: [
+      "Agent architecture",
+      "Eval suite",
+      "MCP server",
+      "RAG pipeline",
+      "Observability",
     ],
   },
   {
-    id: "integrations",
-    title: "AI integrations",
+    id: "product",
+    short: "Product",
+    title: "Product engineering",
+    lead: "Product engineering",
+    rest: "from prototype to shipped",
     summary:
-      "Drop real intelligence into the apps you already run, without rebuilding from scratch.",
-    capabilities: [
-      "Existing web and mobile apps",
-      "Model and API wiring",
-      "Incremental rollout",
+      "Full-stack web and mobile products where AI is the product, or a feature dropped into the app you already run.",
+    services: [
+      {
+        id: "ai-products",
+        title: "AI-powered products",
+        summary:
+          "End-to-end apps where AI is the product, not a feature. Prototype to production.",
+        capabilities: ["Web and mobile", "Product strategy", "MVPs"],
+      },
+      {
+        id: "integrations",
+        title: "AI integrations",
+        summary:
+          "Real intelligence inside the apps you already run, without a rebuild.",
+        capabilities: ["Model and API wiring", "Incremental rollout"],
+      },
+    ],
+    deliverables: [
+      "Clickable prototype",
+      "Production app",
+      "API & data layer",
+      "CI/CD",
+      "Handover docs",
     ],
   },
   {
-    id: "agents",
-    title: "Agentic systems",
-    summary:
-      "Agents and workflows that plan, act, and use tools to get real work done reliably.",
-    capabilities: [
-      "Multi-step workflows",
-      "Tool use and orchestration",
-      "Evaluation and guardrails",
-    ],
-  },
-  {
-    id: "mcp",
-    title: "MCP servers",
-    summary:
-      "Design and implement Model Context Protocol servers that connect models to your systems.",
-    capabilities: [
-      "Custom MCP servers",
-      "Tool and resource design",
-      "Secure data access",
-    ],
-  },
-  {
-    id: "fine-tuning",
-    title: "Fine-tuning & evals",
-    summary:
-      "Tune models to your domain and measure them honestly with evaluation harnesses you can trust.",
-    capabilities: [
-      "Dataset and fine-tuning",
-      "Evaluation pipelines",
-      "Quality benchmarking",
-    ],
-  },
-  {
-    id: "rag",
-    title: "RAG architecture",
-    summary:
-      "Retrieval systems that ground answers in your data — built to scale for enterprises and startups.",
-    capabilities: [
-      "Retrieval pipelines",
-      "Vector and hybrid search",
-      "Enterprise integrations",
-    ],
-  },
-  {
-    id: "branding",
+    id: "brand",
+    short: "Brand",
     title: "Brand & experience",
+    lead: "Brand & experience",
+    rest: "that makes AI feel human",
     summary:
-      "Design branding and product experiences that make AI products feel considered and human.",
-    capabilities: ["Brand systems", "Product design", "Design-to-build"],
+      "Identity, product design and websites that make technical products feel considered, clear and trustworthy.",
+    services: [
+      {
+        id: "branding",
+        title: "Brand systems",
+        summary:
+          "Naming, identity, logo and a design system your team can build with.",
+        capabilities: ["Identity", "Design systems", "Guidelines"],
+      },
+      {
+        id: "experience",
+        title: "Product & web design",
+        summary:
+          "Interfaces and marketing sites designed and built by the same team.",
+        capabilities: ["UI/UX", "Websites", "Motion"],
+      },
+    ],
+    deliverables: [
+      "Logo & identity",
+      "Brand guidelines",
+      "Design system",
+      "Website",
+      "Launch assets",
+    ],
   },
 ];
+
+/** Every service, flattened — used for marquees and tag lists. */
+export const services: Service[] = pillars.flatMap((pillar) => pillar.services);

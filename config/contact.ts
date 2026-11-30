@@ -1,4 +1,12 @@
-/** Option sets for the contact form selects. Keep labels human and concise. */
+/** Option sets for the contact form. Keep labels human and concise. */
+export const projectTypeOptions = [
+  "AI system",
+  "Product build",
+  "Brand & identity",
+  "Website",
+  "Not sure yet",
+] as const;
+
 export const budgetOptions = [
   "Under $10k",
   "$10k – $25k",
@@ -12,9 +20,10 @@ export const timelineOptions = [
   "ASAP",
   "1–3 months",
   "3–6 months",
-  "Exploring / no fixed date",
+  "Exploring",
 ] as const;
 
+export type ProjectType = (typeof projectTypeOptions)[number];
 export type Budget = (typeof budgetOptions)[number];
 export type Timeline = (typeof timelineOptions)[number];
 
@@ -23,6 +32,7 @@ export interface ContactPayload {
   email: string;
   company: string;
   brief: string;
+  projectTypes: string[];
   budget: string;
   timeline: string;
 }

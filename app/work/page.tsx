@@ -1,41 +1,35 @@
 import type { Metadata } from "next";
 
 import { Cta } from "@/components/sections/cta";
-import { PageHeader } from "@/components/sections/page-header";
-import { ProjectCard } from "@/components/sections/project-card";
-import { Reveal } from "@/components/ui/reveal";
-import { Section } from "@/components/ui/section";
+import { PageHero } from "@/components/sections/page-hero";
+import { WorkIndex } from "@/components/sections/work-index";
+import { Container } from "@/components/ui/container";
 import { projects } from "@/config/projects";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected projects from Loop — agentic systems, AI integrations, MCP servers, and AI products shipped for founders and teams.",
+    "Selected projects from Loop: agentic systems, AI integrations, MCP servers, products and brands designed and shipped for founders and teams.",
+  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Work"
-        title="Things we've built"
-        description="A selection of AI systems and products we've designed and shipped. Details are illustrative placeholders, ready to be swapped for real case studies."
+      <PageHero
+        label="Work"
+        meta={`${projects.length.toString().padStart(2, "0")} projects`}
+        title={[{ text: "Things we've" }, { text: "built", tone: "dim" }]}
+        description="AI systems, products and brands we've designed and shipped. Filter by discipline, or switch to the grid to see the work."
       />
-
-      <Section>
-        <div className="grid gap-6 sm:grid-cols-2">
-          {projects.map((project, index) => (
-            <Reveal
-              key={project.slug}
-              delay={(index % 2) * 80}
-              className="h-full"
-            >
-              <ProjectCard project={project} />
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
+      <section className="pb-24 sm:pb-36">
+        <Container>
+          <WorkIndex projects={projects} />
+          <p className="mt-8 label text-dim">
+            Names and details are illustrative.
+          </p>
+        </Container>
+      </section>
       <Cta />
     </>
   );

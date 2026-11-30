@@ -1,0 +1,51 @@
+import { SplitText } from "@/components/motion/reveal";
+import { WorkList } from "@/components/sections/work-list";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { SectionLabel } from "@/components/ui/section-label";
+import { projects } from "@/config/projects";
+
+export function SelectedWork({
+  index,
+  total,
+}: {
+  index: number;
+  total: number;
+}) {
+  const years = projects.map((project) => Number(project.year));
+  const range = `${Math.min(...years)}–${Math.max(...years)}`;
+
+  return (
+    <section
+      id="work"
+      className="scroll-mt-20 py-24 sm:py-36"
+      aria-labelledby="work-title"
+    >
+      <Container>
+        <SectionLabel
+          index={index}
+          total={total}
+          meta={`${projects.length.toString().padStart(2, "0")} projects · ${range}`}
+        >
+          Selected work
+        </SectionLabel>
+        <div className="mt-12 mb-14 flex flex-wrap items-end justify-between gap-6">
+          <SplitText
+            as="h2"
+            id="work-title"
+            stop
+            text={[{ text: "Work that" }, { text: "ships", tone: "dim" }]}
+            className="display-lg"
+          />
+          <Button href="/work" variant="secondary">
+            All work
+          </Button>
+        </div>
+        <WorkList projects={projects} />
+        <p className="mt-6 label text-dim">
+          Names and details are illustrative.
+        </p>
+      </Container>
+    </section>
+  );
+}
