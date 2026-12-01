@@ -1,5 +1,42 @@
 # Changelog
 
+## [0.2.0](https://github.com/theloopdotmedia/theloop/compare/v0.1.0...v0.2.0) (2026-12-01)
+
+
+### Features
+
+* add dark mode toggle ([dbad95a](https://github.com/theloopdotmedia/theloop/commit/dbad95a5ba4c51bbffb9f6ec94617aca2942dfa0))
+* add dark mode toggle ([a7042e5](https://github.com/theloopdotmedia/theloop/commit/a7042e559452961f1216531d6c044bc61f0905ad))
+* add error, loading and legal pages and redesign 404 ([17dc748](https://github.com/theloopdotmedia/theloop/commit/17dc7484b8ebe7e7261e656171e16e3001555332))
+* add framer motion animations ([8edb936](https://github.com/theloopdotmedia/theloop/commit/8edb9362724494d8d5583247775507f50149839c))
+* add framer motion animations ([8d0345f](https://github.com/theloopdotmedia/theloop/commit/8d0345f93d929c6d26f8ae9de1568eb7ca970314))
+* add home, contact pages ([bbe2481](https://github.com/theloopdotmedia/theloop/commit/bbe2481eca3fce5c855a0d56f054ec9b800503d2))
+* add home, contact pages ([484cbb6](https://github.com/theloopdotmedia/theloop/commit/484cbb604c6a698aa1854ea99bfbd49fa6e08fee))
+* add reveal animations ([14adc11](https://github.com/theloopdotmedia/theloop/commit/14adc116a8edb633e94605839a80f625bb7092f0))
+* add reveal animations ([9a412a6](https://github.com/theloopdotmedia/theloop/commit/9a412a66d8c890669b60482721d963909f6d7291))
+* **analytics:** add consent-gated Google Analytics and cookie banner ([cd5fe0d](https://github.com/theloopdotmedia/theloop/commit/cd5fe0d01ac9f8531c80d28bbacbb8feb1c7c692))
+* brand system v2.1 and full site rebuild ([121134c](https://github.com/theloopdotmedia/theloop/commit/121134c924672e80461b7d9f7d745b0428d5af0d))
+* **brand:** add brand system v2.1 foundation ([0cf63ee](https://github.com/theloopdotmedia/theloop/commit/0cf63ee942e5714fca0e908d84ea3ce1c7867e83))
+* **brand:** add social and logo kit ([4229e35](https://github.com/theloopdotmedia/theloop/commit/4229e35c8b81403c52365ea031622625441e0632))
+* **cms:** move pages, sections and work to Contentful ([156e5bf](https://github.com/theloopdotmedia/theloop/commit/156e5bff8de9c1f3da176bf4a8279eb1f9cedb17))
+* **cms:** move pages, sections and work to Contentful ([e8e5cba](https://github.com/theloopdotmedia/theloop/commit/e8e5cbae624869585c83f8b6183537f025ed9fd7))
+* **contact:** block spam bots on the enquiry form ([d297d50](https://github.com/theloopdotmedia/theloop/commit/d297d501353225f5f8e9efa532d779f94c177003))
+* **contact:** send enquiries via EmailJS ([659b8a5](https://github.com/theloopdotmedia/theloop/commit/659b8a5ec37f0d972e462950e8dcb71f74b78866))
+* **layout:** make the site responsive from mobile up to 4K ([9794194](https://github.com/theloopdotmedia/theloop/commit/9794194c71ae8ba27f4030a61ee3ccad3ca408d7))
+* **pages:** rebuild home, work, services, about and contact ([ef71387](https://github.com/theloopdotmedia/theloop/commit/ef71387bb34156e224238b740a199f3f7cba4e74))
+* **seo:** add per-page share images, metadata and structured data ([234a34f](https://github.com/theloopdotmedia/theloop/commit/234a34ffac2bac84c94aa0feef9792ac00b70e48))
+* **ui:** add motion primitives and new layout shell ([c67d9ea](https://github.com/theloopdotmedia/theloop/commit/c67d9eae868ea2b6615d7e2529577d4440333b9f))
+* **work:** add real projects with themed covers and galleries ([5a43efd](https://github.com/theloopdotmedia/theloop/commit/5a43efd892979f6efd40f638b53ee15096e2b7ef))
+* **work:** real projects with themed covers and galleries ([4bacfab](https://github.com/theloopdotmedia/theloop/commit/4bacfaba25d94f78b0e806b56f6473b8329166da))
+
+
+### Bug Fixes
+
+* **home:** equal-height capability cards so the sticky stack covers cleanly ([f28c475](https://github.com/theloopdotmedia/theloop/commit/f28c4753c01a41c0773febc8083dd067ab993545))
+* **logo:** draw the real glyph so the hero mark no longer flickers ([ed6b81a](https://github.com/theloopdotmedia/theloop/commit/ed6b81aaf9129f1caf5fa584e94184c649bc9cbf))
+
+## Changelog
+
 All notable changes to this project are documented in this file.
 
 This project adheres to [Conventional Commits](https://www.conventionalcommits.org)
