@@ -10,7 +10,7 @@ export const siteConfig = {
   positioning: "An AI studio that designs, builds & brands.",
   description:
     "Loop is an AI studio that designs, builds and brands. We ship agentic systems, AI products, MCP servers and the brands around them for founders and teams who want AI that runs in production.",
-  email: "hi@theloopmedia.com",
+  email: "team.theloop@gmail.com",
   keywords: [
     "AI studio",
     "AI product development",
@@ -52,8 +52,8 @@ export const siteConfig = {
   socials: {
     instagram: {
       label: "Instagram",
-      handle: "@theloop.media",
-      href: "https://instagram.com/theloop.media",
+      handle: "@theloopdotmedia",
+      href: "https://www.instagram.com/theloopdotmedia/",
     },
     youtube: {
       label: "YouTube",
@@ -68,7 +68,7 @@ export const siteConfig = {
     threads: {
       label: "Threads",
       handle: "@theloopdotmedia",
-      href: "https://www.threads.net/@theloopdotmedia",
+      href: "https://www.threads.com/@theloopdotmedia",
     },
   },
 } as const;
