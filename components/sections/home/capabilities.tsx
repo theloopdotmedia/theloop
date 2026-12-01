@@ -45,22 +45,22 @@ export function Capabilities({
         {/*
           Stacking only works when every card is the same height: a shorter
           card pinned over a taller one leaves the taller card peeking out
-          below it. So on desktop each card gets one fixed height, and the
-          list gets bottom padding so the last card holds before release.
-          On small screens cards just flow.
+          below it. So when the stack fits the screen each card gets one fixed
+          height, and the list gets bottom padding so the last card holds before
+          release. Elsewhere cards just flow.
         */}
-        <ol className="mt-16 grid gap-6 lg:pb-[12vh]">
+        <ol className="mt-16 grid gap-6 stack:pb-[12vh]">
           {pillars.map((pillar, i) => (
             <li
               key={pillar.id}
-              className="lg:sticky lg:top-(--stack-top)"
+              className="stack:sticky stack:top-(--stack-top)"
               style={
                 {
                   "--stack-top": `calc(var(--header-h) + 1rem + ${i * 1.75}rem)`,
                 } as React.CSSProperties
               }
             >
-              <article className="grid gap-10 rounded-md border border-border bg-surface p-6 sm:p-10 lg:h-[44rem] lg:grid-cols-12 lg:gap-8 lg:overflow-hidden lg:p-14">
+              <article className="grid gap-10 rounded-md border border-border bg-surface p-6 sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-14 stack:h-[45rem] stack:overflow-hidden">
                 <div className="flex flex-col justify-between gap-10 lg:col-span-6">
                   <div>
                     <p className="label text-accent">

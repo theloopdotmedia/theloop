@@ -94,7 +94,7 @@ export function Footer() {
       <div className="mt-20 px-4 sm:mt-28 sm:px-8 lg:px-10" aria-hidden>
         <Wordmark
           orbit
-          className="mx-auto w-full max-w-[1600px] text-foreground"
+          className="mx-auto w-full max-w-page text-foreground"
           title=""
         />
       </div>

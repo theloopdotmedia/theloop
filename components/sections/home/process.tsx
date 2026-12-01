@@ -48,8 +48,8 @@ function StepCard({ step, index }: { step: Step; index: number }) {
 }
 
 /**
- * On large screens the section pins and the steps travel sideways as you
- * scroll, with the Signal dot tracking progress along a rail. Smaller
+ * On large, tall-enough screens the section pins and the steps travel sideways as you
+ * scroll, with the Signal dot tracking progress along a rail. Other
  * screens and reduced-motion visitors get a plain vertical list.
  */
 export function Process({ index, total }: { index: number; total: number }) {
@@ -109,7 +109,7 @@ export function Process({ index, total }: { index: number; total: number }) {
       {/* Vertical layout */}
       <section
         aria-labelledby="process-title"
-        className={cn("py-24 sm:py-36", reduce ? "block" : "lg:hidden")}
+        className={cn("py-24 sm:py-36", reduce ? "block" : "pin:hidden")}
       >
         <Container>
           {header("process-title")}
@@ -128,14 +128,14 @@ export function Process({ index, total }: { index: number; total: number }) {
         <section
           ref={sectionRef}
           aria-labelledby="process-title-pinned"
-          className="relative hidden h-[320vh] lg:block"
+          className="relative hidden h-[320vh] pin:block"
         >
           <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-(--header-h)">
             <Container>{header("process-title-pinned")}</Container>
             <m.div
               ref={trackRef}
               style={{ x }}
-              className="mt-14 flex w-max gap-6 pr-10 pl-[max(2.5rem,calc((100vw-1600px)/2+2.5rem))]"
+              className="mt-14 flex w-max gap-6 pr-10 pl-[max(2.5rem,calc((100vw-var(--container-page))/2+2.5rem))]"
             >
               {process.map((step, i) => (
                 <div
