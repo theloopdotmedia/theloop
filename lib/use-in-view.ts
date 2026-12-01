@@ -44,11 +44,3 @@ export function useInView<T extends Element>({
 
   return [ref, inView] as const;
 }
-
-/** True when the visitor asked for reduced motion. Safe during SSR. */
-export function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}

@@ -27,7 +27,6 @@ export interface Project {
   results: ProjectResult[];
   /** Cover art pattern and hue (degrees) for the generated cover. */
   cover: { pattern: "orbit" | "grid" | "stack" | "wave"; hue: number };
-  featured: boolean;
 }
 
 export const projects: Project[] = [
@@ -54,7 +53,6 @@ export const projects: Project[] = [
       { value: "0", label: "Prompt changes shipped without evals" },
     ],
     cover: { pattern: "orbit", hue: 14 },
-    featured: true,
   },
   {
     slug: "ledger-support-copilot",
@@ -79,7 +77,6 @@ export const projects: Project[] = [
       { value: "0", label: "Platform migrations needed" },
     ],
     cover: { pattern: "grid", hue: 210 },
-    featured: true,
   },
   {
     slug: "northwind-mcp",
@@ -104,7 +101,6 @@ export const projects: Project[] = [
       { value: "4+", label: "AI clients supported" },
     ],
     cover: { pattern: "stack", hue: 150 },
-    featured: true,
   },
   {
     slug: "harbor-onboarding",
@@ -129,11 +125,8 @@ export const projects: Project[] = [
       { value: "Built in", label: "Human review in the flow" },
     ],
     cover: { pattern: "wave", hue: 32 },
-    featured: false,
   },
 ];
-
-export const featuredProjects = projects.filter((project) => project.featured);
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

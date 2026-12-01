@@ -9,7 +9,6 @@
 
 /** Wordmark viewBox: ascender (710) to descender (150), first ink to last. */
 export const WORDMARK_VIEWBOX = "75 -710 1955 860";
-export const WORDMARK_ASPECT = 1955 / 860;
 
 /** Individual letter outlines, in order, positioned with Geist kerning. */
 export const GLYPHS = [

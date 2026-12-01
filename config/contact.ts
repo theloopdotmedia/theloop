@@ -23,10 +23,6 @@ export const timelineOptions = [
   "Exploring",
 ] as const;
 
-export type ProjectType = (typeof projectTypeOptions)[number];
-export type Budget = (typeof budgetOptions)[number];
-export type Timeline = (typeof timelineOptions)[number];
-
 export interface ContactPayload {
   name: string;
   email: string;

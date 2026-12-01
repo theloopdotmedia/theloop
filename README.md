@@ -45,7 +45,7 @@ It loads only after a visitor accepts the cookie banner.
 | `app/api/contact/` | Contact endpoint: wire to email, CRM or Slack here       |
 
 To edit content, change `config/` only. Projects in `config/projects.ts`
-become `/work/[slug]` pages, and `featured: true` puts one on the home page.
+become `/work/[slug]` pages.
 
 ## Docs
 

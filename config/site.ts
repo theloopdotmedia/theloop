@@ -7,7 +7,6 @@ export const siteConfig = {
   wordmark: "loop",
   domain: "theloopmedia.com",
   url: "https://theloopmedia.com",
-  tagline: "Minimal by design. Smart by content. Always in the loop.",
   positioning: "An AI studio that designs, builds & brands.",
   description:
     "Loop is an AI studio that designs, builds and brands. We ship agentic systems, AI products, MCP servers and the brands around them for founders and teams who want AI that runs in production.",
@@ -55,5 +54,3 @@ export const siteConfig = {
     },
   },
 } as const;
-
-export type SiteConfig = typeof siteConfig;
