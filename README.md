@@ -27,6 +27,11 @@ pnpm dev   # http://localhost:3000
 Set `NEXT_PUBLIC_GA_ID` (e.g. in `.env.local`) to turn on Google Analytics.
 It loads only after a visitor accepts the cookie banner.
 
+The contact form emails enquiries through [EmailJS](https://www.emailjs.com).
+Set `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` and
+`EMAILJS_PRIVATE_KEY`, and allow API calls from non-browser apps in the
+EmailJS account's security settings.
+
 | Command                   | What it does                         |
 | ------------------------- | ------------------------------------ |
 | `pnpm build` · `start`    | Production build and serve           |
@@ -44,7 +49,7 @@ It loads only after a visitor accepts the cookie banner.
 | `lib/brand.ts`     | Logo geometry, the single source for every rendering     |
 | `lib/seo.ts`       | Page metadata helper and JSON-LD (schema.org) builders   |
 | `lib/og.tsx`       | Share-card and app-icon renderer for `opengraph-image`s  |
-| `app/api/contact/` | Contact endpoint: wire to email, CRM or Slack here       |
+| `app/api/contact/` | Contact endpoint: validates and emails via EmailJS       |
 
 To edit content, change `config/` only. Projects in `config/projects.ts`
 become `/work/[slug]` pages.
