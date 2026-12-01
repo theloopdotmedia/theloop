@@ -67,7 +67,7 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div
-        className="flex flex-col items-start gap-8 rounded-md border border-border bg-surface p-8 sm:p-12"
+        className="flex flex-col items-start gap-8 card p-8 sm:p-12"
         role="status"
       >
         <Mark orbit draw className="w-20 text-foreground" />

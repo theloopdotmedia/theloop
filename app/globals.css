@@ -161,6 +161,16 @@ body {
   text-transform: uppercase;
 }
 
+/* Raised panel: steps, engagements, capability cards. */
+@utility card {
+  @apply rounded-md border border-border bg-surface;
+}
+
+/* Cells separated by 1px hairlines; give each cell `bg-background`. */
+@utility hairline-grid {
+  @apply grid gap-px overflow-hidden rounded-md border border-border bg-border;
+}
+
 /* ---------- Lenis smooth scroll ---------- */
 
 html.lenis,
@@ -300,6 +310,11 @@ html.lenis body {
   }
 }
 
+/* Entrance fade. Set `--delay` (and `--duration`) per element. */
+.fade-in {
+  animation: fade-in var(--duration, 1s) ease-out var(--delay, 0s) both;
+}
+
 @keyframes dot-fall {
   0%,
   30% {
@@ -327,6 +342,10 @@ html.lenis body {
   }
 }
 
+.dot-fall {
+  animation: dot-fall 2.4s var(--ease-out-expo) 0.4s both;
+}
+
 .animate-pulse-dot {
   animation: pulse-dot 2s ease-in-out infinite;
 }
@@ -338,6 +357,11 @@ html.lenis body {
   to {
     transform: none;
   }
+}
+
+/* Staggered by `--i`, the link's position in the menu. */
+.menu-link-in {
+  animation: menu-link-in 0.8s var(--ease-out-expo) calc(var(--i) * 60ms) both;
 }
 
 /* ---------- Reduced motion ---------- */

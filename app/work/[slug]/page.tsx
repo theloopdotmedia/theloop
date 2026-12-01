@@ -8,6 +8,7 @@ import { Cta } from "@/components/sections/cta";
 import { Container } from "@/components/ui/container";
 import { ProjectCover } from "@/components/ui/project-cover";
 import { SectionLabel } from "@/components/ui/section-label";
+import { Stat } from "@/components/ui/stat";
 import { getNextProject, getProjectBySlug, projects } from "@/config/projects";
 import { pad } from "@/lib/utils";
 
@@ -61,15 +62,14 @@ export default async function ProjectPage({ params }: PageProps) {
     <article>
       <section className="pt-[calc(var(--header-h)+2.5rem)] pb-12 sm:pt-[calc(var(--header-h)+4rem)]">
         <Container>
-          <div className="flex items-baseline justify-between gap-6 border-t border-border pt-4 label text-muted">
+          <SectionLabel meta={project.category}>
             <Link
               href="/work"
               className="transition-colors hover:text-foreground"
             >
               ← All work
             </Link>
-            <span>{project.category}</span>
-          </div>
+          </SectionLabel>
           <SplitText
             as="h1"
             immediate
@@ -79,8 +79,8 @@ export default async function ProjectPage({ params }: PageProps) {
             className="mt-12 display-xl sm:mt-16"
           />
           <p
-            className="mt-8 max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.2] font-medium tracking-[-0.03em] text-pretty text-muted"
-            style={{ animation: "fade-in 1s ease-out 0.5s both" }}
+            className="fade-in mt-8 max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.2] font-medium tracking-[-0.03em] text-pretty text-muted"
+            style={{ "--delay": "0.5s" } as React.CSSProperties}
           >
             {project.summary}
           </p>
@@ -89,8 +89,10 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <Container>
         <div
-          className="overflow-hidden rounded-md"
-          style={{ animation: "fade-in 1.2s ease-out 0.6s both" }}
+          className="fade-in"
+          style={
+            { "--duration": "1.2s", "--delay": "0.6s" } as React.CSSProperties
+          }
         >
           <ProjectCover project={project} />
         </div>
@@ -122,12 +124,8 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <Container>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="overflow-hidden rounded-md">
-            <ProjectCover project={project} variant={1} showTitle={false} />
-          </div>
-          <div className="overflow-hidden rounded-md">
-            <ProjectCover project={project} variant={2} showTitle={false} />
-          </div>
+          <ProjectCover project={project} variant={1} showTitle={false} />
+          <ProjectCover project={project} variant={2} showTitle={false} />
         </div>
       </Container>
 
@@ -141,10 +139,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 delay={i * 80}
                 className="flex flex-col gap-4 border-border sm:border-r sm:pr-6 sm:not-first:pl-6 sm:last:border-r-0"
               >
-                <dt className="order-2 label text-muted">{result.label}</dt>
-                <dd className="order-1 text-[clamp(3rem,6vw,6rem)] leading-[0.9] font-medium tracking-[-0.06em]">
-                  {result.value}
-                </dd>
+                <Stat label={result.label}>{result.value}</Stat>
               </Reveal>
             ))}
           </dl>
@@ -169,11 +164,12 @@ export default async function ProjectPage({ params }: PageProps) {
                 {next.category} · {next.year}
               </p>
             </div>
-            <div className="overflow-hidden rounded-md lg:col-span-5">
-              <div className="transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]">
-                <ProjectCover project={next} showTitle={false} />
-              </div>
-            </div>
+            <ProjectCover
+              project={next}
+              showTitle={false}
+              zoom
+              className="lg:col-span-5"
+            />
           </Link>
         </Container>
       </section>

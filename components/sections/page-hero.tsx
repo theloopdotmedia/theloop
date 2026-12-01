@@ -32,8 +32,8 @@ export function PageHero({
         />
         {description ? (
           <div
-            className="mt-12 grid gap-8 lg:grid-cols-12"
-            style={{ animation: "fade-in 1s ease-out 0.5s both" }}
+            className="fade-in mt-12 grid gap-8 lg:grid-cols-12"
+            style={{ "--delay": "0.5s" } as React.CSSProperties}
           >
             <div className="text-lg text-pretty text-muted sm:text-xl lg:col-span-6 lg:col-start-7">
               {description}

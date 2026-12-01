@@ -65,14 +65,9 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                 onClick={onClose}
                 className={cn(
                   "flex items-baseline justify-between py-4 text-[clamp(2.75rem,13vw,4.5rem)] leading-none font-medium tracking-[-0.05em]",
+                  open && "menu-link-in",
                 )}
-                style={
-                  open
-                    ? {
-                        animation: `menu-link-in 0.8s var(--ease-out-expo) ${index * 60}ms both`,
-                      }
-                    : undefined
-                }
+                style={{ "--i": index } as React.CSSProperties}
               >
                 <span>
                   {item.label}

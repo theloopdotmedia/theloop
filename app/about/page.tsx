@@ -7,7 +7,9 @@ import { Cta } from "@/components/sections/cta";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Mark } from "@/components/ui/logo";
+import { Section } from "@/components/ui/section";
 import { SectionLabel } from "@/components/ui/section-label";
+import { Stat } from "@/components/ui/stat";
 import { siteConfig } from "@/config/site";
 import { principles, stats } from "@/config/studio";
 import { pad } from "@/lib/utils";
@@ -45,7 +47,7 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="py-20 sm:py-28" aria-labelledby="story-title">
+      <Section aria-labelledby="story-title">
         <Container>
           <SectionLabel>Story</SectionLabel>
           <h2 id="story-title" className="sr-only">
@@ -76,16 +78,16 @@ export default function AboutPage() {
             </Reveal>
           </div>
         </Container>
-      </section>
+      </Section>
 
       {/* Values */}
-      <section className="py-20 sm:py-28" aria-labelledby="values-title">
+      <Section aria-labelledby="values-title">
         <Container>
           <SectionLabel meta="From the 2025 brand">Values</SectionLabel>
           <h2 id="values-title" className="sr-only">
             Values
           </h2>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-3">
+          <ul className="mt-12 hairline-grid md:grid-cols-3">
             {values.map((value) => (
               <li
                 key={value.title}
@@ -102,10 +104,10 @@ export default function AboutPage() {
             ))}
           </ul>
         </Container>
-      </section>
+      </Section>
 
       {/* How we work */}
-      <section className="py-20 sm:py-28" aria-labelledby="how-title">
+      <Section aria-labelledby="how-title">
         <Container>
           <SectionLabel meta={`${principles.length} principles`}>
             How we work
@@ -137,13 +139,13 @@ export default function AboutPage() {
             </ol>
           </div>
         </Container>
-      </section>
+      </Section>
 
       {/* Founder */}
-      <section className="py-20 sm:py-28" aria-labelledby="founder-title">
+      <Section aria-labelledby="founder-title">
         <Container>
           <SectionLabel>Founder</SectionLabel>
-          <div className="mt-12 grid gap-10 rounded-md border border-border bg-surface p-7 sm:p-12 lg:grid-cols-12">
+          <div className="mt-12 grid gap-10 card p-7 sm:p-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 id="founder-title" className="display-sm">
                 Nithin Pradeep
@@ -170,21 +172,20 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
-          <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-4">
+          <dl className="mt-4 hairline-grid grid-cols-2 lg:grid-cols-4">
             {stats.map((stat) => (
               <div
                 key={stat.label}
                 className="flex flex-col gap-3 bg-background p-6 sm:p-8"
               >
-                <dt className="order-2 label text-muted">{stat.label}</dt>
-                <dd className="order-1 text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.9] font-medium tracking-[-0.055em]">
+                <Stat label={stat.label} size="sm">
                   <Counter value={stat.value} suffix={stat.suffix} />
-                </dd>
+                </Stat>
               </div>
             ))}
           </dl>
         </Container>
-      </section>
+      </Section>
 
       <Cta />
     </>

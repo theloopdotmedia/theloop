@@ -6,7 +6,9 @@ import { Cta } from "@/components/sections/cta";
 import { FaqList } from "@/components/sections/faq";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/section";
 import { SectionLabel } from "@/components/ui/section-label";
+import { Tag } from "@/components/ui/tag";
 import { pillars } from "@/config/services";
 import { engagements, faqs, process } from "@/config/studio";
 import { pad } from "@/lib/utils";
@@ -45,11 +47,11 @@ export default function ServicesPage() {
       </PageHero>
 
       {pillars.map((pillar, i) => (
-        <section
+        <Section
           key={pillar.id}
           id={pillar.id}
           aria-labelledby={`${pillar.id}-title`}
-          className="scroll-mt-20 py-20 sm:py-28"
+          className="scroll-mt-20"
         >
           <Container>
             <SectionLabel
@@ -99,23 +101,20 @@ export default function ServicesPage() {
                   <p className="label text-muted">You get</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {pillar.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-full border border-border-strong px-3 py-1.5 label text-muted"
-                      >
+                      <Tag as="li" key={item}>
                         {item}
-                      </li>
+                      </Tag>
                     ))}
                   </ul>
                 </div>
               </div>
             </div>
           </Container>
-        </section>
+        </Section>
       ))}
 
       {/* Engagement models */}
-      <section className="py-20 sm:py-28" aria-labelledby="engage-title">
+      <Section aria-labelledby="engage-title">
         <Container>
           <SectionLabel meta="Fixed scope or ongoing">
             Ways to work together
@@ -136,7 +135,7 @@ export default function ServicesPage() {
                 as="li"
                 key={engagement.title}
                 delay={i * 80}
-                className="flex flex-col justify-between gap-12 rounded-md border border-border bg-surface p-7 sm:p-9"
+                className="flex flex-col justify-between gap-12 card p-7 sm:p-9"
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-4">
@@ -167,16 +166,16 @@ export default function ServicesPage() {
             ))}
           </ul>
         </Container>
-      </section>
+      </Section>
 
       {/* Process summary */}
-      <section className="py-20 sm:py-28" aria-labelledby="steps-title">
+      <Section aria-labelledby="steps-title">
         <Container>
           <SectionLabel meta={`${process.length} steps`}>Process</SectionLabel>
           <h2 id="steps-title" className="sr-only">
             Process
           </h2>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 hairline-grid sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step, i) => (
               <li
                 key={step.title}
@@ -194,10 +193,10 @@ export default function ServicesPage() {
             ))}
           </ol>
         </Container>
-      </section>
+      </Section>
 
       {/* FAQ */}
-      <section className="py-20 sm:py-28" aria-labelledby="faq-title">
+      <Section aria-labelledby="faq-title">
         <Container>
           <SectionLabel meta={`${faqs.length} questions`}>FAQ</SectionLabel>
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
@@ -213,7 +212,7 @@ export default function ServicesPage() {
             </div>
           </div>
         </Container>
-      </section>
+      </Section>
 
       <Cta />
     </>

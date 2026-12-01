@@ -2,24 +2,23 @@ import { SplitText } from "@/components/motion/split-text";
 import { WorkList } from "@/components/sections/work-list";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
+import {
+  SectionLabel,
+  type SectionPosition,
+} from "@/components/ui/section-label";
 import { projects } from "@/config/projects";
 import { pad } from "@/lib/utils";
 
-export function SelectedWork({
-  index,
-  total,
-}: {
-  index: number;
-  total: number;
-}) {
+export function SelectedWork({ index, total }: SectionPosition) {
   const years = projects.map((project) => Number(project.year));
   const range = `${Math.min(...years)}–${Math.max(...years)}`;
 
   return (
-    <section
+    <Section
+      size="lg"
       id="work"
-      className="scroll-mt-20 py-24 sm:py-36"
+      className="scroll-mt-20"
       aria-labelledby="work-title"
     >
       <Container>
@@ -47,6 +46,6 @@ export function SelectedWork({
           Names and details are illustrative.
         </p>
       </Container>
-    </section>
+    </Section>
   );
 }

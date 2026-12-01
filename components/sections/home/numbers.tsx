@@ -2,7 +2,12 @@ import { Counter } from "@/components/motion/counter";
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { Marquee } from "@/components/ui/marquee";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
+import {
+  SectionLabel,
+  type SectionPosition,
+} from "@/components/ui/section-label";
+import { Stat } from "@/components/ui/stat";
 import { services } from "@/config/services";
 import { stats } from "@/config/studio";
 
@@ -12,9 +17,9 @@ const marqueeItems = [
   "Websites",
 ];
 
-export function Numbers({ index, total }: { index: number; total: number }) {
+export function Numbers({ index, total }: SectionPosition) {
   return (
-    <section className="py-24 sm:py-36" aria-labelledby="numbers-title">
+    <Section size="lg" aria-labelledby="numbers-title">
       <Container>
         <SectionLabel index={index} total={total}>
           In numbers
@@ -29,10 +34,9 @@ export function Numbers({ index, total }: { index: number; total: number }) {
               delay={i * 80}
               className="flex flex-col gap-4 border-border py-8 pr-6 odd:border-r max-lg:border-b lg:border-r lg:not-first:pl-8 lg:last:border-r-0"
             >
-              <dt className="order-2 label text-muted">{stat.label}</dt>
-              <dd className="order-1 text-[clamp(3.5rem,8vw,8rem)] leading-[0.85] font-medium tracking-[-0.06em]">
+              <Stat label={stat.label} size="lg">
                 <Counter value={stat.value} suffix={stat.suffix} />
-              </dd>
+              </Stat>
             </Reveal>
           ))}
         </dl>
@@ -57,6 +61,6 @@ export function Numbers({ index, total }: { index: number; total: number }) {
           ))}
         />
       </div>
-    </section>
+    </Section>
   );
 }

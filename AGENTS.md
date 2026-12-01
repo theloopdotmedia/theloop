@@ -22,7 +22,8 @@ without asking.
 
 - `config/`: **all copy and data** (site, nav, services, projects, studio,
   contact). Never hardcode copy, links, emails or stats in components.
-- `components/ui/`: primitives (Button, Container, SectionLabel, Logo…).
+- `components/ui/`: primitives (Button, Container, Section, SectionLabel, Tag,
+  Stat, Logo…). `card` and `hairline-grid` utilities live in `globals.css`.
 - `components/motion/`: Reveal, SplitText, Magnetic, Cursor, Counter.
 - `components/sections/`: page sections, which are built from the primitives above.
 - `lib/brand.ts`: the only source of logo geometry. `lib/utils.ts` → `cn()`,

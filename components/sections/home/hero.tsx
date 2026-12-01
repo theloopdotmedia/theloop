@@ -61,16 +61,16 @@ export function Hero() {
         {/* Lead + CTAs */}
         <div className="grid items-end gap-8 border-t border-border pt-6 lg:grid-cols-12">
           <p
-            className="max-w-[46ch] text-lg text-pretty text-muted sm:text-xl lg:col-span-6"
-            style={{ animation: "fade-in 1s ease-out 0.7s both" }}
+            className="fade-in max-w-[46ch] text-lg text-pretty text-muted sm:text-xl lg:col-span-6"
+            style={{ "--delay": "0.7s" } as React.CSSProperties}
           >
             We design, build and ship AI that runs in production, plus the
             products and brands around it. One team, from first prototype to
             launch.
           </p>
           <div
-            className="flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end"
-            style={{ animation: "fade-in 1s ease-out 0.85s both" }}
+            className="fade-in flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end"
+            style={{ "--delay": "0.85s" } as React.CSSProperties}
           >
             <Magnetic>
               <Button href="/contact" size="lg">

@@ -4,13 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { Mark } from "@/components/ui/logo";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
+import {
+  SectionLabel,
+  type SectionPosition,
+} from "@/components/ui/section-label";
 import { StatusDot } from "@/components/ui/status-dot";
 import { siteConfig } from "@/config/site";
 
-interface CtaProps {
-  index?: number;
-  total?: number;
+interface CtaProps extends Partial<SectionPosition> {
   title?: Segment[];
 }
 
@@ -22,7 +24,7 @@ const defaultTitle: Segment[] = [
 /** Closing call to action, shared by every page. */
 export function Cta({ index, total, title = defaultTitle }: CtaProps) {
   return (
-    <section className="py-24 sm:py-36" aria-labelledby="cta-title">
+    <Section size="lg" aria-labelledby="cta-title">
       <Container>
         <SectionLabel
           index={index}
@@ -59,6 +61,6 @@ export function Cta({ index, total, title = defaultTitle }: CtaProps) {
           </div>
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

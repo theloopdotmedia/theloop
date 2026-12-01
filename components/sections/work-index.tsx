@@ -97,11 +97,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                   data-cursor="View"
                   className="group grid gap-5"
                 >
-                  <div className="overflow-hidden rounded-md">
-                    <div className="transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
-                      <ProjectCover project={project} />
-                    </div>
-                  </div>
+                  <ProjectCover project={project} zoom />
                   <div className="flex items-baseline justify-between gap-4">
                     <h2 className="display-sm">
                       {project.title}

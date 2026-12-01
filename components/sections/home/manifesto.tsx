@@ -11,7 +11,11 @@ import { useRef } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
+import {
+  SectionLabel,
+  type SectionPosition,
+} from "@/components/ui/section-label";
 
 const MANIFESTO =
   "Most AI work stops at the demo. We build what comes after: agents that run in production, products people trust, and brands that make them feel considered";
@@ -38,7 +42,7 @@ function Word({
 }
 
 /** Scroll-scrubbed statement: words light up as you read down the page. */
-export function Manifesto({ index, total }: { index: number; total: number }) {
+export function Manifesto({ index, total }: SectionPosition) {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -48,7 +52,7 @@ export function Manifesto({ index, total }: { index: number; total: number }) {
   const words = MANIFESTO.split(" ");
 
   return (
-    <section className="py-24 sm:py-36" aria-labelledby="manifesto-title">
+    <Section size="lg" aria-labelledby="manifesto-title">
       <Container>
         <SectionLabel index={index} total={total}>
           Manifesto
@@ -96,6 +100,6 @@ export function Manifesto({ index, total }: { index: number; total: number }) {
           ))}
         </Reveal>
       </Container>
-    </section>
+    </Section>
   );
 }

@@ -33,13 +33,7 @@ export default function NotFound() {
           >
             <path d={MARK_PATH} fill="currentColor" />
             <g transform={`translate(${rest.x} ${rest.y})`}>
-              <circle
-                r={DOT.r}
-                className="fill-signal"
-                style={{
-                  animation: "dot-fall 2.4s var(--ease-out-expo) 0.4s both",
-                }}
-              />
+              <circle r={DOT.r} className="dot-fall fill-signal" />
             </g>
           </svg>
         </div>

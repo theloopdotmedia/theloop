@@ -3,7 +3,12 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitText } from "@/components/motion/split-text";
 import { Container } from "@/components/ui/container";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
+import {
+  SectionLabel,
+  type SectionPosition,
+} from "@/components/ui/section-label";
+import { Tag } from "@/components/ui/tag";
 import { pillars } from "@/config/services";
 import { pad } from "@/lib/utils";
 
@@ -11,15 +16,9 @@ import { pad } from "@/lib/utils";
  * Three pillars as sticky stacked cards: each one pins below the header and
  * the next slides over it, offset so the stack stays readable.
  */
-export function Capabilities({
-  index,
-  total,
-}: {
-  index: number;
-  total: number;
-}) {
+export function Capabilities({ index, total }: SectionPosition) {
   return (
-    <section className="py-24 sm:py-36" aria-labelledby="capabilities-title">
+    <Section size="lg" aria-labelledby="capabilities-title">
       <Container>
         <SectionLabel
           index={index}
@@ -62,7 +61,7 @@ export function Capabilities({
                 } as React.CSSProperties
               }
             >
-              <article className="grid gap-10 rounded-md border border-border bg-surface p-6 sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-14 stack:h-[45rem] stack:overflow-hidden">
+              <article className="grid gap-10 card p-6 sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-14 stack:h-[45rem] stack:overflow-hidden">
                 <div className="flex flex-col justify-between gap-10 lg:col-span-6">
                   <div>
                     <p className="label text-accent">{pad(i + 1)}</p>
@@ -94,12 +93,9 @@ export function Capabilities({
                   </ul>
                   <Reveal as="ul" className="flex flex-wrap gap-2">
                     {pillar.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-full border border-border-strong px-3 py-1.5 label text-muted"
-                      >
+                      <Tag as="li" key={item}>
                         {item}
-                      </li>
+                      </Tag>
                     ))}
                   </Reveal>
                 </div>
@@ -108,6 +104,6 @@ export function Capabilities({
           ))}
         </ol>
       </Container>
-    </section>
+    </Section>
   );
 }

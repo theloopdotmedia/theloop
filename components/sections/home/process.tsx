@@ -11,20 +11,23 @@ import { useEffect, useRef, useState } from "react";
 
 import { SplitText } from "@/components/motion/split-text";
 import { Container } from "@/components/ui/container";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
+import {
+  SectionLabel,
+  type SectionPosition,
+} from "@/components/ui/section-label";
+import { Tag } from "@/components/ui/tag";
 import { process, type Step } from "@/config/studio";
 import { cn, pad } from "@/lib/utils";
 
 function StepCard({ step, index }: { step: Step; index: number }) {
   return (
-    <article className="flex h-full flex-col justify-between gap-12 rounded-md border border-border bg-surface p-7 sm:p-10">
+    <article className="flex h-full flex-col justify-between gap-12 card p-7 sm:p-10">
       <div className="flex items-start justify-between gap-6">
         <span className="text-[clamp(4rem,8vw,8rem)] leading-[0.8] font-medium tracking-[-0.06em] text-dim">
           {pad(index + 1)}
         </span>
-        <span className="rounded-full border border-border-strong px-3 py-1.5 label text-muted">
-          {step.duration}
-        </span>
+        <Tag>{step.duration}</Tag>
       </div>
       <div className="grid gap-5">
         <h3 className="display-sm">
@@ -52,7 +55,7 @@ function StepCard({ step, index }: { step: Step; index: number }) {
  * scroll, with the Signal dot tracking progress along a rail. Other
  * screens and reduced-motion visitors get a plain vertical list.
  */
-export function Process({ index, total }: { index: number; total: number }) {
+export function Process({ index, total }: SectionPosition) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -107,9 +110,10 @@ export function Process({ index, total }: { index: number; total: number }) {
   return (
     <>
       {/* Vertical layout */}
-      <section
+      <Section
+        size="lg"
         aria-labelledby="process-title"
-        className={cn("py-24 sm:py-36", reduce ? "block" : "pin:hidden")}
+        className={reduce ? "block" : "pin:hidden"}
       >
         <Container>
           {header("process-title")}
@@ -121,7 +125,7 @@ export function Process({ index, total }: { index: number; total: number }) {
             ))}
           </ol>
         </Container>
-      </section>
+      </Section>
 
       {/* Pinned horizontal layout */}
       {reduce ? null : (

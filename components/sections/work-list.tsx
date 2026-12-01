@@ -41,9 +41,11 @@ export function WorkList({ projects }: { projects: Project[] }) {
               onFocus={() => setActive(null)}
               className="group grid grid-cols-12 items-baseline gap-x-4 gap-y-3 py-6 transition-colors sm:py-9"
             >
-              <div className="col-span-12 mb-3 overflow-hidden rounded-md md:hidden">
-                <ProjectCover project={project} showTitle={false} />
-              </div>
+              <ProjectCover
+                project={project}
+                showTitle={false}
+                className="col-span-12 mb-3 md:hidden"
+              />
               <span className="col-span-2 label text-dim sm:col-span-1">
                 {pad(index + 1)}
               </span>
