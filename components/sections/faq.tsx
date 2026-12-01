@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
-import type { Faq } from "@/config/studio";
+import type { Faq } from "@/lib/content";
 import { pad } from "@/lib/utils";
 
 /**
@@ -11,7 +11,7 @@ export function FaqList({ items }: { items: Faq[] }) {
     <Reveal as="div" className="border-b border-border">
       {items.map((item, index) => (
         <details
-          key={item.question}
+          key={item.sys.id}
           className="group border-t border-border [&_summary::-webkit-details-marker]:hidden"
         >
           <summary className="grid cursor-pointer list-none grid-cols-[3rem_1fr_auto] items-baseline gap-4 py-6 sm:grid-cols-[4rem_1fr_auto] sm:py-8">

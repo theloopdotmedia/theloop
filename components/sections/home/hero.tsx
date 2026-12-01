@@ -8,8 +8,11 @@ import { StatusDot } from "@/components/ui/status-dot";
 import { hero } from "@/config/home";
 import { siteConfig } from "@/config/site";
 import { ui } from "@/config/ui";
+import type { Page } from "@/lib/content";
+import { headlineSegments } from "@/lib/utils";
 
-export function Hero() {
+/** Home hero: meta bar, the page headline beside the mark, intro and CTAs. */
+export function Hero({ page }: { page: Page }) {
   return (
     <section className="relative flex min-h-[100svh] flex-col pt-[calc(var(--header-h)+1.5rem)] pb-10 sm:pb-14">
       <Container className="flex flex-1 flex-col">
@@ -44,7 +47,7 @@ export function Hero() {
             immediate
             delay={150}
             stop
-            text={hero.title}
+            text={headlineSegments(page)}
             className="text-[clamp(3rem,8.4vw,10rem)] leading-[0.9] font-medium tracking-[-0.06em] text-balance lg:col-span-9"
           />
           <div className="order-first flex justify-end lg:order-none lg:col-span-3">
@@ -63,7 +66,7 @@ export function Hero() {
             className="fade-in max-w-[46ch] text-lg text-pretty text-muted sm:text-xl lg:col-span-6"
             style={{ "--delay": "0.7s" } as React.CSSProperties}
           >
-            {hero.lead}
+            {page.intro}
           </p>
           <div
             className="fade-in flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end"

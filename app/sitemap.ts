@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 
 import { legalNav, mainNav } from "@/config/nav";
-import { projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
+import { getProjectSlugs } from "@/lib/content";
 import { projectImagePath } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const slugs = await getProjectSlugs();
   const now = new Date();
   // Each route's share card, listed so image search can find it.
   const entry = (
@@ -22,9 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("", 1),
     ...mainNav.map((item) => entry(item.href, 0.8)),
-    ...projects.map((project) =>
-      entry(`/work/${project.slug}`, 0.6, projectImagePath(project.slug)),
-    ),
+    ...slugs.map((slug) => entry(`/work/${slug}`, 0.6, projectImagePath(slug))),
     ...Object.values(legalNav).map((item) => entry(item.href, 0.2)),
   ];
 }

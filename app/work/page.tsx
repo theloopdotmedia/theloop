@@ -1,28 +1,39 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { Cta } from "@/components/sections/cta";
 import { PageHero } from "@/components/sections/page-hero";
+import { PageSections } from "@/components/sections/page-sections";
 import { WorkIndex } from "@/components/sections/work-index";
 import { Container } from "@/components/ui/container";
-import { projects, workPage } from "@/config/projects";
+import { workPage } from "@/config/projects";
 import { ui } from "@/config/ui";
+import { getPage, getProjects } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { pad } from "@/lib/utils";
+import { headlineSegments, pad } from "@/lib/utils";
 
-export const metadata: Metadata = pageMetadata({
-  title: workPage.label,
-  description: workPage.metaDescription,
-  path: "/work",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPage("work");
+  return page
+    ? pageMetadata({
+        title: page.title,
+        description: page.seoDescription,
+        path: "/work",
+      })
+    : {};
+}
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const [page, projects] = await Promise.all([getPage("work"), getProjects()]);
+  if (!page) notFound();
+
   return (
     <>
       <PageHero
-        label={workPage.label}
+        label={page.title}
         meta={workPage.meta(pad(projects.length))}
-        title={workPage.title}
-        description={workPage.description}
+        title={headlineSegments(page)}
+        description={page.intro}
       />
       <section className="pb-24 sm:pb-36">
         <Container>
@@ -30,6 +41,7 @@ export default function WorkPage() {
           <p className="mt-8 label text-dim">{ui.illustrative}</p>
         </Container>
       </section>
+      <PageSections sections={page.sections} />
       <Cta />
     </>
   );

@@ -1,6 +1,8 @@
+import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 
 import type { Segment } from "@/components/motion/split-text";
+import { mainNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
 import {
   DOT,
@@ -11,6 +13,8 @@ import {
   RING_OFFSET_X,
   WORDMARK_VIEWBOX,
 } from "@/lib/brand";
+import { getPage } from "@/lib/content";
+import { headlineSegments } from "@/lib/utils";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -190,4 +194,22 @@ export function markImage(size: number) {
     </div>,
     { width: size, height: size },
   );
+}
+
+/** Alt text for a page's share card, from its nav label. */
+export function pageOgAlt(href: string) {
+  const label = mainNav.find((item) => item.href === href)?.label;
+  return label ? `${label} — ${siteConfig.name}` : siteConfig.name;
+}
+
+/** Share card for a Contentful page: its title, headline and intro. */
+export async function pageOgImage(slug: string) {
+  const page = await getPage(slug);
+  if (!page) notFound();
+
+  return ogImage({
+    kicker: page.title,
+    title: headlineSegments(page),
+    body: page.intro ?? undefined,
+  });
 }

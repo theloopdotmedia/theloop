@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 
-import { getProjectBySlug, projectPage, workPage } from "@/config/projects";
+import { projectPage, workPage } from "@/config/projects";
 import { siteConfig } from "@/config/site";
+import { getProject } from "@/lib/content";
 import { ogContentType, ogImage, ogSize } from "@/lib/og";
 
 interface ImageProps {
@@ -10,7 +11,7 @@ interface ImageProps {
 
 /** One card per case study, so the alt text can name the project. */
 export async function generateImageMetadata({ params }: ImageProps) {
-  const project = getProjectBySlug((await params).slug);
+  const project = await getProject((await params).slug, false);
   if (!project) return [];
 
   return [
@@ -25,7 +26,7 @@ export async function generateImageMetadata({ params }: ImageProps) {
 
 /** Case-study share card. */
 export default async function OpengraphImage({ params }: ImageProps) {
-  const project = getProjectBySlug((await params).slug);
+  const project = await getProject((await params).slug, false);
   if (!project) notFound();
 
   return ogImage({

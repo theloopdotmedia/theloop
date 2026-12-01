@@ -10,16 +10,14 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { SplitText } from "@/components/motion/split-text";
+import type { SectionProps } from "@/components/sections/page-sections";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import {
-  SectionLabel,
-  type SectionPosition,
-} from "@/components/ui/section-label";
+import { SectionLabel } from "@/components/ui/section-label";
 import { Tag } from "@/components/ui/tag";
-import { processSection } from "@/config/home";
-import { process, type Step } from "@/config/studio";
-import { cn, pad } from "@/lib/utils";
+import { sectionCopy } from "@/config/sections";
+import type { Step } from "@/lib/content";
+import { cn, headlineSegments, pad } from "@/lib/utils";
 
 function StepCard({ step, index }: { step: Step; index: number }) {
   return (
@@ -56,7 +54,12 @@ function StepCard({ step, index }: { step: Step; index: number }) {
  * scroll, with the Signal dot tracking progress along a rail. Other
  * screens and reduced-motion visitors get a plain vertical list.
  */
-export function Process({ index, total }: SectionPosition) {
+export function ProcessTimeline({
+  section,
+  index,
+  total,
+}: SectionProps<"SectionProcess">) {
+  const { steps } = section;
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -72,8 +75,8 @@ export function Process({ index, total }: SectionPosition) {
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const step = Math.min(
-      process.length - 1,
-      Math.max(0, Math.floor(((value - 0.05) / 0.9) * process.length)),
+      steps.length - 1,
+      Math.max(0, Math.floor(((value - 0.05) / 0.9) * steps.length)),
     );
     setActiveStep(step);
   });
@@ -94,15 +97,15 @@ export function Process({ index, total }: SectionPosition) {
       <SectionLabel
         index={index}
         total={total}
-        meta={processSection.meta(process.length)}
+        meta={sectionCopy.process.timeline(steps.length)}
       >
-        {processSection.label}
+        {section.label}
       </SectionLabel>
       <SplitText
         as="h2"
         id={id}
         stop
-        text={processSection.title}
+        text={headlineSegments(section)}
         className="mt-12 display-lg"
       />
     </>
@@ -119,8 +122,8 @@ export function Process({ index, total }: SectionPosition) {
         <Container>
           {header("process-title")}
           <ol className="mt-14 grid gap-4 md:grid-cols-2">
-            {process.map((step, i) => (
-              <li key={step.title}>
+            {steps.map((step, i) => (
+              <li key={step.sys.id}>
                 <StepCard step={step} index={i} />
               </li>
             ))}
@@ -142,9 +145,9 @@ export function Process({ index, total }: SectionPosition) {
               style={{ x }}
               className="mt-14 flex w-max gap-6 pr-10 pl-[max(2.5rem,calc((100vw-var(--container-page))/2+2.5rem))]"
             >
-              {process.map((step, i) => (
+              {steps.map((step, i) => (
                 <div
-                  key={step.title}
+                  key={step.sys.id}
                   className={cn(
                     "h-[52vh] w-[38vw] max-w-[36rem] transition-opacity duration-500",
                     i === activeStep ? "opacity-100" : "opacity-55",

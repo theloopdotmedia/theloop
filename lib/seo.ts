@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 
-import { founder } from "@/config/about";
-import type { Project } from "@/config/projects";
 import { siteConfig, socials } from "@/config/site";
-import type { Faq } from "@/config/studio";
+import type { Faq, Project } from "@/lib/content";
 
 /** Open Graph fields every page shares. Pages replace openGraph wholesale. */
 export const openGraphBase = {
@@ -59,8 +57,8 @@ export const siteJsonLd = {
       },
       founder: {
         "@type": "Person",
-        name: founder.name,
-        url: founder.link.href,
+        name: siteConfig.founder.name,
+        url: siteConfig.founder.url,
       },
       sameAs: socials.map((social) => social.href),
     },
@@ -105,7 +103,7 @@ export function projectJsonLd(project: Project) {
     description: project.summary,
     abstract: project.challenge,
     genre: project.category,
-    dateCreated: project.year,
+    dateCreated: String(project.year),
     keywords: [...project.services, ...project.stack].join(", "),
     image: absolute(projectImagePath(project.slug)),
     creator: { "@id": organizationId },

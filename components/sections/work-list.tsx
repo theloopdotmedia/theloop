@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { ProjectCover } from "@/components/ui/project-cover";
-import type { Project } from "@/config/projects";
 import { ui } from "@/config/ui";
+import type { ProjectSummary } from "@/lib/content";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { useSpringPoint } from "@/lib/use-spring-point";
 import { cn, pad } from "@/lib/utils";
@@ -15,8 +15,8 @@ import { cn, pad } from "@/lib/utils";
  * Large numbered rows. On fine pointers, a cover preview follows the cursor
  * while you hover a row; on touch, each row shows its cover inline.
  */
-export function WorkList({ projects }: { projects: Project[] }) {
-  const [active, setActive] = useState<Project | null>(null);
+export function WorkList({ projects }: { projects: ProjectSummary[] }) {
+  const [active, setActive] = useState<ProjectSummary | null>(null);
   const { x, y, springX, springY } = useSpringPoint({
     stiffness: 300,
     damping: 30,

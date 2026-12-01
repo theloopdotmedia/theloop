@@ -1,8 +1,11 @@
-import type { Project } from "@/config/projects";
+import type { ProjectSummary } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 interface ProjectCoverProps {
-  project: Pick<Project, "title" | "category" | "cover">;
+  project: Pick<
+    ProjectSummary,
+    "title" | "category" | "coverPattern" | "coverHue"
+  >;
   /** Alternate compositions of the same pattern, for galleries. */
   variant?: 0 | 1 | 2;
   /** Show the project title on the art. */
@@ -29,7 +32,7 @@ export function ProjectCover({
   zoom = false,
   className,
 }: ProjectCoverProps) {
-  const { pattern, hue } = project.cover;
+  const { coverPattern: pattern, coverHue: hue } = project;
   const bg = `hsl(${hue} 22% 9%)`;
   const tint = `hsl(${hue} 30% 16%)`;
   const accent = `hsl(${hue} 95% 60%)`;

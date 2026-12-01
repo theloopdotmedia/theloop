@@ -4,13 +4,13 @@ import type { Metadata, Viewport } from "next";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { PreviewBanner } from "@/components/layout/preview-banner";
 import { Cursor } from "@/components/motion/cursor";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { CookieConsent } from "@/components/ui/cookie-consent";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { founder } from "@/config/about";
 import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
 import { brandHex } from "@/lib/og";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
   applicationName: siteConfig.name,
-  authors: [{ name: founder.name, url: founder.link.href }],
+  authors: [{ name: siteConfig.founder.name, url: siteConfig.founder.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "technology",
@@ -84,6 +84,7 @@ export default function RootLayout({
             <ScrollProgress />
             <Cursor />
             <CookieConsent />
+            <PreviewBanner />
           </SmoothScroll>
         </MotionProvider>
       </body>

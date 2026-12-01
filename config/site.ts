@@ -11,6 +11,11 @@ export const siteConfig = {
   description:
     "Loop is an AI studio that designs, builds and brands. We ship agentic systems, AI products, MCP servers and the brands around them for founders and teams who want AI that runs in production.",
   email: "team.theloop@gmail.com",
+  /** For metadata and structured data; the About page bio is in Contentful. */
+  founder: {
+    name: "Nithin Pradeep",
+    url: "https://portfolio-nithin.vercel.app/",
+  },
   keywords: [
     "AI studio",
     "AI product development",

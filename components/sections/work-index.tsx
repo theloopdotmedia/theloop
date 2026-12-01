@@ -5,33 +5,39 @@ import { useState } from "react";
 
 import { WorkList } from "@/components/sections/work-list";
 import { ProjectCover } from "@/components/ui/project-cover";
-import { type Project, workPage } from "@/config/projects";
-import { pillars } from "@/config/services";
+import { workPage } from "@/config/projects";
 import { ui } from "@/config/ui";
+import type { ProjectSummary } from "@/lib/content";
 import { cn, pad } from "@/lib/utils";
 
-type Filter = "all" | (typeof pillars)[number]["id"];
 type View = "list" | "grid";
 
-const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: workPage.allFilter },
-  ...pillars.map((pillar) => ({ id: pillar.id, label: pillar.short })),
-];
+const ALL = "all";
 
-/** Filterable project index with a list ↔ grid toggle. */
-export function WorkIndex({ projects }: { projects: Project[] }) {
-  const [filter, setFilter] = useState<Filter>("all");
+/**
+ * Filterable project index with a list ↔ grid toggle. Filters are the
+ * disciplines the projects use, in the order they first appear, so an empty
+ * filter never shows.
+ */
+export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
+  const [filter, setFilter] = useState(ALL);
   const [view, setView] = useState<View>("list");
 
-  const visible =
-    filter === "all"
-      ? projects
-      : projects.filter((project) => project.disciplines.includes(filter));
+  const disciplines = projects.flatMap((project) => project.disciplines);
+  const filters = [
+    { id: ALL, label: workPage.allFilter },
+    ...[...new Map(disciplines.map((d) => [d.key, d.shortName]))].map(
+      ([id, label]) => ({ id, label }),
+    ),
+  ];
 
-  const count = (id: Filter) =>
-    id === "all"
-      ? projects.length
-      : projects.filter((project) => project.disciplines.includes(id)).length;
+  const matches = (id: string) =>
+    id === ALL
+      ? projects
+      : projects.filter((project) =>
+          project.disciplines.some((discipline) => discipline.key === id),
+        );
+  const visible = matches(filter);
 
   return (
     <div>
@@ -55,7 +61,9 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               )}
             >
               {item.label}
-              <sup className="text-[0.625rem] opacity-60">{count(item.id)}</sup>
+              <sup className="text-[0.625rem] opacity-60">
+                {matches(item.id).length}
+              </sup>
             </button>
           ))}
         </div>

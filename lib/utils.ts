@@ -1,3 +1,5 @@
+import type { Segment } from "@/components/motion/split-text";
+
 type ClassValue = string | number | null | false | undefined;
 
 /**
@@ -10,3 +12,16 @@ export function cn(...classes: ClassValue[]): string {
 
 /** Two-digit index, e.g. 3 → "03", used for every numbered list. */
 export const pad = (n: number) => n.toString().padStart(2, "0");
+
+/** A two-tone headline for SplitText: full color, then the dimmed half. */
+export function headlineSegments({
+  headline,
+  headlineDim,
+}: {
+  headline: string;
+  headlineDim: string | null;
+}): Segment[] {
+  return headlineDim
+    ? [{ text: headline }, { text: headlineDim, tone: "dim" }]
+    : [{ text: headline }];
+}

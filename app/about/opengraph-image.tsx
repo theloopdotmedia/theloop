@@ -1,16 +1,10 @@
-import { aboutPage } from "@/config/about";
-import { siteConfig } from "@/config/site";
-import { ogContentType, ogImage, ogSize, segmentsText } from "@/lib/og";
+import { ogContentType, ogSize, pageOgAlt, pageOgImage } from "@/lib/og";
 
-export const alt = `${segmentsText(aboutPage.title)} — ${siteConfig.name}`;
+export const alt = pageOgAlt("/about");
 export const size = ogSize;
 export const contentType = ogContentType;
 
-/** About share card. */
+/** About share card, from the page in Contentful. */
 export default function OpengraphImage() {
-  return ogImage({
-    kicker: aboutPage.label,
-    title: aboutPage.title,
-    body: aboutPage.description,
-  });
+  return pageOgImage("about");
 }

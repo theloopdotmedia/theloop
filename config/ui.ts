@@ -20,6 +20,7 @@ export const ui = {
   loading: "Loading",
   marquee: { label: "Scrolling list", play: "Play", pause: "Pause" },
   menu: { label: "Menu", open: "Menu", close: "Close" },
+  preview: { label: "Previewing drafts", exit: "Exit preview" },
   footer: {
     contactLabel: "Get in touch",
     contactBody: "Tell us what you're building. We reply within",

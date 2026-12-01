@@ -1,16 +1,10 @@
-import { workPage } from "@/config/projects";
-import { siteConfig } from "@/config/site";
-import { ogContentType, ogImage, ogSize, segmentsText } from "@/lib/og";
+import { ogContentType, ogSize, pageOgAlt, pageOgImage } from "@/lib/og";
 
-export const alt = `${segmentsText(workPage.title)} — ${siteConfig.name}`;
+export const alt = pageOgAlt("/work");
 export const size = ogSize;
 export const contentType = ogContentType;
 
-/** Work share card. */
+/** Work share card, from the page in Contentful. */
 export default function OpengraphImage() {
-  return ogImage({
-    kicker: workPage.label,
-    title: workPage.title,
-    body: workPage.description,
-  });
+  return pageOgImage("work");
 }

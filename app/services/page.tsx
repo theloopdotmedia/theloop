@@ -1,42 +1,50 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { Reveal } from "@/components/motion/reveal";
-import { SplitText } from "@/components/motion/split-text";
 import { Cta } from "@/components/sections/cta";
-import { FaqList } from "@/components/sections/faq";
 import { PageHero } from "@/components/sections/page-hero";
-import { Container } from "@/components/ui/container";
-import { JsonLd } from "@/components/ui/json-ld";
-import { Section } from "@/components/ui/section";
-import { SectionLabel } from "@/components/ui/section-label";
-import { Tag } from "@/components/ui/tag";
-import { pillars, servicesPage } from "@/config/services";
-import { engagements, faqs, process } from "@/config/studio";
-import { faqJsonLd, pageMetadata } from "@/lib/seo";
-import { pad } from "@/lib/utils";
+import { PageSections } from "@/components/sections/page-sections";
+import { sectionCopy } from "@/config/sections";
+import { getPage } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { headlineSegments, pad } from "@/lib/utils";
 
-export const metadata: Metadata = pageMetadata({
-  title: servicesPage.label,
-  description: servicesPage.metaDescription,
-  path: "/services",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPage("services");
+  return page
+    ? pageMetadata({
+        title: page.title,
+        description: page.seoDescription,
+        path: "/services",
+      })
+    : {};
+}
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const page = await getPage("services");
+  if (!page) notFound();
+
+  // The hero links to each pillar the page details below.
+  const pillars = page.sections.flatMap((section) =>
+    section.__typename === "SectionPillars" && section.layout === "detail"
+      ? section.pillars
+      : [],
+  );
+
   return (
     <>
-      <JsonLd data={faqJsonLd(faqs)} />
       <PageHero
-        label={servicesPage.label}
-        meta={servicesPage.meta(pillars.length)}
-        title={servicesPage.title}
-        description={servicesPage.description}
+        label={page.title}
+        meta={sectionCopy.pillars.meta(pillars.length)}
+        title={headlineSegments(page)}
+        description={page.intro}
       >
-        <nav aria-label={servicesPage.navLabel} className="mt-14">
+        <nav aria-label={sectionCopy.pillars.nav} className="mt-14">
           <ul className="flex flex-wrap gap-2 label text-muted">
             {pillars.map((pillar, i) => (
-              <li key={pillar.id}>
+              <li key={pillar.sys.id}>
                 <a
-                  href={`#${pillar.id}`}
+                  href={`#${pillar.key}`}
                   className="flex items-center gap-2 rounded-full border border-border-strong px-4 py-2.5 transition-colors hover:border-foreground hover:text-foreground"
                 >
                   <span className="text-accent">{pad(i + 1)}</span>
@@ -47,178 +55,7 @@ export default function ServicesPage() {
           </ul>
         </nav>
       </PageHero>
-
-      {pillars.map((pillar, i) => (
-        <Section
-          key={pillar.id}
-          id={pillar.id}
-          aria-labelledby={`${pillar.id}-title`}
-          className="scroll-mt-20"
-        >
-          <Container>
-            <SectionLabel
-              index={i + 1}
-              total={pillars.length}
-              meta={servicesPage.pillarMeta(pillar.services.length)}
-            >
-              {pillar.title}
-            </SectionLabel>
-            <div className="mt-12 grid gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-6">
-                <SplitText
-                  as="h2"
-                  id={`${pillar.id}-title`}
-                  stop
-                  text={[
-                    { text: pillar.lead },
-                    { text: pillar.rest, tone: "dim" },
-                  ]}
-                  className="display-md text-balance"
-                />
-                <p className="mt-8 max-w-[44ch] text-lg text-pretty text-muted">
-                  {pillar.summary}
-                </p>
-              </div>
-              <div className="grid content-start gap-10 lg:col-span-5 lg:col-start-8">
-                <ul>
-                  {pillar.services.map((service) => (
-                    <Reveal
-                      as="li"
-                      key={service.id}
-                      className="grid gap-2 border-t border-border py-6 last:border-b"
-                    >
-                      <h3 className="text-xl font-medium tracking-[-0.025em]">
-                        {service.title}
-                      </h3>
-                      <p className="text-pretty text-muted">
-                        {service.summary}
-                      </p>
-                      <p className="mt-2 label text-dim">
-                        {service.capabilities.join(" · ")}
-                      </p>
-                    </Reveal>
-                  ))}
-                </ul>
-                <div>
-                  <p className="label text-muted">
-                    {servicesPage.deliverablesLabel}
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {pillar.deliverables.map((item) => (
-                      <Tag as="li" key={item}>
-                        {item}
-                      </Tag>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </Section>
-      ))}
-
-      {/* Engagement models */}
-      <Section aria-labelledby="engage-title">
-        <Container>
-          <SectionLabel meta={servicesPage.engagements.meta}>
-            {servicesPage.engagements.label}
-          </SectionLabel>
-          <SplitText
-            as="h2"
-            id="engage-title"
-            stop
-            text={servicesPage.engagements.title}
-            className="mt-12 display-lg"
-          />
-          <ul className="mt-14 grid gap-4 md:grid-cols-3">
-            {engagements.map((engagement, i) => (
-              <Reveal
-                as="li"
-                key={engagement.title}
-                delay={i * 80}
-                className="flex flex-col justify-between gap-12 card p-7 sm:p-9"
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="display-sm">
-                      {engagement.title}
-                      <span aria-hidden className="stop" />
-                    </h3>
-                    <span className="label text-muted">
-                      {engagement.duration}
-                    </span>
-                  </div>
-                  <p className="mt-6 text-pretty text-muted">
-                    {engagement.body}
-                  </p>
-                </div>
-                <ul className="grid gap-2 border-t border-border pt-6">
-                  {engagement.includes.map((item) => (
-                    <li key={item} className="flex items-center gap-3">
-                      <span
-                        aria-hidden
-                        className="h-1 w-1 rounded-full bg-signal"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </Section>
-
-      {/* Process summary */}
-      <Section aria-labelledby="steps-title">
-        <Container>
-          <SectionLabel meta={servicesPage.process.meta(process.length)}>
-            {servicesPage.process.label}
-          </SectionLabel>
-          <h2 id="steps-title" className="sr-only">
-            {servicesPage.process.title}
-          </h2>
-          <ol className="mt-12 hairline-grid sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((step, i) => (
-              <li
-                key={step.title}
-                className="flex flex-col gap-6 bg-background p-7"
-              >
-                <span className="label text-accent">
-                  {pad(i + 1)} · {step.duration}
-                </span>
-                <h3 className="text-2xl font-medium tracking-[-0.03em]">
-                  {step.title}
-                  <span aria-hidden className="stop" />
-                </h3>
-                <p className="text-pretty text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </Section>
-
-      {/* FAQ */}
-      <Section aria-labelledby="faq-title">
-        <Container>
-          <SectionLabel meta={servicesPage.faq.meta(faqs.length)}>
-            {servicesPage.faq.label}
-          </SectionLabel>
-          <div className="mt-12 grid gap-12 lg:grid-cols-12">
-            <SplitText
-              as="h2"
-              id="faq-title"
-              stop
-              text={servicesPage.faq.title}
-              className="display-md lg:col-span-4"
-            />
-            <div className="lg:col-span-8">
-              <FaqList items={faqs} />
-            </div>
-          </div>
-        </Container>
-      </Section>
-
+      <PageSections sections={page.sections} />
       <Cta />
     </>
   );

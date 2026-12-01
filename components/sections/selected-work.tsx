@@ -1,19 +1,22 @@
 import { SplitText } from "@/components/motion/split-text";
+import type { SectionProps } from "@/components/sections/page-sections";
 import { WorkList } from "@/components/sections/work-list";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import {
-  SectionLabel,
-  type SectionPosition,
-} from "@/components/ui/section-label";
-import { selectedWork } from "@/config/home";
-import { projects } from "@/config/projects";
+import { SectionLabel } from "@/components/ui/section-label";
+import { sectionCopy } from "@/config/sections";
 import { ui } from "@/config/ui";
-import { pad } from "@/lib/utils";
+import { headlineSegments, pad } from "@/lib/utils";
 
-export function SelectedWork({ index, total }: SectionPosition) {
-  const years = projects.map((project) => Number(project.year));
+/** Curated, numbered project list with a link to the full index. */
+export function SelectedWork({
+  section,
+  index,
+  total,
+}: SectionProps<"SectionWork">) {
+  const { projects } = section;
+  const years = projects.map((project) => project.year);
   const range = `${Math.min(...years)}–${Math.max(...years)}`;
 
   return (
@@ -27,16 +30,16 @@ export function SelectedWork({ index, total }: SectionPosition) {
         <SectionLabel
           index={index}
           total={total}
-          meta={selectedWork.meta(pad(projects.length), range)}
+          meta={sectionCopy.work.meta(pad(projects.length), range)}
         >
-          {selectedWork.label}
+          {section.label}
         </SectionLabel>
         <div className="mt-12 mb-14 flex flex-wrap items-end justify-between gap-6">
           <SplitText
             as="h2"
             id="work-title"
             stop
-            text={selectedWork.title}
+            text={headlineSegments(section)}
             className="display-lg"
           />
           <Button href="/work" variant="secondary">

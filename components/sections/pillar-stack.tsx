@@ -2,45 +2,52 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/motion/reveal";
 import { SplitText } from "@/components/motion/split-text";
+import type { SectionProps } from "@/components/sections/page-sections";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import {
-  SectionLabel,
-  type SectionPosition,
-} from "@/components/ui/section-label";
+import { SectionLabel } from "@/components/ui/section-label";
 import { Tag } from "@/components/ui/tag";
-import { capabilities } from "@/config/home";
-import { pillars } from "@/config/services";
-import { pad } from "@/lib/utils";
+import { sectionCopy } from "@/config/sections";
+import { headlineSegments, pad } from "@/lib/utils";
 
 /**
  * Three pillars as sticky stacked cards: each one pins below the header and
  * the next slides over it, offset so the stack stays readable.
  */
-export function Capabilities({ index, total }: SectionPosition) {
+export function PillarStack({
+  section,
+  index,
+  total,
+}: SectionProps<"SectionPillars">) {
+  const { pillars, headline, headlineDim } = section;
+
   return (
     <Section size="lg" aria-labelledby="capabilities-title">
       <Container>
         <SectionLabel
           index={index}
           total={total}
-          meta={capabilities.meta(pillars.length)}
+          meta={sectionCopy.pillars.meta(pillars.length)}
         >
-          {capabilities.label}
+          {section.label}
         </SectionLabel>
         <div className="mt-12 flex flex-wrap items-end justify-between gap-6">
           <SplitText
             as="h2"
             id="capabilities-title"
             stop
-            text={capabilities.title}
+            // Headline is optional on the type (detail layout hides it).
+            text={headlineSegments({
+              headline: headline ?? section.label,
+              headlineDim,
+            })}
             className="display-lg"
           />
           <Link
             href="/services"
             className="label text-muted transition-colors hover:text-foreground"
           >
-            {capabilities.link}
+            {sectionCopy.pillars.link}
           </Link>
         </div>
 
@@ -54,7 +61,7 @@ export function Capabilities({ index, total }: SectionPosition) {
         <ol className="mt-16 grid gap-6 stack:pb-[12vh]">
           {pillars.map((pillar, i) => (
             <li
-              key={pillar.id}
+              key={pillar.sys.id}
               className="stack:sticky stack:top-(--stack-top)"
               style={
                 {
@@ -67,8 +74,8 @@ export function Capabilities({ index, total }: SectionPosition) {
                   <div>
                     <p className="label text-accent">{pad(i + 1)}</p>
                     <h3 className="mt-6 display-md text-balance">
-                      {pillar.lead}{" "}
-                      <span className="text-dim">{pillar.rest}</span>
+                      {pillar.headline}{" "}
+                      <span className="text-dim">{pillar.headlineDim}</span>
                       <span aria-hidden className="stop" />
                     </h3>
                   </div>
@@ -80,7 +87,7 @@ export function Capabilities({ index, total }: SectionPosition) {
                   <ul className="grid">
                     {pillar.services.map((service) => (
                       <li
-                        key={service.id}
+                        key={service.sys.id}
                         className="grid gap-1 border-t border-border py-4 last:border-b"
                       >
                         <span className="text-lg font-medium tracking-[-0.02em]">

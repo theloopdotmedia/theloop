@@ -10,13 +10,10 @@ import {
 import { useRef } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
+import type { SectionProps } from "@/components/sections/page-sections";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import {
-  SectionLabel,
-  type SectionPosition,
-} from "@/components/ui/section-label";
-import { manifesto } from "@/config/home";
+import { SectionLabel } from "@/components/ui/section-label";
 
 function Word({
   children,
@@ -32,23 +29,27 @@ function Word({
 }
 
 /** Scroll-scrubbed statement: words light up as you read down the page. */
-export function Manifesto({ index, total }: SectionPosition) {
+export function Manifesto({
+  section,
+  index,
+  total,
+}: SectionProps<"SectionManifesto">) {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 0.85", "end 0.5"],
   });
-  const words = manifesto.statement.split(" ");
+  const words = section.statement.split(" ");
 
   return (
     <Section size="lg" aria-labelledby="manifesto-title">
       <Container>
         <SectionLabel index={index} total={total}>
-          {manifesto.label}
+          {section.label}
         </SectionLabel>
         <h2 id="manifesto-title" className="sr-only">
-          {manifesto.label}
+          {section.label}
         </h2>
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           <p
@@ -80,7 +81,7 @@ export function Manifesto({ index, total }: SectionPosition) {
           as="ul"
           className="mt-14 flex flex-wrap gap-2 label text-muted lg:ml-[calc(100%/12*2)]"
         >
-          {manifesto.keywords.map((keyword) => (
+          {section.keywords.map((keyword) => (
             <li
               key={keyword}
               className="rounded-full border border-border px-3.5 py-2"

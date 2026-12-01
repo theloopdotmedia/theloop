@@ -20,8 +20,12 @@ without asking.
 
 ## Where things live
 
-- `config/`: **all copy and data** (site, nav, ui, home, about, services,
-  projects, studio, contact). Never hardcode copy, links, emails or stats in components.
+- Contentful: **editorial content** (pages, sections, projects, services…).
+  The model is code in `contentful/migrations/`; read it through the typed
+  queries in `lib/content.ts`. Change the model only with a new migration.
+- `config/`: **site settings and interface copy** (site, nav, ui, home,
+  sections, projects, contact, legal). Never hardcode copy, links, emails or
+  stats in components.
 - `components/ui/`: primitives (Button, Container, Section, SectionLabel, Tag,
   Stat, Skeleton, Logo…). `card` and `hairline-grid` utilities live in `globals.css`.
 - `components/motion/`: Reveal, SplitText, Magnetic, Cursor, Counter.
@@ -51,7 +55,8 @@ These rules apply `BRAND.md` to the code.
 - **Logo:** render only through `<Wordmark />` / `<Mark />`. Never redraw,
   stretch or recolor it outside the theme tokens.
 - **Sections** open with `<SectionLabel />` and sit inside `<Container />`.
-- **Copy** follows the voice section of `BRAND.md` and lives in `config/`.
+- **Copy** follows the voice section of `BRAND.md` and lives in Contentful
+  (content) or `config/` (interface copy).
 
 ## Motion
 

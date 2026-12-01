@@ -10,14 +10,9 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { ProjectCover } from "@/components/ui/project-cover";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Stat } from "@/components/ui/stat";
-import {
-  getNextProject,
-  getProjectBySlug,
-  projectPage,
-  projects,
-  workPage,
-} from "@/config/projects";
+import { projectPage, workPage } from "@/config/projects";
 import { ui } from "@/config/ui";
+import { getProject, getProjects, getProjectSlugs } from "@/lib/content";
 import { breadcrumbJsonLd, pageMetadata, projectJsonLd } from "@/lib/seo";
 import { pad } from "@/lib/utils";
 
@@ -25,15 +20,16 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  const slugs = await getProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProject(slug);
 
   if (!project) {
     return { title: projectPage.notFoundTitle };
@@ -48,13 +44,18 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const [project, projects] = await Promise.all([
+    getProject(slug),
+    getProjects(),
+  ]);
 
   if (!project) {
     notFound();
   }
 
-  const next = getNextProject(project.slug);
+  // The project after this one in /work order, wrapping around.
+  const position = projects.findIndex((item) => item.slug === project.slug);
+  const next = projects[(position + 1) % projects.length] ?? project;
   const story = [
     { label: projectPage.story.challenge, body: project.challenge },
     { label: projectPage.story.approach, body: project.approach },
@@ -62,7 +63,7 @@ export default async function ProjectPage({ params }: PageProps) {
   ];
   const meta = [
     { label: projectPage.meta.client, value: project.client },
-    { label: projectPage.meta.year, value: project.year },
+    { label: projectPage.meta.year, value: String(project.year) },
     { label: projectPage.meta.services, value: project.services.join(", ") },
     { label: projectPage.meta.stack, value: project.stack.join(", ") },
   ];
@@ -151,7 +152,7 @@ export default async function ProjectPage({ params }: PageProps) {
           <dl className="mt-10 grid gap-y-10 sm:grid-cols-3">
             {project.results.map((result, i) => (
               <Reveal
-                key={result.label}
+                key={result.sys.id}
                 delay={i * 80}
                 className="flex flex-col gap-4 border-border sm:border-r sm:pr-6 sm:not-first:pl-6 sm:last:border-r-0"
               >
