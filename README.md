@@ -41,7 +41,6 @@ EmailJS account's security settings.
 | `pnpm build` · `start`    | Production build and serve           |
 | `pnpm lint` · `typecheck` | ESLint and `tsc` (both must pass)    |
 | `pnpm format`             | Prettier with Tailwind class sorting |
-| `pnpm changelog`          | Update `CHANGELOG.md` from commits   |
 | `pnpm cf:migrate <file>`  | Apply a Contentful content migration |
 
 ## Where things live
@@ -59,6 +58,7 @@ EmailJS account's security settings.
 | `app/api/contact/`    | Contact endpoint: validates and emails via EmailJS      |
 | `app/api/draft/`      | Draft Mode on/off, for Contentful previews              |
 | `app/api/revalidate/` | Publish webhook: refreshes cached content               |
+| `.github/`            | Release workflow and Dependabot config                  |
 
 ## Content
 
@@ -97,3 +97,10 @@ against `master`, and update the types and queries in `lib/content.ts`.
 
 Husky runs lint and format on commit, and commitlint enforces
 [Conventional Commits](https://www.conventionalcommits.org).
+
+Releases are automatic: on each push to `main`,
+[release-please](https://github.com/googleapis/release-please) opens or
+updates a release PR that bumps the version and writes `CHANGELOG.md` from
+those commits. Merging it tags the release and publishes it on GitHub. Merge
+`main` back into `dev` afterwards. Dependabot opens weekly dependency PRs
+against `dev`.
