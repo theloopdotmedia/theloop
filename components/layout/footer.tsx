@@ -1,14 +1,15 @@
 import Link from "next/link";
 
 import { BackToTop } from "@/components/layout/back-to-top";
+import { CookieSettings } from "@/components/layout/cookie-settings";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { LiveClock, StatusDot } from "@/components/ui/live-clock";
+import { LiveClock } from "@/components/ui/live-clock";
 import { Wordmark } from "@/components/ui/logo";
-import { mainNav } from "@/config/nav";
-import { siteConfig } from "@/config/site";
-
-const socials = Object.values(siteConfig.socials);
+import { StatusDot } from "@/components/ui/status-dot";
+import { legalNav, mainNav } from "@/config/nav";
+import { siteConfig, socials } from "@/config/site";
+import { ui } from "@/config/ui";
 
 export function Footer() {
   return (
@@ -16,23 +17,22 @@ export function Footer() {
       <Container>
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="label text-muted">Get in touch</p>
+            <p className="label text-muted">{ui.footer.contactLabel}</p>
             <CopyEmail
               className="mt-5"
               linkClassName="text-[clamp(1.75rem,3.6vw,3.25rem)] leading-none font-medium tracking-[-0.045em]"
             />
             <p className="mt-6 max-w-sm text-muted">
-              Tell us what you&apos;re building. We reply within{" "}
-              {siteConfig.replyTime}.
+              {ui.footer.contactBody} {siteConfig.replyTime}.
             </p>
           </div>
 
-          <nav aria-label="Footer" className="lg:col-span-2">
-            <p className="label text-muted">Sitemap</p>
+          <nav aria-label={ui.landmarks.footer} className="lg:col-span-2">
+            <p className="label text-muted">{ui.footer.sitemap}</p>
             <ul className="mt-5 grid gap-2.5">
               <li>
                 <Link href="/" className="transition-colors hover:text-accent">
-                  Home
+                  {ui.footer.home}
                 </Link>
               </li>
               {mainNav.map((item) => (
@@ -49,7 +49,7 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-2">
-            <p className="label text-muted">Follow</p>
+            <p className="label text-muted">{ui.footer.follow}</p>
             <ul className="mt-5 grid gap-2.5">
               {socials.map((social) => (
                 <li key={social.href}>
@@ -73,7 +73,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="label text-muted">Studio</p>
+            <p className="label text-muted">{ui.footer.studio}</p>
             <ul className="mt-5 grid gap-2.5">
               <li>
                 {siteConfig.location.city}, {siteConfig.location.country}
@@ -93,7 +93,7 @@ export function Footer() {
       <div className="mt-20 px-4 sm:mt-28 sm:px-8 lg:px-10" aria-hidden>
         <Wordmark
           orbit
-          className="mx-auto w-full max-w-[1600px] text-foreground"
+          className="mx-auto w-full max-w-page text-foreground"
           title=""
         />
       </div>
@@ -101,12 +101,23 @@ export function Footer() {
       <Container>
         <div className="mt-8 flex flex-col gap-3 border-t border-border py-6 label text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Minimal by design.
+            © {new Date().getFullYear()} {siteConfig.name}.{" "}
+            {ui.footer.signoff[0]}
           </p>
-          <p className="hidden md:block">
-            Smart by content. Always in the loop.
-          </p>
-          <BackToTop />
+          <p className="hidden md:block">{ui.footer.signoff[1]}</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {Object.values(legalNav).map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <CookieSettings />
+            <BackToTop />
+          </div>
         </div>
       </Container>
     </footer>

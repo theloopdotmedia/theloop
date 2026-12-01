@@ -1,16 +1,17 @@
-import { cn } from "@/lib/utils";
+import { cn, pad } from "@/lib/utils";
 
-interface SectionLabelProps {
-  /** Position in a real sequence, e.g. 2 of 6. Omit for unnumbered labels. */
-  index?: number;
-  total?: number;
+/** Where a section sits in the page's numbered sequence, e.g. 2 of 6. */
+export interface SectionPosition {
+  index: number;
+  total: number;
+}
+
+interface SectionLabelProps extends Partial<SectionPosition> {
   children: React.ReactNode;
   /** Right-aligned meta, e.g. "04 projects · 2024–2025". */
   meta?: React.ReactNode;
   className?: string;
 }
-
-const pad = (n: number) => n.toString().padStart(2, "0");
 
 /** Mono label row with a hairline — opens every section. */
 export function SectionLabel({

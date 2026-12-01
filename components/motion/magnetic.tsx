@@ -1,8 +1,9 @@
 "use client";
 
-import { m, useMotionValue, useSpring } from "motion/react";
+import { m } from "motion/react";
 import { useRef } from "react";
 
+import { useSpringPoint } from "@/lib/use-spring-point";
 import { cn } from "@/lib/utils";
 
 interface MagneticProps {
@@ -22,10 +23,11 @@ export function Magnetic({
   className,
 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });
-  const springY = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
+  const { x, y, springX, springY } = useSpringPoint({
+    stiffness: 220,
+    damping: 18,
+    mass: 0.4,
+  });
 
   function handleMove(event: React.PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse" || !ref.current) return;

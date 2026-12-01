@@ -9,22 +9,24 @@ import {
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { SplitText } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
+import type { SectionProps } from "@/components/sections/page-sections";
 import { Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/section";
 import { SectionLabel } from "@/components/ui/section-label";
-import { process, type Step } from "@/config/studio";
-import { cn } from "@/lib/utils";
+import { Tag } from "@/components/ui/tag";
+import { sectionCopy } from "@/config/sections";
+import type { Step } from "@/lib/content";
+import { cn, headlineSegments, pad } from "@/lib/utils";
 
 function StepCard({ step, index }: { step: Step; index: number }) {
   return (
-    <article className="flex h-full flex-col justify-between gap-12 rounded-md border border-border bg-surface p-7 sm:p-10">
+    <article className="flex h-full flex-col justify-between gap-12 card p-7 sm:p-10">
       <div className="flex items-start justify-between gap-6">
         <span className="text-[clamp(4rem,8vw,8rem)] leading-[0.8] font-medium tracking-[-0.06em] text-dim">
-          {(index + 1).toString().padStart(2, "0")}
+          {pad(index + 1)}
         </span>
-        <span className="rounded-full border border-border-strong px-3 py-1.5 label text-muted">
-          {step.duration}
-        </span>
+        <Tag>{step.duration}</Tag>
       </div>
       <div className="grid gap-5">
         <h3 className="display-sm">
@@ -48,11 +50,16 @@ function StepCard({ step, index }: { step: Step; index: number }) {
 }
 
 /**
- * On large screens the section pins and the steps travel sideways as you
- * scroll, with the Signal dot tracking progress along a rail. Smaller
+ * On large, tall-enough screens the section pins and the steps travel sideways as you
+ * scroll, with the Signal dot tracking progress along a rail. Other
  * screens and reduced-motion visitors get a plain vertical list.
  */
-export function Process({ index, total }: { index: number; total: number }) {
+export function ProcessTimeline({
+  section,
+  index,
+  total,
+}: SectionProps<"SectionProcess">) {
+  const { steps } = section;
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -68,8 +75,8 @@ export function Process({ index, total }: { index: number; total: number }) {
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const step = Math.min(
-      process.length - 1,
-      Math.max(0, Math.floor(((value - 0.05) / 0.9) * process.length)),
+      steps.length - 1,
+      Math.max(0, Math.floor(((value - 0.05) / 0.9) * steps.length)),
     );
     setActiveStep(step);
   });
@@ -90,15 +97,15 @@ export function Process({ index, total }: { index: number; total: number }) {
       <SectionLabel
         index={index}
         total={total}
-        meta={`${process.length} steps · Discovery to handover`}
+        meta={sectionCopy.process.timeline(steps.length)}
       >
-        Process
+        {section.label}
       </SectionLabel>
       <SplitText
         as="h2"
         id={id}
         stop
-        text={[{ text: "How we" }, { text: "work", tone: "dim" }]}
+        text={headlineSegments(section)}
         className="mt-12 display-lg"
       />
     </>
@@ -107,39 +114,40 @@ export function Process({ index, total }: { index: number; total: number }) {
   return (
     <>
       {/* Vertical layout */}
-      <section
+      <Section
+        size="lg"
         aria-labelledby="process-title"
-        className={cn("py-24 sm:py-36", reduce ? "block" : "lg:hidden")}
+        className={reduce ? "block" : "pin:hidden"}
       >
         <Container>
           {header("process-title")}
           <ol className="mt-14 grid gap-4 md:grid-cols-2">
-            {process.map((step, i) => (
-              <li key={step.title}>
+            {steps.map((step, i) => (
+              <li key={step.sys.id}>
                 <StepCard step={step} index={i} />
               </li>
             ))}
           </ol>
         </Container>
-      </section>
+      </Section>
 
       {/* Pinned horizontal layout */}
       {reduce ? null : (
         <section
           ref={sectionRef}
           aria-labelledby="process-title-pinned"
-          className="relative hidden h-[320vh] lg:block"
+          className="relative hidden h-[320vh] pin:block"
         >
           <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-(--header-h)">
             <Container>{header("process-title-pinned")}</Container>
             <m.div
               ref={trackRef}
               style={{ x }}
-              className="mt-14 flex w-max gap-6 pr-10 pl-[max(2.5rem,calc((100vw-1600px)/2+2.5rem))]"
+              className="mt-14 flex w-max gap-6 pr-10 pl-[max(2.5rem,calc((100vw-var(--container-page))/2+2.5rem))]"
             >
-              {process.map((step, i) => (
+              {steps.map((step, i) => (
                 <div
-                  key={step.title}
+                  key={step.sys.id}
                   className={cn(
                     "h-[52vh] w-[38vw] max-w-[36rem] transition-opacity duration-500",
                     i === activeStep ? "opacity-100" : "opacity-55",

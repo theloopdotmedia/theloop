@@ -1,23 +1,39 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
 import { Cta } from "@/components/sections/cta";
-import { Capabilities } from "@/components/sections/home/capabilities";
 import { Hero } from "@/components/sections/home/hero";
-import { Manifesto } from "@/components/sections/home/manifesto";
-import { Numbers } from "@/components/sections/home/numbers";
-import { Process } from "@/components/sections/home/process";
-import { SelectedWork } from "@/components/sections/home/selected-work";
+import { PageSections } from "@/components/sections/page-sections";
+import { getPage } from "@/lib/content";
+import { openGraphBase } from "@/lib/seo";
 
-const TOTAL = 6;
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPage("home");
+  // Title and canonical come from the root layout.
+  return page
+    ? {
+        description: page.seoDescription,
+        openGraph: {
+          ...openGraphBase,
+          description: page.seoDescription,
+          url: "/",
+        },
+      }
+    : {};
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const page = await getPage("home");
+  if (!page) notFound();
+
+  // The closing CTA is numbered too, as the last section.
+  const total = page.sections.length + 1;
+
   return (
     <>
-      <Hero />
-      <Manifesto index={1} total={TOTAL} />
-      <Capabilities index={2} total={TOTAL} />
-      <SelectedWork index={3} total={TOTAL} />
-      <Process index={4} total={TOTAL} />
-      <Numbers index={5} total={TOTAL} />
-      <Cta index={6} total={TOTAL} />
+      <Hero page={page} />
+      <PageSections sections={page.sections} total={total} />
+      <Cta index={total} total={total} />
     </>
   );
 }

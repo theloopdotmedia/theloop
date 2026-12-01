@@ -1,171 +1,89 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { Button } from "@/components/ui/button";
 import { Chip, FieldWrap, Input, Textarea } from "@/components/ui/field";
 import { Mark } from "@/components/ui/logo";
 import {
   budgetOptions,
-  type ContactPayload,
+  contactForm,
+  contactLimits,
+  contactSteps,
   projectTypeOptions,
   timelineOptions,
 } from "@/config/contact";
 import { siteConfig } from "@/config/site";
+import { useContactForm } from "@/lib/use-contact-form";
 import { cn } from "@/lib/utils";
-
-type Status = "idle" | "submitting" | "success" | "error";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const steps = [
-  { id: "type", title: "What are we building?", hint: "Pick all that apply." },
-  { id: "budget", title: "What's the budget?", hint: "A rough range is fine." },
-  {
-    id: "timeline",
-    title: "When do you need it?",
-    hint: "We'll be honest about what fits.",
-  },
-  {
-    id: "details",
-    title: "Tell us about it.",
-    hint: "A few sentences is plenty.",
-  },
-] as const;
-
-const initial: ContactPayload = {
-  name: "",
-  email: "",
-  company: "",
-  brief: "",
-  projectTypes: [],
-  budget: "",
-  timeline: "",
-};
 
 /**
  * Four short steps instead of one long form: project type, budget, timeline,
- * then details. Each step validates before moving on; the payload shape
- * matches /api/contact.
+ * then details. Each step validates before moving on.
  */
 export function ContactForm() {
-  const [step, setStep] = useState(0);
-  const [data, setData] = useState<ContactPayload>(initial);
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const {
+    step,
+    current,
+    last,
+    data,
+    status,
+    error,
+    fieldErrors,
+    headingRef,
+    update,
+    toggleType,
+    goTo,
+    handleSubmit,
+    reset,
+  } = useContactForm();
 
-  const current = steps[step] ?? steps[0];
-  const last = step === steps.length - 1;
-
-  function update<K extends keyof ContactPayload>(
-    key: K,
-    value: ContactPayload[K],
-  ) {
-    setData((prev) => ({ ...prev, [key]: value }));
-    setError(null);
-    setFieldErrors((prev) => {
-      const { [key]: _removed, ...rest } = prev;
-      return rest;
-    });
-  }
-
-  function toggleType(type: string) {
-    update(
-      "projectTypes",
-      data.projectTypes.includes(type)
-        ? data.projectTypes.filter((t) => t !== type)
-        : [...data.projectTypes, type],
-    );
-  }
-
-  function validate(index: number) {
-    if (index === 0 && data.projectTypes.length === 0)
-      return "Pick at least one option.";
-    if (index === 1 && !data.budget) return "Pick a range, or “Not sure yet”.";
-    if (index === 2 && !data.timeline) return "Pick a timeline.";
-    if (index === 3) {
-      const errors: Record<string, string> = {};
-      if (!data.name.trim()) errors.name = "Add your name.";
-      if (!EMAIL_RE.test(data.email.trim()))
-        errors.email = "Add an email we can reply to, like you@company.com.";
-      if (!data.brief.trim())
-        errors.brief = "Tell us a little about the project.";
-      setFieldErrors(errors);
-      if (Object.keys(errors).length) return "Check the highlighted fields.";
-    }
-    return null;
-  }
-
-  function goTo(index: number) {
-    setStep(index);
-    setError(null);
-    requestAnimationFrame(() => headingRef.current?.focus());
-  }
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const problem = validate(step);
-    if (problem) {
-      setError(problem);
-      return;
-    }
-    if (!last) {
-      goTo(step + 1);
-      return;
-    }
-
-    setStatus("submitting");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) {
-        const payload = (await res.json().catch(() => null)) as {
-          error?: string;
-        } | null;
-        throw new Error(payload?.error ?? "Something went wrong. Try again.");
-      }
-      setStatus("success");
-    } catch (err) {
-      setStatus("error");
-      setError(
-        err instanceof Error
-          ? err.message
-          : `Something went wrong. Email us at ${siteConfig.email}.`,
-      );
-    }
-  }
+  // The three pick-one-or-more steps differ only in their options and binding.
+  const choices = [
+    {
+      name: "projectTypes",
+      type: "checkbox",
+      options: projectTypeOptions,
+      checked: (option: string) => data.projectTypes.includes(option),
+      choose: toggleType,
+    },
+    {
+      name: "budget",
+      type: "radio",
+      options: budgetOptions,
+      checked: (option: string) => data.budget === option,
+      choose: (option: string) => update("budget", option),
+    },
+    {
+      name: "timeline",
+      type: "radio",
+      options: timelineOptions,
+      checked: (option: string) => data.timeline === option,
+      choose: (option: string) => update("timeline", option),
+    },
+  ] as const;
+  const choice = choices[step];
+  const submitLabel = !last
+    ? contactForm.next
+    : status === "submitting"
+      ? contactForm.submitting
+      : contactForm.submit;
 
   if (status === "success") {
     return (
       <div
-        className="flex flex-col items-start gap-8 rounded-md border border-border bg-surface p-8 sm:p-12"
+        className="flex flex-col items-start gap-8 card p-8 sm:p-12"
         role="status"
       >
         <Mark orbit draw className="w-20 text-foreground" />
         <h2 className="display-sm">
-          Thanks, {data.name.split(" ")[0]}.{" "}
-          <span className="text-dim">We&apos;re on it</span>
+          {contactForm.success.title(data.name.split(" ")[0] ?? "")}{" "}
+          <span className="text-dim">{contactForm.success.titleRest}</span>
           <span aria-hidden className="stop" />
         </h2>
         <p className="max-w-[46ch] text-lg text-pretty text-muted">
-          Your brief landed with us. Expect a reply at {data.email} within{" "}
-          {siteConfig.replyTime}.
+          {contactForm.success.body(data.email, siteConfig.replyTime)}
         </p>
-        <Button
-          variant="secondary"
-          arrow="none"
-          onClick={() => {
-            setData(initial);
-            setStatus("idle");
-            setStep(0);
-          }}
-        >
-          Send another
+        <Button variant="secondary" arrow="none" onClick={reset}>
+          {contactForm.success.again}
         </Button>
       </div>
     );
@@ -177,12 +95,15 @@ export function ContactForm() {
       <div className="grid gap-3">
         <div className="flex justify-between label text-muted">
           <span>
-            Step {step + 1} <span className="text-dim">of {steps.length}</span>
+            {contactForm.progress.step} {step + 1}{" "}
+            <span className="text-dim">
+              {contactForm.progress.of} {contactSteps.length}
+            </span>
           </span>
           <span>{current.hint}</span>
         </div>
         <div className="grid grid-cols-4 gap-1.5" aria-hidden>
-          {steps.map((s, i) => (
+          {contactSteps.map((s, i) => (
             <span
               key={s.id}
               className={cn(
@@ -208,50 +129,16 @@ export function ContactForm() {
           </h2>
         </legend>
 
-        {step === 0 ? (
+        {choice ? (
           <div className="flex flex-wrap gap-2.5">
-            {projectTypeOptions.map((option) => (
+            {choice.options.map((option) => (
               <Chip
                 key={option}
-                type="checkbox"
-                name="projectTypes"
+                type={choice.type}
+                name={choice.name}
                 value={option}
-                checked={data.projectTypes.includes(option)}
-                onChange={() => toggleType(option)}
-              >
-                {option}
-              </Chip>
-            ))}
-          </div>
-        ) : null}
-
-        {step === 1 ? (
-          <div className="flex flex-wrap gap-2.5">
-            {budgetOptions.map((option) => (
-              <Chip
-                key={option}
-                type="radio"
-                name="budget"
-                value={option}
-                checked={data.budget === option}
-                onChange={() => update("budget", option)}
-              >
-                {option}
-              </Chip>
-            ))}
-          </div>
-        ) : null}
-
-        {step === 2 ? (
-          <div className="flex flex-wrap gap-2.5">
-            {timelineOptions.map((option) => (
-              <Chip
-                key={option}
-                type="radio"
-                name="timeline"
-                value={option}
-                checked={data.timeline === option}
-                onChange={() => update("timeline", option)}
+                checked={choice.checked(option)}
+                onChange={() => choice.choose(option)}
               >
                 {option}
               </Chip>
@@ -263,7 +150,7 @@ export function ContactForm() {
           <div className="grid gap-8">
             <div className="grid gap-8 sm:grid-cols-2">
               <FieldWrap
-                label="Name"
+                label={contactForm.fields.name.label}
                 htmlFor="name"
                 required
                 error={fieldErrors.name}
@@ -271,6 +158,7 @@ export function ContactForm() {
                 <Input
                   id="name"
                   name="name"
+                  maxLength={contactLimits.name}
                   autoComplete="name"
                   value={data.name}
                   aria-invalid={Boolean(fieldErrors.name)}
@@ -278,7 +166,7 @@ export function ContactForm() {
                 />
               </FieldWrap>
               <FieldWrap
-                label="Email"
+                label={contactForm.fields.email.label}
                 htmlFor="email"
                 required
                 error={fieldErrors.email}
@@ -286,6 +174,7 @@ export function ContactForm() {
                 <Input
                   id="email"
                   name="email"
+                  maxLength={contactLimits.email}
                   type="email"
                   autoComplete="email"
                   value={data.email}
@@ -295,28 +184,30 @@ export function ContactForm() {
               </FieldWrap>
             </div>
             <FieldWrap
-              label="Company or project"
+              label={contactForm.fields.company.label}
               htmlFor="company"
-              hint="Where you work, or the working name of what you're building."
+              hint={contactForm.fields.company.hint}
             >
               <Input
                 id="company"
                 name="company"
+                maxLength={contactLimits.company}
                 autoComplete="organization"
                 value={data.company}
                 onChange={(e) => update("company", e.target.value)}
               />
             </FieldWrap>
             <FieldWrap
-              label="What do you want to build?"
+              label={contactForm.fields.brief.label}
               htmlFor="brief"
               required
               error={fieldErrors.brief}
-              hint="The problem, the users, and where AI fits in."
+              hint={contactForm.fields.brief.hint}
             >
               <Textarea
                 id="brief"
                 name="brief"
+                maxLength={contactLimits.brief}
                 value={data.brief}
                 aria-invalid={Boolean(fieldErrors.brief)}
                 onChange={(e) => update("brief", e.target.value)}
@@ -325,6 +216,18 @@ export function ContactForm() {
           </div>
         ) : null}
       </fieldset>
+
+      {/* Honeypot: hidden from people and assistive tech, filled by bots. */}
+      <div aria-hidden className="sr-only">
+        <label htmlFor="website">{contactForm.fields.honeypot.label}</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
 
       {error ? (
         <p id="form-error" role="alert" className="text-accent">
@@ -339,14 +242,10 @@ export function ContactForm() {
           disabled={step === 0}
           className="label text-muted transition-colors hover:text-foreground disabled:invisible"
         >
-          ← Back
+          {contactForm.back}
         </button>
         <Button type="submit" size="lg" disabled={status === "submitting"}>
-          {last
-            ? status === "submitting"
-              ? "Sending…"
-              : "Send brief"
-            : "Continue"}
+          {submitLabel}
         </Button>
       </div>
     </form>

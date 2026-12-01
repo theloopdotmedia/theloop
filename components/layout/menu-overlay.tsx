@@ -6,12 +6,12 @@ import { useEffect, useRef } from "react";
 import { useLenis } from "@/components/providers/smooth-scroll";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { LiveClock, StatusDot } from "@/components/ui/live-clock";
+import { LiveClock } from "@/components/ui/live-clock";
+import { StatusDot } from "@/components/ui/status-dot";
 import { mainNav } from "@/config/nav";
-import { siteConfig } from "@/config/site";
-import { cn } from "@/lib/utils";
-
-const socials = Object.values(siteConfig.socials);
+import { siteConfig, socials } from "@/config/site";
+import { ui } from "@/config/ui";
+import { cn, pad } from "@/lib/utils";
 
 interface MenuOverlayProps {
   open: boolean;
@@ -49,7 +49,7 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
       id="site-menu"
       role="dialog"
       aria-modal="true"
-      aria-label="Menu"
+      aria-label={ui.menu.label}
       hidden={!open}
       className="fixed inset-0 z-40 overflow-y-auto bg-background pt-(--header-h) md:hidden"
     >
@@ -66,22 +66,15 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                 onClick={onClose}
                 className={cn(
                   "flex items-baseline justify-between py-4 text-[clamp(2.75rem,13vw,4.5rem)] leading-none font-medium tracking-[-0.05em]",
+                  open && "menu-link-in",
                 )}
-                style={
-                  open
-                    ? {
-                        animation: `menu-link-in 0.8s var(--ease-out-expo) ${index * 60}ms both`,
-                      }
-                    : undefined
-                }
+                style={{ "--i": index } as React.CSSProperties}
               >
                 <span>
                   {item.label}
                   <span aria-hidden className="stop" />
                 </span>
-                <span className="label text-dim">
-                  {(index + 1).toString().padStart(2, "0")}
-                </span>
+                <span className="label text-dim">{pad(index + 1)}</span>
               </Link>
             </li>
           ))}

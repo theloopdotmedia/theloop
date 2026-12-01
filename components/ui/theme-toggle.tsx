@@ -1,5 +1,7 @@
 "use client";
 
+import { ui } from "@/config/ui";
+import { THEME_KEY } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 /**
@@ -11,7 +13,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const toggle = () => {
     const isLight = document.documentElement.classList.toggle("light");
     try {
-      localStorage.setItem("theme", isLight ? "light" : "dark");
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
     } catch {
       // Storage can be unavailable (private mode); the toggle still works.
     }
@@ -20,7 +22,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      aria-label="Toggle light and dark theme"
+      aria-label={ui.themeToggle}
       onClick={toggle}
       className={cn(
         "group flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-foreground transition-colors hover:border-foreground",

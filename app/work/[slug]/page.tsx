@@ -2,72 +2,91 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Reveal, SplitText } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
 import { Cta } from "@/components/sections/cta";
 import { Container } from "@/components/ui/container";
+import { JsonLd } from "@/components/ui/json-ld";
 import { ProjectCover } from "@/components/ui/project-cover";
 import { SectionLabel } from "@/components/ui/section-label";
-import { getNextProject, getProjectBySlug, projects } from "@/config/projects";
+import { Stat } from "@/components/ui/stat";
+import { projectPage, workPage } from "@/config/projects";
+import { ui } from "@/config/ui";
+import { getProject, getProjects, getProjectSlugs } from "@/lib/content";
+import { breadcrumbJsonLd, pageMetadata, projectJsonLd } from "@/lib/seo";
+import { pad } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  const slugs = await getProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProject(slug);
 
   if (!project) {
-    return { title: "Not found" };
+    return { title: projectPage.notFoundTitle };
   }
 
-  return {
+  return pageMetadata({
     title: `${project.title} — ${project.client}`,
     description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
-  };
+    path: `/work/${project.slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const [project, projects] = await Promise.all([
+    getProject(slug),
+    getProjects(),
+  ]);
 
   if (!project) {
     notFound();
   }
 
-  const next = getNextProject(project.slug);
+  // The project after this one in /work order, wrapping around.
+  const position = projects.findIndex((item) => item.slug === project.slug);
+  const next = projects[(position + 1) % projects.length] ?? project;
   const story = [
-    { label: "Challenge", body: project.challenge },
-    { label: "Approach", body: project.approach },
-    { label: "Outcome", body: project.outcome },
+    { label: projectPage.story.challenge, body: project.challenge },
+    { label: projectPage.story.approach, body: project.approach },
+    { label: projectPage.story.outcome, body: project.outcome },
   ];
   const meta = [
-    { label: "Client", value: project.client },
-    { label: "Year", value: project.year },
-    { label: "Services", value: project.services.join(", ") },
-    { label: "Stack", value: project.stack.join(", ") },
+    { label: projectPage.meta.client, value: project.client },
+    { label: projectPage.meta.year, value: String(project.year) },
+    { label: projectPage.meta.services, value: project.services.join(", ") },
+    { label: projectPage.meta.stack, value: project.stack.join(", ") },
   ];
 
   return (
     <article>
-      <section className="pt-[calc(var(--header-h)+2.5rem)] pb-12 sm:pt-[calc(var(--header-h)+4rem)]">
+      <JsonLd data={projectJsonLd(project)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: workPage.label, path: "/work" },
+          { name: project.title, path: `/work/${project.slug}` },
+        ])}
+      />
+      <section className="hero-offset pb-12">
         <Container>
-          <div className="flex items-baseline justify-between gap-6 border-t border-border pt-4 label text-muted">
+          <SectionLabel meta={project.category}>
             <Link
               href="/work"
               className="transition-colors hover:text-foreground"
             >
-              ← All work
+              {projectPage.back}
             </Link>
-            <span>{project.category}</span>
-          </div>
+          </SectionLabel>
           <SplitText
             as="h1"
             immediate
@@ -77,8 +96,8 @@ export default async function ProjectPage({ params }: PageProps) {
             className="mt-12 display-xl sm:mt-16"
           />
           <p
-            className="mt-8 max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.2] font-medium tracking-[-0.03em] text-pretty text-muted"
-            style={{ animation: "fade-in 1s ease-out 0.5s both" }}
+            className="fade-in mt-8 max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.2] font-medium tracking-[-0.03em] text-pretty text-muted"
+            style={{ "--delay": "0.5s" } as React.CSSProperties}
           >
             {project.summary}
           </p>
@@ -87,8 +106,10 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <Container>
         <div
-          className="overflow-hidden rounded-md"
-          style={{ animation: "fade-in 1.2s ease-out 0.6s both" }}
+          className="fade-in"
+          style={
+            { "--duration": "1.2s", "--delay": "0.6s" } as React.CSSProperties
+          }
         >
           <ProjectCover project={project} />
         </div>
@@ -108,8 +129,7 @@ export default async function ProjectPage({ params }: PageProps) {
           {story.map((block, i) => (
             <Reveal key={block.label} className="grid gap-6 lg:grid-cols-12">
               <p className="label text-accent lg:col-span-3">
-                {(i + 1).toString().padStart(2, "0")}{" "}
-                <span className="text-muted">{block.label}</span>
+                {pad(i + 1)} <span className="text-muted">{block.label}</span>
               </p>
               <p className="text-[clamp(1.375rem,2.6vw,2.375rem)] leading-[1.2] font-medium tracking-[-0.035em] text-pretty lg:col-span-8">
                 {block.body}
@@ -121,29 +141,22 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <Container>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="overflow-hidden rounded-md">
-            <ProjectCover project={project} variant={1} showTitle={false} />
-          </div>
-          <div className="overflow-hidden rounded-md">
-            <ProjectCover project={project} variant={2} showTitle={false} />
-          </div>
+          <ProjectCover project={project} variant={1} showTitle={false} />
+          <ProjectCover project={project} variant={2} showTitle={false} />
         </div>
       </Container>
 
       <section className="py-20 sm:py-32">
         <Container>
-          <SectionLabel>Results</SectionLabel>
+          <SectionLabel>{projectPage.results}</SectionLabel>
           <dl className="mt-10 grid gap-y-10 sm:grid-cols-3">
             {project.results.map((result, i) => (
               <Reveal
-                key={result.label}
+                key={result.sys.id}
                 delay={i * 80}
                 className="flex flex-col gap-4 border-border sm:border-r sm:pr-6 sm:not-first:pl-6 sm:last:border-r-0"
               >
-                <dt className="order-2 label text-muted">{result.label}</dt>
-                <dd className="order-1 text-[clamp(3rem,6vw,6rem)] leading-[0.9] font-medium tracking-[-0.06em]">
-                  {result.value}
-                </dd>
+                <Stat label={result.label}>{result.value}</Stat>
               </Reveal>
             ))}
           </dl>
@@ -155,11 +168,11 @@ export default async function ProjectPage({ params }: PageProps) {
         <Container>
           <Link
             href={`/work/${next.slug}`}
-            data-cursor="Next"
+            data-cursor={ui.cursor.next}
             className="group grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:items-center"
           >
             <div className="lg:col-span-7">
-              <p className="label text-muted">Next project</p>
+              <p className="label text-muted">{projectPage.next}</p>
               <p className="mt-6 display-lg transition-transform duration-700 ease-out-expo group-hover:translate-x-3">
                 {next.title}
                 <span aria-hidden className="stop" />
@@ -168,18 +181,17 @@ export default async function ProjectPage({ params }: PageProps) {
                 {next.category} · {next.year}
               </p>
             </div>
-            <div className="overflow-hidden rounded-md lg:col-span-5">
-              <div className="transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]">
-                <ProjectCover project={next} showTitle={false} />
-              </div>
-            </div>
+            <ProjectCover
+              project={next}
+              showTitle={false}
+              zoom
+              className="lg:col-span-5"
+            />
           </Link>
         </Container>
       </section>
 
-      <Cta
-        title={[{ text: "Want results" }, { text: "like these", tone: "dim" }]}
-      />
+      <Cta title={projectPage.ctaTitle} />
     </article>
   );
 }

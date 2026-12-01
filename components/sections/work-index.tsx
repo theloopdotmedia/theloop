@@ -5,39 +5,46 @@ import { useState } from "react";
 
 import { WorkList } from "@/components/sections/work-list";
 import { ProjectCover } from "@/components/ui/project-cover";
-import type { Project } from "@/config/projects";
-import { pillars } from "@/config/services";
-import { cn } from "@/lib/utils";
+import { workPage } from "@/config/projects";
+import { ui } from "@/config/ui";
+import type { ProjectSummary } from "@/lib/content";
+import { cn, pad } from "@/lib/utils";
 
-type Filter = "all" | (typeof pillars)[number]["id"];
 type View = "list" | "grid";
 
-const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "All" },
-  ...pillars.map((pillar) => ({ id: pillar.id, label: pillar.short })),
-];
+const ALL = "all";
 
-/** Filterable project index with a list ↔ grid toggle. */
-export function WorkIndex({ projects }: { projects: Project[] }) {
-  const [filter, setFilter] = useState<Filter>("all");
+/**
+ * Filterable project index with a list ↔ grid toggle. Filters are the
+ * disciplines the projects use, in the order they first appear, so an empty
+ * filter never shows.
+ */
+export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
+  const [filter, setFilter] = useState(ALL);
   const [view, setView] = useState<View>("list");
 
-  const visible =
-    filter === "all"
-      ? projects
-      : projects.filter((project) => project.disciplines.includes(filter));
+  const disciplines = projects.flatMap((project) => project.disciplines);
+  const filters = [
+    { id: ALL, label: workPage.allFilter },
+    ...[...new Map(disciplines.map((d) => [d.key, d.shortName]))].map(
+      ([id, label]) => ({ id, label }),
+    ),
+  ];
 
-  const count = (id: Filter) =>
-    id === "all"
-      ? projects.length
-      : projects.filter((project) => project.disciplines.includes(id)).length;
+  const matches = (id: string) =>
+    id === ALL
+      ? projects
+      : projects.filter((project) =>
+          project.disciplines.some((discipline) => discipline.key === id),
+        );
+  const visible = matches(filter);
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
         <div
           role="group"
-          aria-label="Filter by discipline"
+          aria-label={workPage.filterLabel}
           className="flex flex-wrap gap-2"
         >
           {filters.map((item) => (
@@ -54,13 +61,15 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               )}
             >
               {item.label}
-              <sup className="text-[0.625rem] opacity-60">{count(item.id)}</sup>
+              <sup className="text-[0.625rem] opacity-60">
+                {matches(item.id).length}
+              </sup>
             </button>
           ))}
         </div>
         <div
           role="group"
-          aria-label="Layout"
+          aria-label={workPage.layoutLabel}
           className="flex gap-1 label text-muted"
         >
           {(["list", "grid"] as const).map((option) => (
@@ -82,7 +91,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        Showing {visible.length} projects
+        {workPage.showing(visible.length)}
       </p>
 
       <div className="mt-10">
@@ -94,22 +103,16 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               <li key={project.slug}>
                 <Link
                   href={`/work/${project.slug}`}
-                  data-cursor="View"
+                  data-cursor={ui.cursor.view}
                   className="group grid gap-5"
                 >
-                  <div className="overflow-hidden rounded-md">
-                    <div className="transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
-                      <ProjectCover project={project} />
-                    </div>
-                  </div>
+                  <ProjectCover project={project} zoom />
                   <div className="flex items-baseline justify-between gap-4">
                     <h2 className="display-sm">
                       {project.title}
                       <span aria-hidden className="stop" />
                     </h2>
-                    <span className="label text-dim">
-                      {(index + 1).toString().padStart(2, "0")}
-                    </span>
+                    <span className="label text-dim">{pad(index + 1)}</span>
                   </div>
                   <p className="max-w-[48ch] text-pretty text-muted">
                     {project.summary}

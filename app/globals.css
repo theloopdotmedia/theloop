@@ -21,6 +21,9 @@
   --ease-in-out-quart: cubic-bezier(0.65, 0, 0.35, 1);
 
   --breakpoint-3xl: 112rem;
+
+  /* Max content width (`max-w-page`). In rem so it scales with the root size. */
+  --container-page: 100rem;
 }
 
 /*
@@ -42,6 +45,17 @@
 
 /* Enables `light:` utilities, mirroring Tailwind's `dark:` variant. */
 @custom-variant light (&:where(.light, .light *));
+
+/*
+ * Sticky card stacks (`stack:`): only when the tallest pinned card fits the
+ * viewport, otherwise its bottom is covered before it's seen. 54rem = header
+ * + stack offsets + a 45rem card. Past 1920px the root scales with width
+ * (see `html` below), so the same fit becomes an aspect ratio: 120 / 54.
+ */
+@custom-variant stack (@media (min-width: 64rem) and (min-height: 54rem) and (max-aspect-ratio: 20 / 9));
+
+/* Pinned horizontal scroll (`pin:`): same idea, its cards need 40rem of height. */
+@custom-variant pin (@media (min-width: 64rem) and (min-height: 40rem) and (max-aspect-ratio: 3));
 
 /* Dark is the default brand theme — also what no-JS visitors get. */
 :root {
@@ -73,6 +87,19 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+}
+
+/*
+ * Beyond 1920px the whole layout scales with the viewport instead of
+ * floating in empty space: every size is in rem or clamp(vw, rem), so a
+ * fluid root keeps the 1920 composition intact up to 4K. The query is in
+ * rem, so it starts exactly where 100vw / 120 meets the visitor's default
+ * font size: no jump, and their size preference still applies.
+ */
+@media (min-width: 120rem) {
+  html {
+    font-size: calc(100vw / 120);
+  }
 }
 
 body {
@@ -132,6 +159,21 @@ body {
   line-height: 1.2;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* Top padding for a page's opening block: clears the fixed header. */
+@utility hero-offset {
+  @apply pt-[calc(var(--header-h)+2.5rem)] sm:pt-[calc(var(--header-h)+4rem)];
+}
+
+/* Raised panel: steps, engagements, capability cards. */
+@utility card {
+  @apply rounded-md border border-border bg-surface;
+}
+
+/* Cells separated by 1px hairlines; give each cell `bg-background`. */
+@utility hairline-grid {
+  @apply grid gap-px overflow-hidden rounded-md border border-border bg-border;
 }
 
 /* ---------- Lenis smooth scroll ---------- */
@@ -273,6 +315,11 @@ html.lenis body {
   }
 }
 
+/* Entrance fade. Set `--delay` (and `--duration`) per element. */
+.fade-in {
+  animation: fade-in var(--duration, 1s) ease-out var(--delay, 0s) both;
+}
+
 @keyframes dot-fall {
   0%,
   30% {
@@ -300,6 +347,10 @@ html.lenis body {
   }
 }
 
+.dot-fall {
+  animation: dot-fall 2.4s var(--ease-out-expo) 0.4s both;
+}
+
 .animate-pulse-dot {
   animation: pulse-dot 2s ease-in-out infinite;
 }
@@ -311,6 +362,11 @@ html.lenis body {
   to {
     transform: none;
   }
+}
+
+/* Staggered by `--i`, the link's position in the menu. */
+.menu-link-in {
+  animation: menu-link-in 0.8s var(--ease-out-expo) calc(var(--i) * 60ms) both;
 }
 
 /* ---------- Reduced motion ---------- */

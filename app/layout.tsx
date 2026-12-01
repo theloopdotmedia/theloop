@@ -1,63 +1,57 @@
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { PreviewBanner } from "@/components/layout/preview-banner";
 import { Cursor } from "@/components/motion/cursor";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
+import { CookieConsent } from "@/components/ui/cookie-consent";
+import { JsonLd } from "@/components/ui/json-ld";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { siteConfig } from "@/config/site";
-
-/*
- * Type system: Geist for everything (the wordmark is drawn from it),
- * Geist Mono for labels, numbers and the live clock.
- */
-const sans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
+import { fontVariables } from "@/lib/fonts";
+import { brandHex } from "@/lib/og";
+import { openGraphBase, siteJsonLd } from "@/lib/seo";
+import { themeInitScript } from "@/lib/theme";
 
 const title = `${siteConfig.name} — ${siteConfig.positioning}`;
+const titleTemplate = `%s — ${siteConfig.name}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: title,
-    template: `%s — ${siteConfig.name}`,
-  },
+  title: { default: title, template: titleTemplate },
   description: siteConfig.description,
-  keywords: [
-    "AI studio",
-    "AI product development",
-    "agentic systems",
-    "MCP servers",
-    "RAG",
-    "branding agency",
-    "product design",
-    "Bangalore",
-  ],
-  openGraph: {
-    title,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    type: "website",
-    locale: "en_US",
+  keywords: [...siteConfig.keywords],
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.founder.name, url: siteConfig.founder.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    // Let search show the large share images and full snippets.
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  openGraph: {
+    ...openGraphBase,
+    title: { default: title, template: titleTemplate },
+    description: siteConfig.description,
+    url: "/",
+  },
+  // Title, description and image fill in from each page's Open Graph.
   twitter: {
     card: "summary_large_image",
-    title,
-    description: siteConfig.description,
+    site: siteConfig.socials.x.handle,
     creator: siteConfig.socials.x.handle,
   },
   alternates: { canonical: "/" },
@@ -65,37 +59,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1efea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+    { media: "(prefers-color-scheme: light)", color: brandHex.paper },
+    { media: "(prefers-color-scheme: dark)", color: brandHex.ink },
   ],
-};
-
-/*
- * Applies the saved (or system-preferred) theme before first paint so light
- * users never see a dark flash. Dark is the default, so no-JS visitors get
- * the core brand theme.
- */
-const themeInitScript = `try {
-  var theme = localStorage.getItem("theme");
-  if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches)) {
-    document.documentElement.classList.add("light");
-  }
-} catch (e) {}`;
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/logo.svg`,
-  email: siteConfig.email,
-  description: siteConfig.description,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: siteConfig.location.city,
-    addressCountry: siteConfig.location.country,
-  },
-  sameAs: Object.values(siteConfig.socials).map((social) => social.href),
 };
 
 export default function RootLayout({
@@ -104,19 +70,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
+        <JsonLd data={siteJsonLd} />
         <MotionProvider>
           <SmoothScroll>
             <Header />
@@ -126,6 +83,8 @@ export default function RootLayout({
             <Footer />
             <ScrollProgress />
             <Cursor />
+            <CookieConsent />
+            <PreviewBanner />
           </SmoothScroll>
         </MotionProvider>
       </body>

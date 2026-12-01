@@ -1,9 +1,16 @@
 "use client";
 
-import { m, useMotionValue, useSpring } from "motion/react";
+import { m } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { useSpringPoint } from "@/lib/use-spring-point";
 import { cn } from "@/lib/utils";
+
+const sizes = {
+  rest: "h-2.5 w-2.5",
+  hover: "h-10 w-10 opacity-60",
+  label: "h-20 w-20",
+};
 
 /**
  * A Signal dot that trails the pointer — the logo's dot, following you.
@@ -17,10 +24,10 @@ export function Cursor() {
   const [hovering, setHovering] = useState(false);
   const [label, setLabel] = useState<string | null>(null);
 
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const springX = useSpring(x, { stiffness: 500, damping: 40, mass: 0.5 });
-  const springY = useSpring(y, { stiffness: 500, damping: 40, mass: 0.5 });
+  const { x, y, springX, springY } = useSpringPoint(
+    { stiffness: 500, damping: 40, mass: 0.5 },
+    -100,
+  );
 
   useEffect(() => {
     const query = window.matchMedia(
@@ -71,11 +78,7 @@ export function Cursor() {
         className={cn(
           "flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-signal text-ink transition-[width,height,opacity] duration-300 ease-out-expo",
           visible ? "opacity-100" : "opacity-0",
-          label
-            ? "h-20 w-20"
-            : hovering
-              ? "h-10 w-10 opacity-60"
-              : "h-2.5 w-2.5",
+          sizes[label ? "label" : hovering ? "hover" : "rest"],
         )}
       >
         {label ? <span className="label text-[0.6875rem]">{label}</span> : null}

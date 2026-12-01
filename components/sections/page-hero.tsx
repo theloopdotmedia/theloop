@@ -1,4 +1,4 @@
-import { type Segment, SplitText } from "@/components/motion/reveal";
+import { type Segment, SplitText } from "@/components/motion/split-text";
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 
@@ -19,7 +19,7 @@ export function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="pt-[calc(var(--header-h)+2.5rem)] pb-16 sm:pt-[calc(var(--header-h)+4rem)] sm:pb-24">
+    <section className="hero-offset pb-16 sm:pb-24">
       <Container>
         <SectionLabel meta={meta}>{label}</SectionLabel>
         <SplitText
@@ -32,8 +32,8 @@ export function PageHero({
         />
         {description ? (
           <div
-            className="mt-12 grid gap-8 lg:grid-cols-12"
-            style={{ animation: "fade-in 1s ease-out 0.5s both" }}
+            className="fade-in mt-12 grid gap-8 lg:grid-cols-12"
+            style={{ "--delay": "0.5s" } as React.CSSProperties}
           >
             <div className="text-lg text-pretty text-muted sm:text-xl lg:col-span-6 lg:col-start-7">
               {description}

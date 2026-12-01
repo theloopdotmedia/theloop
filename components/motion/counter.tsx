@@ -3,6 +3,7 @@
 import { animate } from "motion";
 import { useEffect, useRef } from "react";
 
+import { EASE_OUT_EXPO, prefersReducedMotion } from "@/lib/motion";
 import { useInView } from "@/lib/use-in-view";
 
 interface CounterProps {
@@ -22,11 +23,11 @@ export function Counter({ value, suffix = "", className }: CounterProps) {
   useEffect(() => {
     const node = numberRef.current;
     if (!inView || !node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     const controls = animate(0, value, {
       duration: 1.6,
-      ease: [0.16, 1, 0.3, 1],
+      ease: EASE_OUT_EXPO,
       onUpdate: (latest) => {
         node.textContent = Math.round(latest).toString();
       },

@@ -10,19 +10,10 @@ import {
 import { useRef } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
+import type { SectionProps } from "@/components/sections/page-sections";
 import { Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/section";
 import { SectionLabel } from "@/components/ui/section-label";
-
-const MANIFESTO =
-  "Most AI work stops at the demo. We build what comes after: agents that run in production, products people trust, and brands that make them feel considered";
-
-const KEYWORDS = [
-  "Agentic systems",
-  "MCP servers",
-  "RAG pipelines",
-  "Full-stack products",
-  "Brand systems",
-];
 
 function Word({
   children,
@@ -38,23 +29,27 @@ function Word({
 }
 
 /** Scroll-scrubbed statement: words light up as you read down the page. */
-export function Manifesto({ index, total }: { index: number; total: number }) {
+export function Manifesto({
+  section,
+  index,
+  total,
+}: SectionProps<"SectionManifesto">) {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 0.85", "end 0.5"],
   });
-  const words = MANIFESTO.split(" ");
+  const words = section.statement.split(" ");
 
   return (
-    <section className="py-24 sm:py-36" aria-labelledby="manifesto-title">
+    <Section size="lg" aria-labelledby="manifesto-title">
       <Container>
         <SectionLabel index={index} total={total}>
-          Manifesto
+          {section.label}
         </SectionLabel>
         <h2 id="manifesto-title" className="sr-only">
-          Manifesto
+          {section.label}
         </h2>
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           <p
@@ -86,7 +81,7 @@ export function Manifesto({ index, total }: { index: number; total: number }) {
           as="ul"
           className="mt-14 flex flex-wrap gap-2 label text-muted lg:ml-[calc(100%/12*2)]"
         >
-          {KEYWORDS.map((keyword) => (
+          {section.keywords.map((keyword) => (
             <li
               key={keyword}
               className="rounded-full border border-border px-3.5 py-2"
@@ -96,6 +91,6 @@ export function Manifesto({ index, total }: { index: number; total: number }) {
           ))}
         </Reveal>
       </Container>
-    </section>
+    </Section>
   );
 }

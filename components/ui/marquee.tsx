@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { ui } from "@/config/ui";
 import { cn } from "@/lib/utils";
 
 interface MarqueeProps {
@@ -28,7 +29,7 @@ export function Marquee({
   className,
   itemClassName,
   pausable = true,
-  label = "Scrolling list",
+  label = ui.marquee.label,
   controlClassName = "right-0 -bottom-9",
 }: MarqueeProps) {
   const [paused, setPaused] = useState(false);
@@ -76,7 +77,7 @@ export function Marquee({
             controlClassName,
           )}
         >
-          {paused ? "Play" : "Pause"}
+          {paused ? ui.marquee.play : ui.marquee.pause}
         </button>
       ) : null}
     </div>

@@ -1,115 +1,99 @@
-# Loop
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/logo.svg" />
+    <img src="public/logo-light.svg" alt="loop" width="200" />
+  </picture>
+</p>
 
-> Minimal by design. Smart by content. Always in the loop.
+<p align="center"><b>An AI studio that designs, builds &amp; brands.</b><br />Minimal by design. Smart by content. Always in the loop.</p>
 
-Website for **Loop**, an AI studio that designs, builds and brands: agentic
-systems, MCP servers, RAG, full-stack products, identity and websites.
+<p align="center">
+  <a href="https://theloopmedia.com"><img src="https://img.shields.io/badge/theloopmedia.com-FF4F1F?style=flat-square" alt="Website" /></a>
+  <img src="https://img.shields.io/badge/Next.js-16-0A0A0B?style=flat-square&logo=nextdotjs&logoColor=F1EFEA" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-0A0A0B?style=flat-square&logo=react&logoColor=F1EFEA" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-0A0A0B?style=flat-square&logo=typescript&logoColor=F1EFEA" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind-v4-0A0A0B?style=flat-square&logo=tailwindcss&logoColor=F1EFEA" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Motion-14-0A0A0B?style=flat-square&logo=framer&logoColor=F1EFEA" alt="Motion" />
+  <img src="https://img.shields.io/badge/commits-conventional-0A0A0B?style=flat-square&logo=conventionalcommits&logoColor=F1EFEA" alt="Conventional Commits" />
+</p>
 
-Built with **Next.js 16** (App Router), **TypeScript**, **Tailwind CSS v4**,
-**Motion** (LazyMotion) and **Lenis** for smooth scrolling.
-
-## Getting started
+## Quick start
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Set `NEXT_PUBLIC_GA_ID` (e.g. in `.env.local`) to turn on Google Analytics.
+It loads only after a visitor accepts the cookie banner.
 
-## Scripts
+Pages, sections and projects come from [Contentful](https://www.contentful.com).
+Copy `.env.example` to `.env.local` and fill in the `CONTENTFUL_*` values
+(see [Content](#content) below).
 
-| Script                 | Description                                        |
-| ---------------------- | -------------------------------------------------- |
-| `npm run dev`          | Start the dev server                               |
-| `npm run build`        | Production build                                   |
-| `npm run start`        | Serve the production build                         |
-| `npm run lint`         | Lint with ESLint                                   |
-| `npm run lint:fix`     | Lint and auto-fix                                  |
-| `npm run typecheck`    | Type-check without emitting                        |
-| `npm run format`       | Format with Prettier                               |
-| `npm run format:check` | Check formatting                                   |
-| `npm run commit`       | Guided Conventional Commit (Commitizen)            |
-| `npm run changelog`    | Append to `CHANGELOG.md` from Conventional Commits |
+The contact form emails enquiries through [EmailJS](https://www.emailjs.com).
+Set `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` and
+`EMAILJS_PRIVATE_KEY`, and allow API calls from non-browser apps in the
+EmailJS account's security settings.
 
-## Project structure
+| Command                   | What it does                         |
+| ------------------------- | ------------------------------------ |
+| `pnpm build` · `start`    | Production build and serve           |
+| `pnpm lint` · `typecheck` | ESLint and `tsc` (both must pass)    |
+| `pnpm format`             | Prettier with Tailwind class sorting |
+| `pnpm changelog`          | Update `CHANGELOG.md` from commits   |
+| `pnpm cf:migrate <file>`  | Apply a Contentful content migration |
 
-```
-app/                     App Router routes
-  layout.tsx             Root shell: fonts, metadata, JSON-LD, providers
-  template.tsx           Page transition (Signal wipe on client navigation)
-  page.tsx               Home
-  work/ services/ about/ contact/
-  api/contact/route.ts   Contact form endpoint
-  sitemap.ts robots.ts opengraph-image.tsx
-  globals.css            Brand tokens, type scale, motion keyframes
-  icon.svg               Favicon (the mark on ink)
-components/
-  ui/                    Primitives: Button, Container, SectionLabel, Logo
-                         (Wordmark, Mark), fields, Marquee, LiveClock,
-                         CopyEmail, ProjectCover, ThemeToggle
-  motion/                Reveal, SplitText, Magnetic, Cursor, Counter
-  layout/                Header, MenuOverlay, Footer
-  providers/             MotionProvider (LazyMotion), SmoothScroll (Lenis)
-  sections/              Page sections; home/ holds the homepage
-config/                  All copy and data: site, nav, services, projects,
-                         studio (process, stats, FAQ…), contact
-lib/                     brand.ts (logo geometry), use-in-view, cn
-public/                  logo.svg, logo-light.svg
-```
+## Where things live
 
-## Brand system (v2.1)
+| Path                  | What                                                    |
+| --------------------- | ------------------------------------------------------- |
+| `app/`                | Routes, metadata, `globals.css` (tokens, type, motion)  |
+| `components/`         | `ui/` primitives, `motion/`, `layout/`, `sections/`     |
+| `config/`             | Site settings and interface copy (labels, counts, nav)  |
+| `contentful/`         | Content model as code: `migrations/` and their runner   |
+| `lib/content.ts`      | Typed Contentful queries (pages, sections, projects)    |
+| `lib/brand.ts`        | Logo geometry, the single source for every rendering    |
+| `lib/seo.ts`          | Page metadata helper and JSON-LD (schema.org) builders  |
+| `lib/og.tsx`          | Share-card and app-icon renderer for `opengraph-image`s |
+| `app/api/contact/`    | Contact endpoint: validates and emails via EmailJS      |
+| `app/api/draft/`      | Draft Mode on/off, for Contentful previews              |
+| `app/api/revalidate/` | Publish webhook: refreshes cached content               |
 
-| Token       | Value     | Use                                   |
-| ----------- | --------- | ------------------------------------- |
-| Ink         | `#0A0A0B` | Dark background (default theme)       |
-| Paper       | `#F1EFEA` | Light background                      |
-| Signal      | `#FF4F1F` | The dot, full stops, buttons, cursor  |
-| Signal Deep | `#C8370C` | Orange text on Paper (4.6:1 contrast) |
+## Content
 
-Semantic tokens (`bg-background`, `text-foreground`, `text-muted`, `text-dim`,
-`text-accent`, `border-border`…) flip with the `.light` class on `<html>`.
+Editorial content lives in Contentful; interface copy stays in `config/`.
 
-- **Type:** Geist for everything, Geist Mono for labels (`label` utility).
-  Display sizes are utilities: `display-xl`, `display-lg`, `display-md`,
-  `display-sm`.
-- **Headlines** are two-tone (`SplitText` segments with `tone: "dim"`) and end
-  on the Signal stop (`stop` prop, or `<span className="stop" />`).
-- **Logo:** the wordmark is outlined from Geist Medium, so the ring is the real
-  "o". All geometry lives in `lib/brand.ts`; render it with `<Wordmark />` or
-  `<Mark />` from `components/ui/logo.tsx` (`orbit` makes the dot ride the o,
-  `draw` draws the ring in).
-- **Motion:** draw, orbit, reveal. Everything respects
-  `prefers-reduced-motion`, and reveal states are hidden only when scripting
-  is enabled, so no-JS visitors see all content.
+- **Pages** (`home`, `work`, `services`, `about`) hold the hero, SEO
+  description and an ordered list of **sections**. Drag sections to reorder a
+  page; add, reuse or remove them freely.
+- **Sections** reference the items they show: projects, pillars, steps, stats,
+  principles, engagements and FAQs. Reorder items by dragging references.
+- **Projects** appear on `/work` newest year first, and each one becomes
+  `/work/[slug]`.
 
-## Editing content
+Published changes go live within seconds through the webhook; drafts are
+visible through Contentful's **Open preview** button.
 
-- **Services (three pillars)** → `config/services.ts`
-- **Process, stats, principles, engagement models, FAQ** → `config/studio.ts`
-- **Projects / case studies** → `config/projects.ts` (each item is a
-  `/work/[slug]` page; set `featured: true` to surface on the home page)
-- **Navigation** → `config/nav.ts`
-- **Contact, socials, taglines, location, hero status** → `config/site.ts`
-- **Form options** → `config/contact.ts`
+**Changing the model.** Never edit content types in the Contentful UI. Add a
+numbered file to `contentful/migrations/`, run it against a sandbox
+environment (`CONTENTFUL_ENVIRONMENT=sandbox pnpm cf:migrate <file>`), then
+against `master`, and update the types and queries in `lib/content.ts`.
 
-## Code quality & automation
+**One-time setup in Contentful** (Settings):
 
-- **ESLint** — `next/core-web-vitals` + `next/typescript`, import sorting
-  (`simple-import-sort`), no unused vars, consistent type imports.
-- **Prettier** — with `prettier-plugin-tailwindcss`; integrated via
-  `eslint-config-prettier` so the two don't fight.
-- **EditorConfig** — consistent whitespace across editors.
-- **Husky + lint-staged** — `pre-commit` runs lint + format on staged files;
-  `commit-msg` enforces Conventional Commits via commitlint.
-- **Commitizen** — `npm run commit` for guided commits.
-- **conventional-changelog** — `npm run changelog` updates `CHANGELOG.md`.
+1. **Content preview**: add a platform with the site URL, e.g.
+   `https://theloopmedia.com/api/draft?secret=<CONTENTFUL_PREVIEW_SECRET>&path=/work/{entry.fields.slug}`
+   for Project and `…&path=/{entry.fields.slug}` for Page (use `/` for home).
+2. **Webhooks**: `POST https://theloopmedia.com/api/revalidate` on Entry
+   publish and unpublish, with header `x-revalidate-secret:
+<CONTENTFUL_REVALIDATE_SECRET>`.
+3. On Vercel, set every `CONTENTFUL_*` variable except the management token.
 
-Run `npm run prepare` once after install to enable Git hooks (npm runs this
-automatically on `install`).
+## Docs
 
-## Contact endpoint
+- [`BRAND.md`](BRAND.md): logo, color, type, motion and voice
+- [`AGENTS.md`](AGENTS.md): code standards for people and AI agents
 
-`POST /api/contact` validates the payload (`config/contact.ts → ContactPayload`)
-and acknowledges receipt. Wire it to an email provider, CRM, or Slack inside
-`app/api/contact/route.ts` — the client and payload shape stay the same.
+Husky runs lint and format on commit, and commitlint enforces
+[Conventional Commits](https://www.conventionalcommits.org).

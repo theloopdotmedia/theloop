@@ -4,7 +4,5 @@ out
 build
 coverage
 pnpm-lock.yaml
-package-lock.json
-yarn.lock
 CHANGELOG.md
 next-env.d.ts

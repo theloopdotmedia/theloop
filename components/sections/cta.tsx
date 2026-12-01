@@ -1,35 +1,33 @@
 import { Magnetic } from "@/components/motion/magnetic";
-import { type Segment, SplitText } from "@/components/motion/reveal";
+import { type Segment, SplitText } from "@/components/motion/split-text";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { StatusDot } from "@/components/ui/live-clock";
 import { Mark } from "@/components/ui/logo";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
+import {
+  SectionLabel,
+  type SectionPosition,
+} from "@/components/ui/section-label";
+import { StatusDot } from "@/components/ui/status-dot";
 import { siteConfig } from "@/config/site";
+import { cta, ui } from "@/config/ui";
 
-interface CtaProps {
-  index?: number;
-  total?: number;
+interface CtaProps extends Partial<SectionPosition> {
   title?: Segment[];
 }
 
-const defaultTitle: Segment[] = [
-  { text: "Got an idea?" },
-  { text: "Let's close the loop", tone: "dim" },
-];
-
 /** Closing call to action, shared by every page. */
-export function Cta({ index, total, title = defaultTitle }: CtaProps) {
+export function Cta({ index, total, title = cta.title }: CtaProps) {
   return (
-    <section className="py-24 sm:py-36" aria-labelledby="cta-title">
+    <Section size="lg" aria-labelledby="cta-title">
       <Container>
         <SectionLabel
           index={index}
           total={total}
           meta={<StatusDot>{siteConfig.status}</StatusDot>}
         >
-          Next step
+          {cta.label}
         </SectionLabel>
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-end">
           <SplitText
@@ -50,15 +48,15 @@ export function Cta({ index, total, title = defaultTitle }: CtaProps) {
         <div className="mt-14 flex flex-col gap-8 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
           <Magnetic strength={0.4}>
             <Button href="/contact" size="lg">
-              Start a project
+              {ui.startProject}
             </Button>
           </Magnetic>
           <div className="grid gap-2 sm:justify-items-end">
-            <span className="label text-muted">Or write to us</span>
+            <span className="label text-muted">{cta.emailLabel}</span>
             <CopyEmail linkClassName="text-xl font-medium tracking-[-0.02em]" />
           </div>
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

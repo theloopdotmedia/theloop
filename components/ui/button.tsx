@@ -23,26 +23,30 @@ const sizes: Record<Size, string> = {
 
 type Arrow = "right" | "down" | "up-right" | "none";
 
-const arrowPaths: Record<Exclude<Arrow, "none">, string> = {
-  right: "M3 8h10M9 4l4 4-4 4",
-  down: "M8 3v10M4 9l4 4 4-4",
-  "up-right": "M4.5 11.5l7-7M5.5 4.5h6v6",
+type Direction = Exclude<Arrow, "none">;
+
+/** Path, plus the classes that slide one copy out and the next one in. */
+const arrows: Record<Direction, { d: string; exit: string; enter: string }> = {
+  right: {
+    d: "M3 8h10M9 4l4 4-4 4",
+    exit: "group-hover/btn:translate-x-[150%]",
+    enter: "-translate-x-[150%] group-hover/btn:translate-x-0",
+  },
+  down: {
+    d: "M8 3v10M4 9l4 4 4-4",
+    exit: "group-hover/btn:translate-y-[150%]",
+    enter: "-translate-y-[150%] group-hover/btn:translate-y-0",
+  },
+  "up-right": {
+    d: "M4.5 11.5l7-7M5.5 4.5h6v6",
+    exit: "group-hover/btn:translate-x-[150%] group-hover/btn:-translate-y-[150%]",
+    enter: "-translate-x-[150%] translate-y-[150%] group-hover/btn:translate-0",
+  },
 };
 
 /** An arrow that slides out and back in on hover. */
-function ArrowIcon({ direction }: { direction: Exclude<Arrow, "none"> }) {
-  const exit =
-    direction === "down"
-      ? "group-hover/btn:translate-y-[150%]"
-      : direction === "up-right"
-        ? "group-hover/btn:translate-x-[150%] group-hover/btn:-translate-y-[150%]"
-        : "group-hover/btn:translate-x-[150%]";
-  const enter =
-    direction === "down"
-      ? "-translate-y-[150%] group-hover/btn:translate-y-0"
-      : direction === "up-right"
-        ? "-translate-x-[150%] translate-y-[150%] group-hover/btn:translate-0"
-        : "-translate-x-[150%] group-hover/btn:translate-x-0";
+function ArrowIcon({ direction }: { direction: Direction }) {
+  const { d, exit, enter } = arrows[direction];
 
   const svg = (className: string) => (
     <svg
@@ -57,7 +61,7 @@ function ArrowIcon({ direction }: { direction: Exclude<Arrow, "none"> }) {
         className,
       )}
     >
-      <path d={arrowPaths[direction]} />
+      <path d={d} />
     </svg>
   );
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { siteConfig } from "@/config/site";
+import { ui } from "@/config/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -42,7 +43,9 @@ export function CopyEmail({
         onClick={copy}
         className="rounded-full border border-border-strong px-3 py-1.5 label text-muted transition-colors hover:border-foreground hover:text-foreground"
       >
-        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        <span aria-live="polite">
+          {copied ? ui.copyEmail.copied : ui.copyEmail.copy}
+        </span>
       </button>
     </div>
   );

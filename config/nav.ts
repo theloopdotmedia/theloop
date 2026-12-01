@@ -10,3 +10,9 @@ export const mainNav: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
+
+/** Legal pages, linked from the footer, the cookie banner and the sitemap. */
+export const legalNav = {
+  privacy: { label: "Privacy", href: "/privacy" },
+  terms: { label: "Terms", href: "/terms" },
+} satisfies Record<string, NavItem>;
