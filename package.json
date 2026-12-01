@@ -13,8 +13,6 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,css,md,json}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,css,md,json}\"",
-    "changelog": "conventional-changelog -p conventionalcommits -i CHANGELOG.md",
-    "changelog:first": "conventional-changelog -p conventionalcommits -i CHANGELOG.md -r 0",
     "prepare": "husky",
     "cf:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local contentful/migrate.ts"
   },
@@ -33,8 +31,6 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "contentful-migration": "^5.1.1",
-    "conventional-changelog": "^8.1.3",
-    "conventional-changelog-conventionalcommits": "^10.4.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.9",
