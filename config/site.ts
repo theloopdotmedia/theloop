@@ -42,6 +42,7 @@ export const siteConfig = {
   cookies: {
     label: "Cookies",
     region: "Cookie consent",
+    policy: "Privacy policy",
     message:
       "We use Google Analytics to see which pages work. It only loads if you say yes.",
     accept: "Accept",

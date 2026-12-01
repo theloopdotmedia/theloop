@@ -161,6 +161,11 @@ body {
   text-transform: uppercase;
 }
 
+/* Top padding for a page's opening block: clears the fixed header. */
+@utility hero-offset {
+  @apply pt-[calc(var(--header-h)+2.5rem)] sm:pt-[calc(var(--header-h)+4rem)];
+}
+
 /* Raised panel: steps, engagements, capability cards. */
 @utility card {
   @apply rounded-md border border-border bg-surface;

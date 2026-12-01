@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { mainNav } from "@/config/nav";
+import { legalNav, mainNav } from "@/config/nav";
 import { projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 
@@ -18,6 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteConfig.url}/work/${project.slug}`,
       lastModified: now,
       priority: 0.6,
+    })),
+    ...Object.values(legalNav).map((item) => ({
+      url: `${siteConfig.url}${item.href}`,
+      lastModified: now,
+      priority: 0.2,
     })),
   ];
 }

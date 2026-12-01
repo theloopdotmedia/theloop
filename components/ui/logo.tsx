@@ -175,6 +175,8 @@ interface MarkProps {
   title?: string;
   /** Fill class for the dot — e.g. "fill-ink" for the one-color mark on Signal. */
   dotClassName?: string;
+  /** The dot drops off the ring and lands below it (error states). */
+  fall?: boolean;
 }
 
 const CENTERLINE = ringCenterlinePath();
@@ -201,6 +203,7 @@ export function Mark({
   period = 9000,
   title,
   dotClassName,
+  fall = false,
 }: MarkProps) {
   const dotRef = useRef<SVGGElement>(null);
   const maskId = `mark-draw-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -266,6 +269,7 @@ export function Mark({
       />
       <g ref={dotRef} transform={`translate(${REST.x} ${REST.y})`}>
         <g
+          className={fall ? "dot-fall" : undefined}
           style={
             draw
               ? {

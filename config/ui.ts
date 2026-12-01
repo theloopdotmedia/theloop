@@ -2,7 +2,7 @@ import type { Segment } from "@/components/motion/split-text";
 
 /**
  * Interface copy shared across pages: header, menu, footer, buttons, the
- * closing call to action and the 404 page.
+ * closing call to action, and the 404, error and loading states.
  */
 export const ui = {
   skipLink: "Skip to content",
@@ -17,6 +17,7 @@ export const ui = {
   themeToggle: "Toggle light and dark theme",
   cursor: { view: "View", next: "Next" },
   copyEmail: { copy: "Copy", copied: "Copied" },
+  loading: "Loading",
   marquee: { label: "Scrolling list", play: "Play", pause: "Pause" },
   menu: { label: "Menu", open: "Menu", close: "Close" },
   footer: {
@@ -43,7 +44,18 @@ export const cta = {
 
 export const notFound = {
   label: "Error 404",
-  title: { lead: "Lost the", rest: "loop" },
-  body: "This page doesn't exist, or it moved. The dot fell off too.",
+  meta: "Page not found",
+  title: { lead: "Off the", rest: "loop" },
+  body: "This page doesn't exist, or it moved. The rest of the site is right where you left it.",
+  home: "Back home",
+  suggestions: "Try one of these",
+};
+
+export const errorPage = {
+  label: "Error",
+  reference: (digest: string) => `Ref ${digest}`,
+  title: { lead: "Something", rest: "broke" },
+  body: "This page hit an error on our side. Try again, and if it keeps happening, email us and we'll fix it.",
+  retry: "Try again",
   home: "Back home",
 };

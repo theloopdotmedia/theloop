@@ -1,7 +1,6 @@
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -11,23 +10,8 @@ import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { CookieConsent } from "@/components/ui/cookie-consent";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { siteConfig, socials } from "@/config/site";
+import { fontVariables } from "@/lib/fonts";
 import { themeInitScript } from "@/lib/theme";
-
-/*
- * Type system: Geist for everything (the wordmark is drawn from it),
- * Geist Mono for labels, numbers and the live clock.
- */
-const sans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
 
 const title = `${siteConfig.name} — ${siteConfig.positioning}`;
 
@@ -85,11 +69,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script

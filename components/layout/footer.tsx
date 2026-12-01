@@ -7,7 +7,7 @@ import { CopyEmail } from "@/components/ui/copy-email";
 import { LiveClock } from "@/components/ui/live-clock";
 import { Wordmark } from "@/components/ui/logo";
 import { StatusDot } from "@/components/ui/status-dot";
-import { mainNav } from "@/config/nav";
+import { legalNav, mainNav } from "@/config/nav";
 import { siteConfig, socials } from "@/config/site";
 import { ui } from "@/config/ui";
 
@@ -105,7 +105,16 @@ export function Footer() {
             {ui.footer.signoff[0]}
           </p>
           <p className="hidden md:block">{ui.footer.signoff[1]}</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {Object.values(legalNav).map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ))}
             <CookieSettings />
             <BackToTop />
           </div>

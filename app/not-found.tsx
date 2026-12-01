@@ -1,45 +1,67 @@
+import Link from "next/link";
+
+import { StatusPage } from "@/components/sections/status-page";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
+import { Mark } from "@/components/ui/logo";
+import { mainNav } from "@/config/nav";
 import { notFound, ui } from "@/config/ui";
-import { DOT, dotPosition, MARK_PATH, MARK_VIEWBOX } from "@/lib/brand";
+import { pad } from "@/lib/utils";
 
-const rest = dotPosition(DOT.restAngle);
-
+/** 404: "4o4" with the orbiting mark as the zero, plus the main pages. */
 export default function NotFound() {
   return (
-    <Container className="flex min-h-[85svh] flex-col justify-center pt-(--header-h) pb-16">
-      <div className="grid items-end gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <p className="label text-muted">{notFound.label}</p>
-          <h1 className="mt-8 display-xl">
-            {notFound.title.lead}{" "}
-            <span className="text-dim">{notFound.title.rest}</span>
-            <span aria-hidden className="stop" />
-          </h1>
-          <p className="mt-8 max-w-[40ch] text-lg text-pretty text-muted">
-            {notFound.body}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button href="/">{notFound.home}</Button>
-            <Button href="/work" variant="secondary">
-              {ui.seeWork}
-            </Button>
-          </div>
-        </div>
-        {/* The mark, with its dot falling out of the loop. */}
-        <div className="hidden justify-end lg:col-span-4 lg:flex">
-          <svg
-            viewBox={MARK_VIEWBOX}
-            aria-hidden
-            className="w-full max-w-[16rem] overflow-visible text-foreground"
-          >
-            <path d={MARK_PATH} fill="currentColor" />
-            <g transform={`translate(${rest.x} ${rest.y})`}>
-              <circle r={DOT.r} className="dot-fall fill-signal" />
-            </g>
-          </svg>
-        </div>
-      </div>
-    </Container>
+    <StatusPage
+      label={notFound.label}
+      meta={notFound.meta}
+      title={notFound.title}
+      body={notFound.body}
+      actions={
+        <>
+          <Button href="/">{notFound.home}</Button>
+          <Button href="/work" variant="secondary">
+            {ui.seeWork}
+          </Button>
+        </>
+      }
+      art={
+        <p className="flex items-center display-xl tabular-nums">
+          4{/* Sized so the o's height matches the digits' cap height. */}
+          <Mark
+            orbit
+            className="-mr-[0.05em] ml-[0.01em] h-[0.86em] w-auto text-foreground"
+          />
+          4
+        </p>
+      }
+    >
+      <nav aria-labelledby="suggestions-title">
+        <p id="suggestions-title" className="label text-muted">
+          {notFound.suggestions}
+        </p>
+        <ul className="mt-5 hairline-grid sm:grid-cols-2 lg:grid-cols-4">
+          {mainNav.map((item, i) => (
+            <li key={item.href} className="bg-background">
+              <Link
+                href={item.href}
+                className="group flex items-baseline justify-between gap-4 p-6 transition-colors hover:bg-surface"
+              >
+                <span className="flex items-baseline gap-4">
+                  <span className="label text-accent">{pad(i + 1)}</span>
+                  <span className="text-2xl font-medium tracking-[-0.03em] transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
+                    {item.label}
+                  </span>
+                </span>
+                <span
+                  aria-hidden
+                  className="text-dim transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-1 group-hover:text-accent"
+                >
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </StatusPage>
   );
 }

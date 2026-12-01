@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <article>
-      <section className="pt-[calc(var(--header-h)+2.5rem)] pb-12 sm:pt-[calc(var(--header-h)+4rem)]">
+      <section className="hero-offset pb-12">
         <Container>
           <SectionLabel meta={project.category}>
             <Link

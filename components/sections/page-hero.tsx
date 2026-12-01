@@ -19,7 +19,7 @@ export function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="pt-[calc(var(--header-h)+2.5rem)] pb-16 sm:pt-[calc(var(--header-h)+4rem)] sm:pb-24">
+    <section className="hero-offset pb-16 sm:pb-24">
       <Container>
         <SectionLabel meta={meta}>{label}</SectionLabel>
         <SplitText
