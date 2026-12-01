@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/container";
 import { Wordmark } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { mainNav } from "@/config/nav";
+import { ui } from "@/config/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -46,7 +47,7 @@ export function Header() {
         href="#main"
         className="fixed top-3 left-3 z-60 -translate-y-20 rounded-full bg-signal px-4 py-3 label text-ink focus:translate-y-0"
       >
-        Skip to content
+        {ui.skipLink}
       </a>
       <header
         className={cn(
@@ -59,12 +60,12 @@ export function Header() {
       >
         <Container
           as="nav"
-          aria-label="Main"
+          aria-label={ui.landmarks.main}
           className="flex h-(--header-h) items-center justify-between gap-6"
         >
           <Link
             href="/"
-            aria-label="Loop home"
+            aria-label={ui.homeLabel}
             className="relative z-10 shrink-0 text-foreground"
           >
             <Wordmark className="h-6 w-[3.42rem] sm:h-7 sm:w-[3.98rem]" />
@@ -102,7 +103,7 @@ export function Header() {
           <div className="relative z-10 flex items-center gap-2">
             <ThemeToggle />
             <Button href="/contact" size="sm" className="max-md:hidden">
-              Start a project
+              {ui.startProject}
             </Button>
             <button
               type="button"
@@ -118,7 +119,7 @@ export function Header() {
                   open && "scale-150",
                 )}
               />
-              {open ? "Close" : "Menu"}
+              {open ? ui.menu.close : ui.menu.open}
             </button>
           </div>
         </Container>

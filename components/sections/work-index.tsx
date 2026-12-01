@@ -5,15 +5,16 @@ import { useState } from "react";
 
 import { WorkList } from "@/components/sections/work-list";
 import { ProjectCover } from "@/components/ui/project-cover";
-import type { Project } from "@/config/projects";
+import { type Project, workPage } from "@/config/projects";
 import { pillars } from "@/config/services";
+import { ui } from "@/config/ui";
 import { cn, pad } from "@/lib/utils";
 
 type Filter = "all" | (typeof pillars)[number]["id"];
 type View = "list" | "grid";
 
 const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "All" },
+  { id: "all", label: workPage.allFilter },
   ...pillars.map((pillar) => ({ id: pillar.id, label: pillar.short })),
 ];
 
@@ -37,7 +38,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
       <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
         <div
           role="group"
-          aria-label="Filter by discipline"
+          aria-label={workPage.filterLabel}
           className="flex flex-wrap gap-2"
         >
           {filters.map((item) => (
@@ -60,7 +61,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
         </div>
         <div
           role="group"
-          aria-label="Layout"
+          aria-label={workPage.layoutLabel}
           className="flex gap-1 label text-muted"
         >
           {(["list", "grid"] as const).map((option) => (
@@ -82,7 +83,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        Showing {visible.length} projects
+        {workPage.showing(visible.length)}
       </p>
 
       <div className="mt-10">
@@ -94,7 +95,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               <li key={project.slug}>
                 <Link
                   href={`/work/${project.slug}`}
-                  data-cursor="View"
+                  data-cursor={ui.cursor.view}
                   className="group grid gap-5"
                 >
                   <ProjectCover project={project} zoom />

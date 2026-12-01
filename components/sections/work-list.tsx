@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { ProjectCover } from "@/components/ui/project-cover";
 import type { Project } from "@/config/projects";
+import { ui } from "@/config/ui";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { useSpringPoint } from "@/lib/use-spring-point";
 import { cn, pad } from "@/lib/utils";
@@ -34,7 +35,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
           <li key={project.slug} className="border-t border-border">
             <Link
               href={`/work/${project.slug}`}
-              data-cursor="View"
+              data-cursor={ui.cursor.view}
               onPointerEnter={(event) =>
                 event.pointerType === "mouse" && setActive(project)
               }

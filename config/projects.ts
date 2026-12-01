@@ -1,3 +1,4 @@
+import type { Segment } from "@/components/motion/split-text";
 import type { Pillar } from "@/config/services";
 
 /**
@@ -139,3 +140,40 @@ export function getNextProject(slug: string): Project {
   if (!next) throw new Error("No projects configured.");
   return next;
 }
+
+/** Work index copy. */
+export const workPage = {
+  metaDescription:
+    "Selected projects from Loop: agentic systems, AI integrations, MCP servers, products and brands designed and shipped for founders and teams.",
+  label: "Work",
+  meta: (count: string) => `${count} projects`,
+  title: [
+    { text: "Things we've" },
+    { text: "built", tone: "dim" },
+  ] satisfies Segment[],
+  description:
+    "AI systems, products and brands we've designed and shipped. Filter by discipline, or switch to the grid to see the work.",
+  filterLabel: "Filter by discipline",
+  allFilter: "All",
+  layoutLabel: "Layout",
+  showing: (count: number) => `Showing ${count} projects`,
+};
+
+/** Case study page copy. */
+export const projectPage = {
+  back: "← All work",
+  notFoundTitle: "Not found",
+  story: { challenge: "Challenge", approach: "Approach", outcome: "Outcome" },
+  meta: {
+    client: "Client",
+    year: "Year",
+    services: "Services",
+    stack: "Stack",
+  },
+  results: "Results",
+  next: "Next project",
+  ctaTitle: [
+    { text: "Want results" },
+    { text: "like these", tone: "dim" },
+  ] satisfies Segment[],
+};

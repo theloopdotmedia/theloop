@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { type ContactPayload, EMAIL_RE } from "@/config/contact";
+import { contactApi, type ContactPayload, EMAIL_RE } from "@/config/contact";
 
 function isValid(body: Partial<ContactPayload>): body is ContactPayload {
   return Boolean(
@@ -24,14 +24,14 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as Partial<ContactPayload>;
   } catch {
-    return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
+    return NextResponse.json(
+      { error: contactApi.invalidJson },
+      { status: 400 },
+    );
   }
 
   if (!isValid(body)) {
-    return NextResponse.json(
-      { error: "Please provide your name, a valid email, and a brief." },
-      { status: 422 },
-    );
+    return NextResponse.json({ error: contactApi.invalid }, { status: 422 });
   }
 
   // TODO: forward to an email provider / CRM. Logged for now in development.

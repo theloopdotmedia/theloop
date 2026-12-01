@@ -8,13 +8,13 @@ import {
   type SectionPosition,
 } from "@/components/ui/section-label";
 import { Stat } from "@/components/ui/stat";
+import { numbers } from "@/config/home";
 import { services } from "@/config/services";
 import { stats } from "@/config/studio";
 
 const marqueeItems = [
   ...services.map((service) => service.title),
-  "Evals & guardrails",
-  "Websites",
+  ...numbers.marqueeExtras,
 ];
 
 export function Numbers({ index, total }: SectionPosition) {
@@ -22,10 +22,10 @@ export function Numbers({ index, total }: SectionPosition) {
     <Section size="lg" aria-labelledby="numbers-title">
       <Container>
         <SectionLabel index={index} total={total}>
-          In numbers
+          {numbers.label}
         </SectionLabel>
         <h2 id="numbers-title" className="sr-only">
-          Loop in numbers
+          {numbers.title}
         </h2>
         <dl className="mt-12 grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, i) => (
@@ -44,7 +44,7 @@ export function Numbers({ index, total }: SectionPosition) {
 
       <div className="mt-24 border-y border-border py-8 sm:mt-32 sm:py-10">
         <Marquee
-          label="What we do"
+          label={numbers.marqueeLabel}
           controlClassName="right-4 -bottom-[4.25rem] sm:right-8 sm:-bottom-[5rem] lg:right-10"
           duration={45}
           items={marqueeItems.map((item) => (

@@ -6,11 +6,12 @@ import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { LiveClock } from "@/components/ui/live-clock";
 import { StatusDot } from "@/components/ui/status-dot";
+import { contactPage } from "@/config/contact";
 import { siteConfig, socials } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: `Tell Loop what you want to build. Four quick questions, and we reply within ${siteConfig.replyTime}.`,
+  title: contactPage.label,
+  description: contactPage.metaDescription(siteConfig.replyTime),
   alternates: { canonical: "/contact" },
 };
 
@@ -18,9 +19,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        label="Contact"
+        label={contactPage.label}
         meta={<StatusDot>{siteConfig.status}</StatusDot>}
-        title={[{ text: "Let's close" }, { text: "the loop", tone: "dim" }]}
+        title={contactPage.title}
       />
 
       <section className="pb-24 sm:pb-36">
@@ -32,25 +33,25 @@ export default function ContactPage() {
 
             <aside className="grid content-start gap-10 lg:col-span-4 lg:col-start-9">
               <div className="grid gap-3 border-t border-border pt-4">
-                <p className="label text-muted">Prefer email?</p>
+                <p className="label text-muted">{contactPage.email}</p>
                 <CopyEmail linkClassName="text-xl font-medium tracking-[-0.02em]" />
               </div>
               <div className="grid gap-3 border-t border-border pt-4">
-                <p className="label text-muted">Reply time</p>
+                <p className="label text-muted">{contactPage.replyTime}</p>
                 <p className="text-lg">
-                  Within {siteConfig.replyTime}
+                  {contactPage.within} {siteConfig.replyTime}
                   <span aria-hidden className="stop" />
                 </p>
               </div>
               <div className="grid gap-3 border-t border-border pt-4">
-                <p className="label text-muted">Studio</p>
+                <p className="label text-muted">{contactPage.studio}</p>
                 <p className="text-lg">
                   {siteConfig.location.city}, {siteConfig.location.country}
                 </p>
                 <LiveClock className="label text-muted" />
               </div>
               <div className="grid gap-3 border-t border-border pt-4">
-                <p className="label text-muted">Elsewhere</p>
+                <p className="label text-muted">{contactPage.elsewhere}</p>
                 <ul className="grid gap-2">
                   {socials.map((social) => (
                     <li key={social.href}>

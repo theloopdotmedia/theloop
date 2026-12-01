@@ -7,7 +7,9 @@ import {
   SectionLabel,
   type SectionPosition,
 } from "@/components/ui/section-label";
+import { selectedWork } from "@/config/home";
 import { projects } from "@/config/projects";
+import { ui } from "@/config/ui";
 import { pad } from "@/lib/utils";
 
 export function SelectedWork({ index, total }: SectionPosition) {
@@ -25,26 +27,24 @@ export function SelectedWork({ index, total }: SectionPosition) {
         <SectionLabel
           index={index}
           total={total}
-          meta={`${pad(projects.length)} projects · ${range}`}
+          meta={selectedWork.meta(pad(projects.length), range)}
         >
-          Selected work
+          {selectedWork.label}
         </SectionLabel>
         <div className="mt-12 mb-14 flex flex-wrap items-end justify-between gap-6">
           <SplitText
             as="h2"
             id="work-title"
             stop
-            text={[{ text: "Work that" }, { text: "ships", tone: "dim" }]}
+            text={selectedWork.title}
             className="display-lg"
           />
           <Button href="/work" variant="secondary">
-            All work
+            {ui.allWork}
           </Button>
         </div>
         <WorkList projects={projects} />
-        <p className="mt-6 label text-dim">
-          Names and details are illustrative.
-        </p>
+        <p className="mt-6 label text-dim">{ui.illustrative}</p>
       </Container>
     </Section>
   );

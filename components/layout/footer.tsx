@@ -9,6 +9,7 @@ import { Wordmark } from "@/components/ui/logo";
 import { StatusDot } from "@/components/ui/status-dot";
 import { mainNav } from "@/config/nav";
 import { siteConfig, socials } from "@/config/site";
+import { ui } from "@/config/ui";
 
 export function Footer() {
   return (
@@ -16,23 +17,22 @@ export function Footer() {
       <Container>
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="label text-muted">Get in touch</p>
+            <p className="label text-muted">{ui.footer.contactLabel}</p>
             <CopyEmail
               className="mt-5"
               linkClassName="text-[clamp(1.75rem,3.6vw,3.25rem)] leading-none font-medium tracking-[-0.045em]"
             />
             <p className="mt-6 max-w-sm text-muted">
-              Tell us what you&apos;re building. We reply within{" "}
-              {siteConfig.replyTime}.
+              {ui.footer.contactBody} {siteConfig.replyTime}.
             </p>
           </div>
 
-          <nav aria-label="Footer" className="lg:col-span-2">
-            <p className="label text-muted">Sitemap</p>
+          <nav aria-label={ui.landmarks.footer} className="lg:col-span-2">
+            <p className="label text-muted">{ui.footer.sitemap}</p>
             <ul className="mt-5 grid gap-2.5">
               <li>
                 <Link href="/" className="transition-colors hover:text-accent">
-                  Home
+                  {ui.footer.home}
                 </Link>
               </li>
               {mainNav.map((item) => (
@@ -49,7 +49,7 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-2">
-            <p className="label text-muted">Follow</p>
+            <p className="label text-muted">{ui.footer.follow}</p>
             <ul className="mt-5 grid gap-2.5">
               {socials.map((social) => (
                 <li key={social.href}>
@@ -73,7 +73,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="label text-muted">Studio</p>
+            <p className="label text-muted">{ui.footer.studio}</p>
             <ul className="mt-5 grid gap-2.5">
               <li>
                 {siteConfig.location.city}, {siteConfig.location.country}
@@ -101,11 +101,10 @@ export function Footer() {
       <Container>
         <div className="mt-8 flex flex-col gap-3 border-t border-border py-6 label text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Minimal by design.
+            © {new Date().getFullYear()} {siteConfig.name}.{" "}
+            {ui.footer.signoff[0]}
           </p>
-          <p className="hidden md:block">
-            Smart by content. Always in the loop.
-          </p>
+          <p className="hidden md:block">{ui.footer.signoff[1]}</p>
           <div className="flex items-center gap-6">
             <CookieSettings />
             <BackToTop />

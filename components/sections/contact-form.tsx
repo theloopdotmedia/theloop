@@ -5,11 +5,13 @@ import { Chip, FieldWrap, Input, Textarea } from "@/components/ui/field";
 import { Mark } from "@/components/ui/logo";
 import {
   budgetOptions,
+  contactForm,
+  contactSteps,
   projectTypeOptions,
   timelineOptions,
 } from "@/config/contact";
 import { siteConfig } from "@/config/site";
-import { steps, useContactForm } from "@/lib/use-contact-form";
+import { useContactForm } from "@/lib/use-contact-form";
 import { cn } from "@/lib/utils";
 
 /**
@@ -59,10 +61,10 @@ export function ContactForm() {
   ] as const;
   const choice = choices[step];
   const submitLabel = !last
-    ? "Continue"
+    ? contactForm.next
     : status === "submitting"
-      ? "Sending…"
-      : "Send brief";
+      ? contactForm.submitting
+      : contactForm.submit;
 
   if (status === "success") {
     return (
@@ -72,16 +74,15 @@ export function ContactForm() {
       >
         <Mark orbit draw className="w-20 text-foreground" />
         <h2 className="display-sm">
-          Thanks, {data.name.split(" ")[0]}.{" "}
-          <span className="text-dim">We&apos;re on it</span>
+          {contactForm.success.title(data.name.split(" ")[0] ?? "")}{" "}
+          <span className="text-dim">{contactForm.success.titleRest}</span>
           <span aria-hidden className="stop" />
         </h2>
         <p className="max-w-[46ch] text-lg text-pretty text-muted">
-          Your brief landed with us. Expect a reply at {data.email} within{" "}
-          {siteConfig.replyTime}.
+          {contactForm.success.body(data.email, siteConfig.replyTime)}
         </p>
         <Button variant="secondary" arrow="none" onClick={reset}>
-          Send another
+          {contactForm.success.again}
         </Button>
       </div>
     );
@@ -93,12 +94,15 @@ export function ContactForm() {
       <div className="grid gap-3">
         <div className="flex justify-between label text-muted">
           <span>
-            Step {step + 1} <span className="text-dim">of {steps.length}</span>
+            {contactForm.progress.step} {step + 1}{" "}
+            <span className="text-dim">
+              {contactForm.progress.of} {contactSteps.length}
+            </span>
           </span>
           <span>{current.hint}</span>
         </div>
         <div className="grid grid-cols-4 gap-1.5" aria-hidden>
-          {steps.map((s, i) => (
+          {contactSteps.map((s, i) => (
             <span
               key={s.id}
               className={cn(
@@ -145,7 +149,7 @@ export function ContactForm() {
           <div className="grid gap-8">
             <div className="grid gap-8 sm:grid-cols-2">
               <FieldWrap
-                label="Name"
+                label={contactForm.fields.name.label}
                 htmlFor="name"
                 required
                 error={fieldErrors.name}
@@ -160,7 +164,7 @@ export function ContactForm() {
                 />
               </FieldWrap>
               <FieldWrap
-                label="Email"
+                label={contactForm.fields.email.label}
                 htmlFor="email"
                 required
                 error={fieldErrors.email}
@@ -177,9 +181,9 @@ export function ContactForm() {
               </FieldWrap>
             </div>
             <FieldWrap
-              label="Company or project"
+              label={contactForm.fields.company.label}
               htmlFor="company"
-              hint="Where you work, or the working name of what you're building."
+              hint={contactForm.fields.company.hint}
             >
               <Input
                 id="company"
@@ -190,11 +194,11 @@ export function ContactForm() {
               />
             </FieldWrap>
             <FieldWrap
-              label="What do you want to build?"
+              label={contactForm.fields.brief.label}
               htmlFor="brief"
               required
               error={fieldErrors.brief}
-              hint="The problem, the users, and where AI fits in."
+              hint={contactForm.fields.brief.hint}
             >
               <Textarea
                 id="brief"
@@ -221,7 +225,7 @@ export function ContactForm() {
           disabled={step === 0}
           className="label text-muted transition-colors hover:text-foreground disabled:invisible"
         >
-          ← Back
+          {contactForm.back}
         </button>
         <Button type="submit" size="lg" disabled={status === "submitting"}>
           {submitLabel}

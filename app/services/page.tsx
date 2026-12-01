@@ -9,14 +9,13 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Tag } from "@/components/ui/tag";
-import { pillars } from "@/config/services";
+import { pillars, servicesPage } from "@/config/services";
 import { engagements, faqs, process } from "@/config/studio";
 import { pad } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "AI systems, product engineering and brand & experience from one team. Agentic systems, MCP servers, RAG, full-stack products, identity and websites.",
+  title: servicesPage.label,
+  description: servicesPage.metaDescription,
   alternates: { canonical: "/services" },
 };
 
@@ -24,12 +23,12 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        label="Services"
-        meta={`${pillars.length} disciplines · 1 team`}
-        title={[{ text: "Design, build" }, { text: "& brand", tone: "dim" }]}
-        description="Most AI projects need more than a model. They need a product people can use and a brand they trust. We do all three, so nothing gets lost between agencies."
+        label={servicesPage.label}
+        meta={servicesPage.meta(pillars.length)}
+        title={servicesPage.title}
+        description={servicesPage.description}
       >
-        <nav aria-label="Disciplines" className="mt-14">
+        <nav aria-label={servicesPage.navLabel} className="mt-14">
           <ul className="flex flex-wrap gap-2 label text-muted">
             {pillars.map((pillar, i) => (
               <li key={pillar.id}>
@@ -57,7 +56,7 @@ export default function ServicesPage() {
             <SectionLabel
               index={i + 1}
               total={pillars.length}
-              meta={`${pillar.services.length} services`}
+              meta={servicesPage.pillarMeta(pillar.services.length)}
             >
               {pillar.title}
             </SectionLabel>
@@ -98,7 +97,9 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <div>
-                  <p className="label text-muted">You get</p>
+                  <p className="label text-muted">
+                    {servicesPage.deliverablesLabel}
+                  </p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {pillar.deliverables.map((item) => (
                       <Tag as="li" key={item}>
@@ -116,17 +117,14 @@ export default function ServicesPage() {
       {/* Engagement models */}
       <Section aria-labelledby="engage-title">
         <Container>
-          <SectionLabel meta="Fixed scope or ongoing">
-            Ways to work together
+          <SectionLabel meta={servicesPage.engagements.meta}>
+            {servicesPage.engagements.label}
           </SectionLabel>
           <SplitText
             as="h2"
             id="engage-title"
             stop
-            text={[
-              { text: "Start small," },
-              { text: "then grow", tone: "dim" },
-            ]}
+            text={servicesPage.engagements.title}
             className="mt-12 display-lg"
           />
           <ul className="mt-14 grid gap-4 md:grid-cols-3">
@@ -171,9 +169,11 @@ export default function ServicesPage() {
       {/* Process summary */}
       <Section aria-labelledby="steps-title">
         <Container>
-          <SectionLabel meta={`${process.length} steps`}>Process</SectionLabel>
+          <SectionLabel meta={servicesPage.process.meta(process.length)}>
+            {servicesPage.process.label}
+          </SectionLabel>
           <h2 id="steps-title" className="sr-only">
-            Process
+            {servicesPage.process.title}
           </h2>
           <ol className="mt-12 hairline-grid sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step, i) => (
@@ -198,13 +198,15 @@ export default function ServicesPage() {
       {/* FAQ */}
       <Section aria-labelledby="faq-title">
         <Container>
-          <SectionLabel meta={`${faqs.length} questions`}>FAQ</SectionLabel>
+          <SectionLabel meta={servicesPage.faq.meta(faqs.length)}>
+            {servicesPage.faq.label}
+          </SectionLabel>
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
             <SplitText
               as="h2"
               id="faq-title"
               stop
-              text={[{ text: "Good" }, { text: "questions", tone: "dim" }]}
+              text={servicesPage.faq.title}
               className="display-md lg:col-span-4"
             />
             <div className="lg:col-span-8">

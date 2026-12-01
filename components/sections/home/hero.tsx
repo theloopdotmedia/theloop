@@ -5,7 +5,9 @@ import { Container } from "@/components/ui/container";
 import { LiveClock } from "@/components/ui/live-clock";
 import { Mark } from "@/components/ui/logo";
 import { StatusDot } from "@/components/ui/status-dot";
+import { hero } from "@/config/home";
 import { siteConfig } from "@/config/site";
+import { ui } from "@/config/ui";
 
 export function Hero() {
   return (
@@ -14,24 +16,24 @@ export function Hero() {
         {/* Meta bar */}
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-4 label text-muted sm:grid-cols-3 lg:grid-cols-4">
           <div className="grid gap-1.5">
-            <dt className="text-dim">Studio</dt>
-            <dd className="text-foreground">AI, product &amp; brand</dd>
+            <dt className="text-dim">{hero.meta.studio.label}</dt>
+            <dd className="text-foreground">{hero.meta.studio.value}</dd>
           </div>
           <div className="grid gap-1.5">
-            <dt className="text-dim">Based in</dt>
+            <dt className="text-dim">{hero.meta.location}</dt>
             <dd className="text-foreground">
               {siteConfig.location.city} · <LiveClock />
             </dd>
           </div>
           <div className="grid gap-1.5">
-            <dt className="text-dim">Status</dt>
+            <dt className="text-dim">{hero.meta.status}</dt>
             <dd className="text-foreground">
               <StatusDot>{siteConfig.status}</StatusDot>
             </dd>
           </div>
           <div className="hidden gap-1.5 lg:grid lg:justify-items-end">
-            <dt className="text-dim">Index</dt>
-            <dd className="text-foreground">Est. 2025 · v2.1</dd>
+            <dt className="text-dim">{hero.meta.index.label}</dt>
+            <dd className="text-foreground">{hero.meta.index.value}</dd>
           </div>
         </dl>
 
@@ -42,17 +44,14 @@ export function Hero() {
             immediate
             delay={150}
             stop
-            text={[
-              { text: "AI studio that designs," },
-              { text: "builds & brands", tone: "dim" },
-            ]}
+            text={hero.title}
             className="text-[clamp(3rem,8.4vw,10rem)] leading-[0.9] font-medium tracking-[-0.06em] text-balance lg:col-span-9"
           />
           <div className="order-first flex justify-end lg:order-none lg:col-span-3">
             <Mark
               draw
               orbit
-              title="Loop mark"
+              title={ui.markTitle}
               className="h-auto w-20 text-foreground sm:w-28 lg:w-full lg:max-w-[19rem]"
             />
           </div>
@@ -64,9 +63,7 @@ export function Hero() {
             className="fade-in max-w-[46ch] text-lg text-pretty text-muted sm:text-xl lg:col-span-6"
             style={{ "--delay": "0.7s" } as React.CSSProperties}
           >
-            We design, build and ship AI that runs in production, plus the
-            products and brands around it. One team, from first prototype to
-            launch.
+            {hero.lead}
           </p>
           <div
             className="fade-in flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end"
@@ -74,11 +71,11 @@ export function Hero() {
           >
             <Magnetic>
               <Button href="/contact" size="lg">
-                Start a project
+                {ui.startProject}
               </Button>
             </Magnetic>
             <Button href="#work" variant="secondary" size="lg" arrow="down">
-              See work
+              {ui.seeWork}
             </Button>
           </div>
         </div>

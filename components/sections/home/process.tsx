@@ -17,6 +17,7 @@ import {
   type SectionPosition,
 } from "@/components/ui/section-label";
 import { Tag } from "@/components/ui/tag";
+import { processSection } from "@/config/home";
 import { process, type Step } from "@/config/studio";
 import { cn, pad } from "@/lib/utils";
 
@@ -93,15 +94,15 @@ export function Process({ index, total }: SectionPosition) {
       <SectionLabel
         index={index}
         total={total}
-        meta={`${process.length} steps · Discovery to handover`}
+        meta={processSection.meta(process.length)}
       >
-        Process
+        {processSection.label}
       </SectionLabel>
       <SplitText
         as="h2"
         id={id}
         stop
-        text={[{ text: "How we" }, { text: "work", tone: "dim" }]}
+        text={processSection.title}
         className="mt-12 display-lg"
       />
     </>

@@ -2,25 +2,15 @@
 
 import { useRef, useState } from "react";
 
-import { type ContactPayload, EMAIL_RE } from "@/config/contact";
+import {
+  contactForm,
+  type ContactPayload,
+  contactSteps,
+  EMAIL_RE,
+} from "@/config/contact";
 import { siteConfig } from "@/config/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
-
-export const steps = [
-  { id: "type", title: "What are we building?", hint: "Pick all that apply." },
-  { id: "budget", title: "What's the budget?", hint: "A rough range is fine." },
-  {
-    id: "timeline",
-    title: "When do you need it?",
-    hint: "We'll be honest about what fits.",
-  },
-  {
-    id: "details",
-    title: "Tell us about it.",
-    hint: "A few sentences is plenty.",
-  },
-] as const;
 
 const initial: ContactPayload = {
   name: "",
@@ -44,8 +34,8 @@ export function useContactForm() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const current = steps[step] ?? steps[0];
-  const last = step === steps.length - 1;
+  const current = contactSteps[step] ?? contactSteps[0];
+  const last = step === contactSteps.length - 1;
 
   function update<K extends keyof ContactPayload>(
     key: K,
@@ -69,19 +59,18 @@ export function useContactForm() {
   }
 
   function validate(index: number) {
+    const messages = contactForm.errors;
     if (index === 0 && data.projectTypes.length === 0)
-      return "Pick at least one option.";
-    if (index === 1 && !data.budget) return "Pick a range, or “Not sure yet”.";
-    if (index === 2 && !data.timeline) return "Pick a timeline.";
+      return messages.projectTypes;
+    if (index === 1 && !data.budget) return messages.budget;
+    if (index === 2 && !data.timeline) return messages.timeline;
     if (index === 3) {
       const errors: Record<string, string> = {};
-      if (!data.name.trim()) errors.name = "Add your name.";
-      if (!EMAIL_RE.test(data.email.trim()))
-        errors.email = "Add an email we can reply to, like you@company.com.";
-      if (!data.brief.trim())
-        errors.brief = "Tell us a little about the project.";
+      if (!data.name.trim()) errors.name = messages.name;
+      if (!EMAIL_RE.test(data.email.trim())) errors.email = messages.email;
+      if (!data.brief.trim()) errors.brief = messages.brief;
       setFieldErrors(errors);
-      if (Object.keys(errors).length) return "Check the highlighted fields.";
+      if (Object.keys(errors).length) return messages.fields;
     }
     return null;
   }
@@ -115,7 +104,7 @@ export function useContactForm() {
         const payload = (await res.json().catch(() => null)) as {
           error?: string;
         } | null;
-        throw new Error(payload?.error ?? "Something went wrong. Try again.");
+        throw new Error(payload?.error ?? contactForm.errors.generic);
       }
       setStatus("success");
     } catch (err) {
@@ -123,7 +112,7 @@ export function useContactForm() {
       setError(
         err instanceof Error
           ? err.message
-          : `Something went wrong. Email us at ${siteConfig.email}.`,
+          : contactForm.errors.fallback(siteConfig.email),
       );
     }
   }

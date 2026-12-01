@@ -10,71 +10,44 @@ import { Mark } from "@/components/ui/logo";
 import { Section } from "@/components/ui/section";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Stat } from "@/components/ui/stat";
+import { aboutPage, founder, howWeWork, story, values } from "@/config/about";
 import { siteConfig } from "@/config/site";
 import { principles, stats } from "@/config/studio";
 import { pad } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Loop is a small AI studio in Bangalore that designs, builds and brands AI products for founders and teams who want them to run in production.",
+  title: aboutPage.label,
+  description: aboutPage.metaDescription,
   alternates: { canonical: "/about" },
 };
-
-const values = [
-  {
-    title: "Minimal by design",
-    body: "Fewer moving parts and clearer systems. We cut what doesn't earn its place.",
-  },
-  {
-    title: "Smart by content",
-    body: "The intelligence lives in the work: the retrieval, the evals, the interface.",
-  },
-  {
-    title: "Always in the loop",
-    body: "Short cycles, visible progress and full ownership handed back to you.",
-  },
-];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        label="About"
+        label={aboutPage.label}
         meta={`${siteConfig.location.city}, ${siteConfig.location.country}`}
-        title={[{ text: "Small on" }, { text: "purpose", tone: "dim" }]}
-        description="Loop is an AI studio that designs, builds and brands. Senior people on your problem, a short path from idea to shipped, and a team that stays close to the work."
+        title={aboutPage.title}
+        description={aboutPage.description}
       />
 
       {/* Story */}
       <Section aria-labelledby="story-title">
         <Container>
-          <SectionLabel>Story</SectionLabel>
+          <SectionLabel>{story.label}</SectionLabel>
           <h2 id="story-title" className="sr-only">
-            Our story
+            {story.title}
           </h2>
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
             <div className="flex lg:col-span-4">
               <Mark orbit className="w-full max-w-[16rem] text-foreground" />
             </div>
             <Reveal className="grid gap-8 text-[clamp(1.25rem,2.1vw,1.75rem)] leading-[1.3] tracking-[-0.025em] text-pretty lg:col-span-7 lg:col-start-6">
-              <p>
-                Loop started as an AI media brand under one line: minimal by
-                design, smart by content, always in the loop. Building it taught
-                us how far most AI work falls short after the demo.
-              </p>
-              <p className="text-muted">
-                So we turned the studio toward the part that comes after. We
-                design agentic systems, build MCP servers, architect retrieval
-                that stays grounded, and evaluate models so they hold up in
-                production. Then we wrap the work in product design and a brand
-                that make it feel considered.
-              </p>
-              <p className="text-muted">
-                We&apos;re small on purpose. That means senior hands on your
-                problem and a studio that hands everything back to you at the
-                end: code, evals, design files and docs.
-              </p>
+              {story.paragraphs.map((paragraph, i) => (
+                <p key={i} className={i > 0 ? "text-muted" : undefined}>
+                  {paragraph}
+                </p>
+              ))}
             </Reveal>
           </div>
         </Container>
@@ -83,12 +56,12 @@ export default function AboutPage() {
       {/* Values */}
       <Section aria-labelledby="values-title">
         <Container>
-          <SectionLabel meta="From the 2025 brand">Values</SectionLabel>
+          <SectionLabel meta={values.meta}>{values.label}</SectionLabel>
           <h2 id="values-title" className="sr-only">
-            Values
+            {values.label}
           </h2>
           <ul className="mt-12 hairline-grid md:grid-cols-3">
-            {values.map((value) => (
+            {values.items.map((value) => (
               <li
                 key={value.title}
                 className="flex min-h-64 flex-col justify-between gap-10 bg-background p-7 sm:p-9"
@@ -109,15 +82,15 @@ export default function AboutPage() {
       {/* How we work */}
       <Section aria-labelledby="how-title">
         <Container>
-          <SectionLabel meta={`${principles.length} principles`}>
-            How we work
+          <SectionLabel meta={howWeWork.meta(principles.length)}>
+            {howWeWork.label}
           </SectionLabel>
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
             <SplitText
               as="h2"
               id="how-title"
               stop
-              text={[{ text: "Rules we" }, { text: "keep", tone: "dim" }]}
+              text={howWeWork.title}
               className="display-md lg:col-span-4"
             />
             <ol className="lg:col-span-8">
@@ -144,31 +117,24 @@ export default function AboutPage() {
       {/* Founder */}
       <Section aria-labelledby="founder-title">
         <Container>
-          <SectionLabel>Founder</SectionLabel>
+          <SectionLabel>{founder.label}</SectionLabel>
           <div className="mt-12 grid gap-10 card p-7 sm:p-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 id="founder-title" className="display-sm">
-                Nithin Pradeep
+                {founder.name}
                 <span aria-hidden className="stop" />
               </h2>
-              <p className="mt-4 label text-muted">
-                Founder · Engineer &amp; designer
-              </p>
+              <p className="mt-4 label text-muted">{founder.role}</p>
             </div>
             <div className="grid gap-6 lg:col-span-6 lg:col-start-7">
-              <p className="text-lg text-pretty text-muted">
-                An engineer-designer who has shipped AI products and full-stack
-                platforms across startups and enterprises. Loop pairs deep
-                technical work with a designer&apos;s eye, so what we build is
-                both capable and a pleasure to use.
-              </p>
+              <p className="text-lg text-pretty text-muted">{founder.bio}</p>
               <a
-                href="https://portfolio-nithin.vercel.app/"
+                href={founder.link.href}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 label text-foreground transition-colors hover:text-accent"
               >
-                Portfolio ↗
+                {founder.link.label}
               </a>
             </div>
           </div>

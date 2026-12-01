@@ -3,6 +3,7 @@
 import { m, useScroll, useSpring, useTransform } from "motion/react";
 
 import { scrollToTop, useLenis } from "@/components/providers/smooth-scroll";
+import { ui } from "@/config/ui";
 import { MARK_VIEWBOX, RING, ringCenterlinePath } from "@/lib/brand";
 
 const TRACK = ringCenterlinePath();
@@ -29,7 +30,7 @@ export function ScrollProgress() {
   return (
     <m.button
       type="button"
-      aria-label="Back to top"
+      aria-label={ui.backToTop}
       onClick={toTop}
       style={{ opacity, pointerEvents }}
       className="fixed right-5 bottom-5 z-40 hidden h-12 w-12 items-center justify-center rounded-full border border-border bg-background/70 backdrop-blur-md transition-colors hover:border-border-strong sm:flex"

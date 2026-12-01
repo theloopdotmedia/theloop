@@ -11,6 +11,22 @@ export const siteConfig = {
   description:
     "Loop is an AI studio that designs, builds and brands. We ship agentic systems, AI products, MCP servers and the brands around them for founders and teams who want AI that runs in production.",
   email: "hi@theloopmedia.com",
+  keywords: [
+    "AI studio",
+    "AI product development",
+    "agentic systems",
+    "MCP servers",
+    "RAG",
+    "branding agency",
+    "product design",
+    "Bangalore",
+  ],
+  /** Share card text (app/opengraph-image.tsx). */
+  og: {
+    kicker: "AI · Product · Brand",
+    lead: "An AI studio that designs,",
+    rest: "builds & brands",
+  },
   location: {
     city: "Bangalore",
     country: "IN",
@@ -25,6 +41,7 @@ export const siteConfig = {
   gaId: process.env.NEXT_PUBLIC_GA_ID,
   cookies: {
     label: "Cookies",
+    region: "Cookie consent",
     message:
       "We use Google Analytics to see which pages work. It only loads if you say yes.",
     accept: "Accept",

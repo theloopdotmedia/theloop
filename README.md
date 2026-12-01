@@ -40,7 +40,7 @@ It loads only after a visitor accepts the cookie banner.
 | ------------------ | -------------------------------------------------------- |
 | `app/`             | Routes, metadata, `globals.css` (tokens, type, motion)   |
 | `components/`      | `ui/` primitives, `motion/`, `layout/`, `sections/`      |
-| `config/`          | All copy and data: site, nav, services, projects, studio |
+| `config/`          | All copy and data, one file per page plus shared `ui.ts` |
 | `lib/brand.ts`     | Logo geometry, the single source for every rendering     |
 | `app/api/contact/` | Contact endpoint: wire to email, CRM or Slack here       |
 

@@ -1,3 +1,4 @@
+import type { Segment } from "@/components/motion/split-text";
 /**
  * What Loop sells, grouped into three pillars. Components render whatever is
  * in these arrays, so add, remove or reorder services here.
@@ -149,3 +150,41 @@ export const pillars: Pillar[] = [
 
 /** Every service, flattened — used for marquees and tag lists. */
 export const services: Service[] = pillars.flatMap((pillar) => pillar.services);
+
+/** Services page copy. Pillars above, engagements and FAQ in config/studio.ts. */
+export const servicesPage = {
+  metaDescription:
+    "AI systems, product engineering and brand & experience from one team. Agentic systems, MCP servers, RAG, full-stack products, identity and websites.",
+  label: "Services",
+  meta: (disciplines: number) => `${disciplines} disciplines · 1 team`,
+  title: [
+    { text: "Design, build" },
+    { text: "& brand", tone: "dim" },
+  ] satisfies Segment[],
+  description:
+    "Most AI projects need more than a model. They need a product people can use and a brand they trust. We do all three, so nothing gets lost between agencies.",
+  navLabel: "Disciplines",
+  pillarMeta: (services: number) => `${services} services`,
+  deliverablesLabel: "You get",
+  engagements: {
+    label: "Ways to work together",
+    meta: "Fixed scope or ongoing",
+    title: [
+      { text: "Start small," },
+      { text: "then grow", tone: "dim" },
+    ] satisfies Segment[],
+  },
+  process: {
+    label: "Process",
+    title: "Process",
+    meta: (steps: number) => `${steps} steps`,
+  },
+  faq: {
+    label: "FAQ",
+    meta: (count: number) => `${count} questions`,
+    title: [
+      { text: "Good" },
+      { text: "questions", tone: "dim" },
+    ] satisfies Segment[],
+  },
+};

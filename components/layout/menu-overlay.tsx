@@ -10,6 +10,7 @@ import { LiveClock } from "@/components/ui/live-clock";
 import { StatusDot } from "@/components/ui/status-dot";
 import { mainNav } from "@/config/nav";
 import { siteConfig, socials } from "@/config/site";
+import { ui } from "@/config/ui";
 import { cn, pad } from "@/lib/utils";
 
 interface MenuOverlayProps {
@@ -48,7 +49,7 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
       id="site-menu"
       role="dialog"
       aria-modal="true"
-      aria-label="Menu"
+      aria-label={ui.menu.label}
       hidden={!open}
       className="fixed inset-0 z-40 overflow-y-auto bg-background pt-(--header-h) md:hidden"
     >

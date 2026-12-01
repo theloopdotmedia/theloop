@@ -16,17 +16,7 @@ import {
   SectionLabel,
   type SectionPosition,
 } from "@/components/ui/section-label";
-
-const MANIFESTO =
-  "Most AI work stops at the demo. We build what comes after: agents that run in production, products people trust, and brands that make them feel considered";
-
-const KEYWORDS = [
-  "Agentic systems",
-  "MCP servers",
-  "RAG pipelines",
-  "Full-stack products",
-  "Brand systems",
-];
+import { manifesto } from "@/config/home";
 
 function Word({
   children,
@@ -49,16 +39,16 @@ export function Manifesto({ index, total }: SectionPosition) {
     target: ref,
     offset: ["start 0.85", "end 0.5"],
   });
-  const words = MANIFESTO.split(" ");
+  const words = manifesto.statement.split(" ");
 
   return (
     <Section size="lg" aria-labelledby="manifesto-title">
       <Container>
         <SectionLabel index={index} total={total}>
-          Manifesto
+          {manifesto.label}
         </SectionLabel>
         <h2 id="manifesto-title" className="sr-only">
-          Manifesto
+          {manifesto.label}
         </h2>
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           <p
@@ -90,7 +80,7 @@ export function Manifesto({ index, total }: SectionPosition) {
           as="ul"
           className="mt-14 flex flex-wrap gap-2 label text-muted lg:ml-[calc(100%/12*2)]"
         >
-          {KEYWORDS.map((keyword) => (
+          {manifesto.keywords.map((keyword) => (
             <li
               key={keyword}
               className="rounded-full border border-border px-3.5 py-2"

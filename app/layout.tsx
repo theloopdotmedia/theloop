@@ -38,16 +38,7 @@ export const metadata: Metadata = {
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "AI studio",
-    "AI product development",
-    "agentic systems",
-    "MCP servers",
-    "RAG",
-    "branding agency",
-    "product design",
-    "Bangalore",
-  ],
+  keywords: [...siteConfig.keywords],
   openGraph: {
     title,
     description: siteConfig.description,

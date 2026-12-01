@@ -9,6 +9,7 @@ import {
   type SectionPosition,
 } from "@/components/ui/section-label";
 import { Tag } from "@/components/ui/tag";
+import { capabilities } from "@/config/home";
 import { pillars } from "@/config/services";
 import { pad } from "@/lib/utils";
 
@@ -23,23 +24,23 @@ export function Capabilities({ index, total }: SectionPosition) {
         <SectionLabel
           index={index}
           total={total}
-          meta={`${pillars.length} disciplines · 1 team`}
+          meta={capabilities.meta(pillars.length)}
         >
-          Capabilities
+          {capabilities.label}
         </SectionLabel>
         <div className="mt-12 flex flex-wrap items-end justify-between gap-6">
           <SplitText
             as="h2"
             id="capabilities-title"
             stop
-            text={[{ text: "What we" }, { text: "do", tone: "dim" }]}
+            text={capabilities.title}
             className="display-lg"
           />
           <Link
             href="/services"
             className="label text-muted transition-colors hover:text-foreground"
           >
-            All services →
+            {capabilities.link}
           </Link>
         </div>
 

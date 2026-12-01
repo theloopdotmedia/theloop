@@ -9,7 +9,13 @@ import { Container } from "@/components/ui/container";
 import { ProjectCover } from "@/components/ui/project-cover";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Stat } from "@/components/ui/stat";
-import { getNextProject, getProjectBySlug, projects } from "@/config/projects";
+import {
+  getNextProject,
+  getProjectBySlug,
+  projectPage,
+  projects,
+} from "@/config/projects";
+import { ui } from "@/config/ui";
 import { pad } from "@/lib/utils";
 
 interface PageProps {
@@ -27,7 +33,7 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    return { title: "Not found" };
+    return { title: projectPage.notFoundTitle };
   }
 
   return {
@@ -47,15 +53,15 @@ export default async function ProjectPage({ params }: PageProps) {
 
   const next = getNextProject(project.slug);
   const story = [
-    { label: "Challenge", body: project.challenge },
-    { label: "Approach", body: project.approach },
-    { label: "Outcome", body: project.outcome },
+    { label: projectPage.story.challenge, body: project.challenge },
+    { label: projectPage.story.approach, body: project.approach },
+    { label: projectPage.story.outcome, body: project.outcome },
   ];
   const meta = [
-    { label: "Client", value: project.client },
-    { label: "Year", value: project.year },
-    { label: "Services", value: project.services.join(", ") },
-    { label: "Stack", value: project.stack.join(", ") },
+    { label: projectPage.meta.client, value: project.client },
+    { label: projectPage.meta.year, value: project.year },
+    { label: projectPage.meta.services, value: project.services.join(", ") },
+    { label: projectPage.meta.stack, value: project.stack.join(", ") },
   ];
 
   return (
@@ -67,7 +73,7 @@ export default async function ProjectPage({ params }: PageProps) {
               href="/work"
               className="transition-colors hover:text-foreground"
             >
-              ← All work
+              {projectPage.back}
             </Link>
           </SectionLabel>
           <SplitText
@@ -131,7 +137,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <section className="py-20 sm:py-32">
         <Container>
-          <SectionLabel>Results</SectionLabel>
+          <SectionLabel>{projectPage.results}</SectionLabel>
           <dl className="mt-10 grid gap-y-10 sm:grid-cols-3">
             {project.results.map((result, i) => (
               <Reveal
@@ -151,11 +157,11 @@ export default async function ProjectPage({ params }: PageProps) {
         <Container>
           <Link
             href={`/work/${next.slug}`}
-            data-cursor="Next"
+            data-cursor={ui.cursor.next}
             className="group grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:items-center"
           >
             <div className="lg:col-span-7">
-              <p className="label text-muted">Next project</p>
+              <p className="label text-muted">{projectPage.next}</p>
               <p className="mt-6 display-lg transition-transform duration-700 ease-out-expo group-hover:translate-x-3">
                 {next.title}
                 <span aria-hidden className="stop" />
@@ -174,9 +180,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <Cta
-        title={[{ text: "Want results" }, { text: "like these", tone: "dim" }]}
-      />
+      <Cta title={projectPage.ctaTitle} />
     </article>
   );
 }

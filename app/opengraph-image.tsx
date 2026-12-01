@@ -41,7 +41,7 @@ export default function OpengraphImage() {
           textTransform: "uppercase",
         }}
       >
-        <span>AI · Product · Brand</span>
+        <span>{siteConfig.og.kicker}</span>
         <span>{siteConfig.domain}</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
@@ -53,8 +53,8 @@ export default function OpengraphImage() {
           <circle cx={dot.x} cy={dot.y} r={DOT.r} fill="#ff4f1f" />
         </svg>
         <div style={{ display: "flex", fontSize: 52, letterSpacing: -2 }}>
-          <span>An AI studio that designs,&nbsp;</span>
-          <span style={{ color: "#5e5c59" }}>builds &amp; brands</span>
+          <span>{siteConfig.og.lead}&nbsp;</span>
+          <span style={{ color: "#5e5c59" }}>{siteConfig.og.rest}</span>
           <span style={{ color: "#ff4f1f" }}>.</span>
         </div>
       </div>

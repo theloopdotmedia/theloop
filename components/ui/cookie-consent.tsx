@@ -35,7 +35,7 @@ gtag("config", "${gaId}");`}
 
   return (
     <section
-      aria-label="Cookie consent"
+      aria-label={cookies.region}
       className="page-in fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-border bg-surface/90 p-5 backdrop-blur-md sm:right-auto sm:bottom-5 sm:left-5 sm:max-w-sm"
     >
       <p className="label text-muted">{cookies.label}</p>
