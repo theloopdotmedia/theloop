@@ -3,20 +3,48 @@ import { NextResponse } from "next/server";
 import {
   contactApi,
   contactForm,
+  contactLimits,
   type ContactPayload,
   EMAIL_RE,
+  MIN_FILL_MS,
+  projectTypeOptions,
 } from "@/config/contact";
 import { siteConfig } from "@/config/site";
 
 const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
 
-function isValid(body: Partial<ContactPayload>): body is ContactPayload {
+type ContactRequest = Partial<ContactPayload> & {
+  website?: unknown;
+  elapsedMs?: unknown;
+};
+
+const fits = (value: unknown, max: number) =>
+  value === undefined || (typeof value === "string" && value.length <= max);
+
+function isValid(body: ContactRequest): body is ContactPayload {
+  const { name, email, company, brief, budget, timeline, projectTypes } = body;
   return Boolean(
-    body.name?.trim() &&
-    body.email?.trim() &&
-    EMAIL_RE.test(body.email) &&
-    body.brief?.trim() &&
-    (body.projectTypes === undefined || Array.isArray(body.projectTypes)),
+    name?.trim() &&
+    email?.trim() &&
+    EMAIL_RE.test(email) &&
+    brief?.trim() &&
+    fits(name, contactLimits.name) &&
+    fits(email, contactLimits.email) &&
+    fits(company, contactLimits.company) &&
+    fits(brief, contactLimits.brief) &&
+    fits(budget, contactLimits.choice) &&
+    fits(timeline, contactLimits.choice) &&
+    (projectTypes === undefined ||
+      (Array.isArray(projectTypes) &&
+        projectTypes.length <= projectTypeOptions.length &&
+        projectTypes.every((type) => fits(type, contactLimits.choice)))),
+  );
+}
+
+/** A filled honeypot or an inhumanly fast submission. */
+function isBot({ website, elapsedMs }: ContactRequest) {
+  return (
+    Boolean(website) || typeof elapsedMs !== "number" || elapsedMs < MIN_FILL_MS
   );
 }
 
@@ -66,17 +94,25 @@ async function sendEmail(body: ContactPayload) {
   }
 }
 
-/** Contact form endpoint. Validates the payload and emails it via EmailJS. */
+/**
+ * Contact form endpoint. Drops bots, validates the payload and emails it via
+ * EmailJS.
+ */
 export async function POST(request: Request) {
-  let body: Partial<ContactPayload>;
+  let body: ContactRequest;
 
   try {
-    body = (await request.json()) as Partial<ContactPayload>;
+    body = (await request.json()) as ContactRequest;
   } catch {
     return NextResponse.json(
       { error: contactApi.invalidJson },
       { status: 400 },
     );
+  }
+
+  // Fake success so bots get no signal to adapt to.
+  if (isBot(body)) {
+    return NextResponse.json({ ok: true }, { status: 200 });
   }
 
   if (!isValid(body)) {

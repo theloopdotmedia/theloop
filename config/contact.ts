@@ -28,6 +28,18 @@ export const timelineOptions = [
 /** Loose shape check shared by the form and /api/contact. */
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Max field lengths, set on the inputs and enforced by /api/contact. */
+export const contactLimits = {
+  name: 100,
+  email: 254,
+  company: 120,
+  brief: 5000,
+  choice: 40,
+} as const;
+
+/** Anything sent faster than this is a bot: four steps take people longer. */
+export const MIN_FILL_MS = 3000;
+
 export interface ContactPayload {
   name: string;
   email: string;
@@ -67,6 +79,7 @@ export const contactForm = {
       label: "What do you want to build?",
       hint: "The problem, the users, and where AI fits in.",
     },
+    honeypot: { label: "Leave this field empty" },
   },
   errors: {
     projectTypes: "Pick at least one option.",

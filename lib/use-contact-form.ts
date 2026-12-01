@@ -33,6 +33,7 @@ export function useContactForm() {
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [startedAt] = useState(() => Date.now());
 
   const current = contactSteps[step] ?? contactSteps[0];
   const last = step === contactSteps.length - 1;
@@ -98,7 +99,12 @@ export function useContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        // Elapsed time, not a timestamp, so client clock skew doesn't matter.
+        body: JSON.stringify({
+          ...data,
+          website: new FormData(event.currentTarget).get("website"),
+          elapsedMs: Date.now() - startedAt,
+        }),
       });
       if (!res.ok) {
         const payload = (await res.json().catch(() => null)) as {

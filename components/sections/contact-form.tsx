@@ -6,6 +6,7 @@ import { Mark } from "@/components/ui/logo";
 import {
   budgetOptions,
   contactForm,
+  contactLimits,
   contactSteps,
   projectTypeOptions,
   timelineOptions,
@@ -157,6 +158,7 @@ export function ContactForm() {
                 <Input
                   id="name"
                   name="name"
+                  maxLength={contactLimits.name}
                   autoComplete="name"
                   value={data.name}
                   aria-invalid={Boolean(fieldErrors.name)}
@@ -172,6 +174,7 @@ export function ContactForm() {
                 <Input
                   id="email"
                   name="email"
+                  maxLength={contactLimits.email}
                   type="email"
                   autoComplete="email"
                   value={data.email}
@@ -188,6 +191,7 @@ export function ContactForm() {
               <Input
                 id="company"
                 name="company"
+                maxLength={contactLimits.company}
                 autoComplete="organization"
                 value={data.company}
                 onChange={(e) => update("company", e.target.value)}
@@ -203,6 +207,7 @@ export function ContactForm() {
               <Textarea
                 id="brief"
                 name="brief"
+                maxLength={contactLimits.brief}
                 value={data.brief}
                 aria-invalid={Boolean(fieldErrors.brief)}
                 onChange={(e) => update("brief", e.target.value)}
@@ -211,6 +216,18 @@ export function ContactForm() {
           </div>
         ) : null}
       </fieldset>
+
+      {/* Honeypot: hidden from people and assistive tech, filled by bots. */}
+      <div aria-hidden className="sr-only">
+        <label htmlFor="website">{contactForm.fields.honeypot.label}</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
 
       {error ? (
         <p id="form-error" role="alert" className="text-accent">
