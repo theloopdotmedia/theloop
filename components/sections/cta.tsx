@@ -1,11 +1,11 @@
 import { Magnetic } from "@/components/motion/magnetic";
-import { type Segment, SplitText } from "@/components/motion/reveal";
+import { type Segment, SplitText } from "@/components/motion/split-text";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { StatusDot } from "@/components/ui/live-clock";
 import { Mark } from "@/components/ui/logo";
 import { SectionLabel } from "@/components/ui/section-label";
+import { StatusDot } from "@/components/ui/status-dot";
 import { siteConfig } from "@/config/site";
 
 interface CtaProps {

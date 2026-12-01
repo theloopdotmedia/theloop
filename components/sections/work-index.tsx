@@ -7,7 +7,7 @@ import { WorkList } from "@/components/sections/work-list";
 import { ProjectCover } from "@/components/ui/project-cover";
 import type { Project } from "@/config/projects";
 import { pillars } from "@/config/services";
-import { cn } from "@/lib/utils";
+import { cn, pad } from "@/lib/utils";
 
 type Filter = "all" | (typeof pillars)[number]["id"];
 type View = "list" | "grid";
@@ -107,9 +107,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                       {project.title}
                       <span aria-hidden className="stop" />
                     </h2>
-                    <span className="label text-dim">
-                      {(index + 1).toString().padStart(2, "0")}
-                    </span>
+                    <span className="label text-dim">{pad(index + 1)}</span>
                   </div>
                   <p className="max-w-[48ch] text-pretty text-muted">
                     {project.summary}

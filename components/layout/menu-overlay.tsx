@@ -6,12 +6,11 @@ import { useEffect, useRef } from "react";
 import { useLenis } from "@/components/providers/smooth-scroll";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { LiveClock, StatusDot } from "@/components/ui/live-clock";
+import { LiveClock } from "@/components/ui/live-clock";
+import { StatusDot } from "@/components/ui/status-dot";
 import { mainNav } from "@/config/nav";
-import { siteConfig } from "@/config/site";
-import { cn } from "@/lib/utils";
-
-const socials = Object.values(siteConfig.socials);
+import { siteConfig, socials } from "@/config/site";
+import { cn, pad } from "@/lib/utils";
 
 interface MenuOverlayProps {
   open: boolean;
@@ -79,9 +78,7 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                   {item.label}
                   <span aria-hidden className="stop" />
                 </span>
-                <span className="label text-dim">
-                  {(index + 1).toString().padStart(2, "0")}
-                </span>
+                <span className="label text-dim">{pad(index + 1)}</span>
               </Link>
             </li>
           ))}

@@ -1,9 +1,10 @@
 import { Magnetic } from "@/components/motion/magnetic";
-import { SplitText } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { LiveClock, StatusDot } from "@/components/ui/live-clock";
+import { LiveClock } from "@/components/ui/live-clock";
 import { Mark } from "@/components/ui/logo";
+import { StatusDot } from "@/components/ui/status-dot";
 import { siteConfig } from "@/config/site";
 
 export function Hero() {

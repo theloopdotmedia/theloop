@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 
-import type { ContactPayload } from "@/config/contact";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { type ContactPayload, EMAIL_RE } from "@/config/contact";
 
 function isValid(body: Partial<ContactPayload>): body is ContactPayload {
   return Boolean(

@@ -54,3 +54,5 @@ export const siteConfig = {
     },
   },
 } as const;
+
+export const socials = Object.values(siteConfig.socials);

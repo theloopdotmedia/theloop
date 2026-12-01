@@ -9,18 +9,18 @@ import {
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { SplitText } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { process, type Step } from "@/config/studio";
-import { cn } from "@/lib/utils";
+import { cn, pad } from "@/lib/utils";
 
 function StepCard({ step, index }: { step: Step; index: number }) {
   return (
     <article className="flex h-full flex-col justify-between gap-12 rounded-md border border-border bg-surface p-7 sm:p-10">
       <div className="flex items-start justify-between gap-6">
         <span className="text-[clamp(4rem,8vw,8rem)] leading-[0.8] font-medium tracking-[-0.06em] text-dim">
-          {(index + 1).toString().padStart(2, "0")}
+          {pad(index + 1)}
         </span>
         <span className="rounded-full border border-border-strong px-3 py-1.5 label text-muted">
           {step.duration}

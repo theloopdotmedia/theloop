@@ -1,5 +1,6 @@
 "use client";
 
+import { THEME_KEY } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 /**
@@ -11,7 +12,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const toggle = () => {
     const isLight = document.documentElement.classList.toggle("light");
     try {
-      localStorage.setItem("theme", isLight ? "light" : "dark");
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
     } catch {
       // Storage can be unavailable (private mode); the toggle still works.
     }

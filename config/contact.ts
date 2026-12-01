@@ -23,6 +23,9 @@ export const timelineOptions = [
   "Exploring",
 ] as const;
 
+/** Loose shape check shared by the form and /api/contact. */
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export interface ContactPayload {
   name: string;
   email: string;

@@ -12,6 +12,7 @@ import {
   ringCenterlinePath,
   WORDMARK_VIEWBOX,
 } from "@/lib/brand";
+import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const REST = dotPosition(DOT.restAngle);
@@ -34,7 +35,7 @@ function useOrbit(
   useEffect(() => {
     const group = groupRef.current;
     if (!enabled || !group) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     const svg = group.ownerSVGElement;
     let frame = 0;

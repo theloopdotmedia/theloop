@@ -1,4 +1,4 @@
-import { type Segment, SplitText } from "@/components/motion/reveal";
+import { type Segment, SplitText } from "@/components/motion/split-text";
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 

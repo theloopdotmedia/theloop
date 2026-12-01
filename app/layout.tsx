@@ -10,7 +10,8 @@ import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { CookieConsent } from "@/components/ui/cookie-consent";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { siteConfig } from "@/config/site";
+import { siteConfig, socials } from "@/config/site";
+import { themeInitScript } from "@/lib/theme";
 
 /*
  * Type system: Geist for everything (the wordmark is drawn from it),
@@ -71,18 +72,6 @@ export const viewport: Viewport = {
   ],
 };
 
-/*
- * Applies the saved (or system-preferred) theme before first paint so light
- * users never see a dark flash. Dark is the default, so no-JS visitors get
- * the core brand theme.
- */
-const themeInitScript = `try {
-  var theme = localStorage.getItem("theme");
-  if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches)) {
-    document.documentElement.classList.add("light");
-  }
-} catch (e) {}`;
-
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -96,7 +85,7 @@ const organizationJsonLd = {
     addressLocality: siteConfig.location.city,
     addressCountry: siteConfig.location.country,
   },
-  sameAs: Object.values(siteConfig.socials).map((social) => social.href),
+  sameAs: socials.map((social) => social.href),
 };
 
 export default function RootLayout({

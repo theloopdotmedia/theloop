@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 import { Counter } from "@/components/motion/counter";
-import { Reveal, SplitText } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
 import { Cta } from "@/components/sections/cta";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
@@ -9,6 +10,7 @@ import { Mark } from "@/components/ui/logo";
 import { SectionLabel } from "@/components/ui/section-label";
 import { siteConfig } from "@/config/site";
 import { principles, stats } from "@/config/studio";
+import { pad } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About",
@@ -123,9 +125,7 @@ export default function AboutPage() {
                   key={principle.title}
                   className="grid grid-cols-[3rem_1fr] gap-4 border-t border-border py-7 last:border-b sm:grid-cols-[4rem_1fr_1fr] sm:gap-8"
                 >
-                  <span className="pt-1.5 label text-accent">
-                    {(i + 1).toString().padStart(2, "0")}
-                  </span>
+                  <span className="pt-1.5 label text-accent">{pad(i + 1)}</span>
                   <h3 className="text-2xl font-medium tracking-[-0.03em]">
                     {principle.title}
                   </h3>

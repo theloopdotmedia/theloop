@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, pad } from "@/lib/utils";
 
 interface SectionLabelProps {
   /** Position in a real sequence, e.g. 2 of 6. Omit for unnumbered labels. */
@@ -9,8 +9,6 @@ interface SectionLabelProps {
   meta?: React.ReactNode;
   className?: string;
 }
-
-const pad = (n: number) => n.toString().padStart(2, "0");
 
 /** Mono label row with a hairline — opens every section. */
 export function SectionLabel({

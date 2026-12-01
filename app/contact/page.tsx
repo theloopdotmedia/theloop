@@ -4,16 +4,15 @@ import { ContactForm } from "@/components/sections/contact-form";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { LiveClock, StatusDot } from "@/components/ui/live-clock";
-import { siteConfig } from "@/config/site";
+import { LiveClock } from "@/components/ui/live-clock";
+import { StatusDot } from "@/components/ui/status-dot";
+import { siteConfig, socials } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: `Tell Loop what you want to build. Four quick questions, and we reply within ${siteConfig.replyTime}.`,
   alternates: { canonical: "/contact" },
 };
-
-const socials = Object.values(siteConfig.socials);
 
 export default function ContactPage() {
   return (

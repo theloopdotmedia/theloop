@@ -1,9 +1,11 @@
 import Link from "next/link";
 
-import { Reveal, SplitText } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { pillars } from "@/config/services";
+import { pad } from "@/lib/utils";
 
 /**
  * Three pillars as sticky stacked cards: each one pins below the header and
@@ -63,9 +65,7 @@ export function Capabilities({
               <article className="grid gap-10 rounded-md border border-border bg-surface p-6 sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-14 stack:h-[45rem] stack:overflow-hidden">
                 <div className="flex flex-col justify-between gap-10 lg:col-span-6">
                   <div>
-                    <p className="label text-accent">
-                      {(i + 1).toString().padStart(2, "0")}
-                    </p>
+                    <p className="label text-accent">{pad(i + 1)}</p>
                     <h3 className="mt-6 display-md text-balance">
                       {pillar.lead}{" "}
                       <span className="text-dim">{pillar.rest}</span>

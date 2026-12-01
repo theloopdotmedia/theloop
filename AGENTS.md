@@ -25,7 +25,9 @@ without asking.
 - `components/ui/`: primitives (Button, Container, SectionLabel, Logo…).
 - `components/motion/`: Reveal, SplitText, Magnetic, Cursor, Counter.
 - `components/sections/`: page sections, which are built from the primitives above.
-- `lib/brand.ts`: the only source of logo geometry. `lib/utils.ts` → `cn()`.
+- `lib/brand.ts`: the only source of logo geometry. `lib/utils.ts` → `cn()`,
+  `pad()`. `lib/motion.ts` → easing and reduced-motion helpers. Hooks are
+  `lib/use-*.ts`.
 - `app/globals.css`: brand tokens, type scale, motion keyframes.
 - `BRAND.md`: the brand spec (logo, color, type, motion, voice). Read it
   before any visual or copy change.

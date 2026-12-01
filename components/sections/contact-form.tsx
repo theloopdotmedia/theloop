@@ -1,144 +1,68 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { Button } from "@/components/ui/button";
 import { Chip, FieldWrap, Input, Textarea } from "@/components/ui/field";
 import { Mark } from "@/components/ui/logo";
 import {
   budgetOptions,
-  type ContactPayload,
   projectTypeOptions,
   timelineOptions,
 } from "@/config/contact";
 import { siteConfig } from "@/config/site";
+import { steps, useContactForm } from "@/lib/use-contact-form";
 import { cn } from "@/lib/utils";
-
-type Status = "idle" | "submitting" | "success" | "error";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const steps = [
-  { id: "type", title: "What are we building?", hint: "Pick all that apply." },
-  { id: "budget", title: "What's the budget?", hint: "A rough range is fine." },
-  {
-    id: "timeline",
-    title: "When do you need it?",
-    hint: "We'll be honest about what fits.",
-  },
-  {
-    id: "details",
-    title: "Tell us about it.",
-    hint: "A few sentences is plenty.",
-  },
-] as const;
-
-const initial: ContactPayload = {
-  name: "",
-  email: "",
-  company: "",
-  brief: "",
-  projectTypes: [],
-  budget: "",
-  timeline: "",
-};
 
 /**
  * Four short steps instead of one long form: project type, budget, timeline,
- * then details. Each step validates before moving on; the payload shape
- * matches /api/contact.
+ * then details. Each step validates before moving on.
  */
 export function ContactForm() {
-  const [step, setStep] = useState(0);
-  const [data, setData] = useState<ContactPayload>(initial);
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const {
+    step,
+    current,
+    last,
+    data,
+    status,
+    error,
+    fieldErrors,
+    headingRef,
+    update,
+    toggleType,
+    goTo,
+    handleSubmit,
+    reset,
+  } = useContactForm();
 
-  const current = steps[step] ?? steps[0];
-  const last = step === steps.length - 1;
-
-  function update<K extends keyof ContactPayload>(
-    key: K,
-    value: ContactPayload[K],
-  ) {
-    setData((prev) => ({ ...prev, [key]: value }));
-    setError(null);
-    setFieldErrors((prev) => {
-      const { [key]: _removed, ...rest } = prev;
-      return rest;
-    });
-  }
-
-  function toggleType(type: string) {
-    update(
-      "projectTypes",
-      data.projectTypes.includes(type)
-        ? data.projectTypes.filter((t) => t !== type)
-        : [...data.projectTypes, type],
-    );
-  }
-
-  function validate(index: number) {
-    if (index === 0 && data.projectTypes.length === 0)
-      return "Pick at least one option.";
-    if (index === 1 && !data.budget) return "Pick a range, or “Not sure yet”.";
-    if (index === 2 && !data.timeline) return "Pick a timeline.";
-    if (index === 3) {
-      const errors: Record<string, string> = {};
-      if (!data.name.trim()) errors.name = "Add your name.";
-      if (!EMAIL_RE.test(data.email.trim()))
-        errors.email = "Add an email we can reply to, like you@company.com.";
-      if (!data.brief.trim())
-        errors.brief = "Tell us a little about the project.";
-      setFieldErrors(errors);
-      if (Object.keys(errors).length) return "Check the highlighted fields.";
-    }
-    return null;
-  }
-
-  function goTo(index: number) {
-    setStep(index);
-    setError(null);
-    requestAnimationFrame(() => headingRef.current?.focus());
-  }
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const problem = validate(step);
-    if (problem) {
-      setError(problem);
-      return;
-    }
-    if (!last) {
-      goTo(step + 1);
-      return;
-    }
-
-    setStatus("submitting");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) {
-        const payload = (await res.json().catch(() => null)) as {
-          error?: string;
-        } | null;
-        throw new Error(payload?.error ?? "Something went wrong. Try again.");
-      }
-      setStatus("success");
-    } catch (err) {
-      setStatus("error");
-      setError(
-        err instanceof Error
-          ? err.message
-          : `Something went wrong. Email us at ${siteConfig.email}.`,
-      );
-    }
-  }
+  // The three pick-one-or-more steps differ only in their options and binding.
+  const choices = [
+    {
+      name: "projectTypes",
+      type: "checkbox",
+      options: projectTypeOptions,
+      checked: (option: string) => data.projectTypes.includes(option),
+      choose: toggleType,
+    },
+    {
+      name: "budget",
+      type: "radio",
+      options: budgetOptions,
+      checked: (option: string) => data.budget === option,
+      choose: (option: string) => update("budget", option),
+    },
+    {
+      name: "timeline",
+      type: "radio",
+      options: timelineOptions,
+      checked: (option: string) => data.timeline === option,
+      choose: (option: string) => update("timeline", option),
+    },
+  ] as const;
+  const choice = choices[step];
+  const submitLabel = !last
+    ? "Continue"
+    : status === "submitting"
+      ? "Sending…"
+      : "Send brief";
 
   if (status === "success") {
     return (
@@ -156,15 +80,7 @@ export function ContactForm() {
           Your brief landed with us. Expect a reply at {data.email} within{" "}
           {siteConfig.replyTime}.
         </p>
-        <Button
-          variant="secondary"
-          arrow="none"
-          onClick={() => {
-            setData(initial);
-            setStatus("idle");
-            setStep(0);
-          }}
-        >
+        <Button variant="secondary" arrow="none" onClick={reset}>
           Send another
         </Button>
       </div>
@@ -208,50 +124,16 @@ export function ContactForm() {
           </h2>
         </legend>
 
-        {step === 0 ? (
+        {choice ? (
           <div className="flex flex-wrap gap-2.5">
-            {projectTypeOptions.map((option) => (
+            {choice.options.map((option) => (
               <Chip
                 key={option}
-                type="checkbox"
-                name="projectTypes"
+                type={choice.type}
+                name={choice.name}
                 value={option}
-                checked={data.projectTypes.includes(option)}
-                onChange={() => toggleType(option)}
-              >
-                {option}
-              </Chip>
-            ))}
-          </div>
-        ) : null}
-
-        {step === 1 ? (
-          <div className="flex flex-wrap gap-2.5">
-            {budgetOptions.map((option) => (
-              <Chip
-                key={option}
-                type="radio"
-                name="budget"
-                value={option}
-                checked={data.budget === option}
-                onChange={() => update("budget", option)}
-              >
-                {option}
-              </Chip>
-            ))}
-          </div>
-        ) : null}
-
-        {step === 2 ? (
-          <div className="flex flex-wrap gap-2.5">
-            {timelineOptions.map((option) => (
-              <Chip
-                key={option}
-                type="radio"
-                name="timeline"
-                value={option}
-                checked={data.timeline === option}
-                onChange={() => update("timeline", option)}
+                checked={choice.checked(option)}
+                onChange={() => choice.choose(option)}
               >
                 {option}
               </Chip>
@@ -342,11 +224,7 @@ export function ContactForm() {
           ← Back
         </button>
         <Button type="submit" size="lg" disabled={status === "submitting"}>
-          {last
-            ? status === "submitting"
-              ? "Sending…"
-              : "Send brief"
-            : "Continue"}
+          {submitLabel}
         </Button>
       </div>
     </form>

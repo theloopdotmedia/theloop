@@ -7,3 +7,6 @@ type ClassValue = string | number | null | false | undefined;
 export function cn(...classes: ClassValue[]): string {
   return classes.filter(Boolean).join(" ");
 }
+
+/** Two-digit index, e.g. 3 → "03", used for every numbered list. */
+export const pad = (n: number) => n.toString().padStart(2, "0");

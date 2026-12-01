@@ -4,12 +4,11 @@ import { BackToTop } from "@/components/layout/back-to-top";
 import { CookieSettings } from "@/components/layout/cookie-settings";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { LiveClock, StatusDot } from "@/components/ui/live-clock";
+import { LiveClock } from "@/components/ui/live-clock";
 import { Wordmark } from "@/components/ui/logo";
+import { StatusDot } from "@/components/ui/status-dot";
 import { mainNav } from "@/config/nav";
-import { siteConfig } from "@/config/site";
-
-const socials = Object.values(siteConfig.socials);
+import { siteConfig, socials } from "@/config/site";
 
 export function Footer() {
   return (

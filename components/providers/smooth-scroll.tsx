@@ -4,6 +4,8 @@ import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef } from "react";
 
+import { prefersReducedMotion } from "@/lib/motion";
+
 const LenisContext = createContext<React.RefObject<Lenis | null> | null>(null);
 
 /**
@@ -32,7 +34,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     const instance = new Lenis({
       duration: 1.15,

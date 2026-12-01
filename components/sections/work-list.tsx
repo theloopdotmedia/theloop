@@ -1,12 +1,14 @@
 "use client";
 
-import { AnimatePresence, m, useMotionValue, useSpring } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 
 import { ProjectCover } from "@/components/ui/project-cover";
 import type { Project } from "@/config/projects";
-import { cn } from "@/lib/utils";
+import { EASE_OUT_EXPO } from "@/lib/motion";
+import { useSpringPoint } from "@/lib/use-spring-point";
+import { cn, pad } from "@/lib/utils";
 
 /**
  * Large numbered rows. On fine pointers, a cover preview follows the cursor
@@ -14,10 +16,11 @@ import { cn } from "@/lib/utils";
  */
 export function WorkList({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<Project | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 300, damping: 30, mass: 0.6 });
-  const springY = useSpring(y, { stiffness: 300, damping: 30, mass: 0.6 });
+  const { x, y, springX, springY } = useSpringPoint({
+    stiffness: 300,
+    damping: 30,
+    mass: 0.6,
+  });
 
   function handleMove(event: React.PointerEvent) {
     x.set(event.clientX);
@@ -42,7 +45,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
                 <ProjectCover project={project} showTitle={false} />
               </div>
               <span className="col-span-2 label text-dim sm:col-span-1">
-                {(index + 1).toString().padStart(2, "0")}
+                {pad(index + 1)}
               </span>
               <h3 className="col-span-10 text-[clamp(2rem,5.6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.05em] transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-3 sm:col-span-6">
                 {project.title}
@@ -81,7 +84,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
               initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
               className={cn(
                 "absolute -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md shadow-2xl shadow-black/40",
                 "w-[min(30vw,26rem)]",

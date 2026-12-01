@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Reveal, SplitText } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
 import { Cta } from "@/components/sections/cta";
 import { Container } from "@/components/ui/container";
 import { ProjectCover } from "@/components/ui/project-cover";
 import { SectionLabel } from "@/components/ui/section-label";
 import { getNextProject, getProjectBySlug, projects } from "@/config/projects";
+import { pad } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -108,8 +110,7 @@ export default async function ProjectPage({ params }: PageProps) {
           {story.map((block, i) => (
             <Reveal key={block.label} className="grid gap-6 lg:grid-cols-12">
               <p className="label text-accent lg:col-span-3">
-                {(i + 1).toString().padStart(2, "0")}{" "}
-                <span className="text-muted">{block.label}</span>
+                {pad(i + 1)} <span className="text-muted">{block.label}</span>
               </p>
               <p className="text-[clamp(1.375rem,2.6vw,2.375rem)] leading-[1.2] font-medium tracking-[-0.035em] text-pretty lg:col-span-8">
                 {block.body}

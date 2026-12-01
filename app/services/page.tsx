@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { Reveal, SplitText } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
 import { Cta } from "@/components/sections/cta";
 import { FaqList } from "@/components/sections/faq";
 import { PageHero } from "@/components/sections/page-hero";
@@ -8,6 +9,7 @@ import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { pillars } from "@/config/services";
 import { engagements, faqs, process } from "@/config/studio";
+import { pad } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -33,7 +35,7 @@ export default function ServicesPage() {
                   href={`#${pillar.id}`}
                   className="flex items-center gap-2 rounded-full border border-border-strong px-4 py-2.5 transition-colors hover:border-foreground hover:text-foreground"
                 >
-                  <span className="text-accent">0{i + 1}</span>
+                  <span className="text-accent">{pad(i + 1)}</span>
                   {pillar.title}
                 </a>
               </li>
@@ -181,7 +183,7 @@ export default function ServicesPage() {
                 className="flex flex-col gap-6 bg-background p-7"
               >
                 <span className="label text-accent">
-                  {(i + 1).toString().padStart(2, "0")} · {step.duration}
+                  {pad(i + 1)} · {step.duration}
                 </span>
                 <h3 className="text-2xl font-medium tracking-[-0.03em]">
                   {step.title}

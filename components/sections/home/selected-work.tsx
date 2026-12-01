@@ -1,9 +1,10 @@
-import { SplitText } from "@/components/motion/reveal";
+import { SplitText } from "@/components/motion/split-text";
 import { WorkList } from "@/components/sections/work-list";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { projects } from "@/config/projects";
+import { pad } from "@/lib/utils";
 
 export function SelectedWork({
   index,
@@ -25,7 +26,7 @@ export function SelectedWork({
         <SectionLabel
           index={index}
           total={total}
-          meta={`${projects.length.toString().padStart(2, "0")} projects · ${range}`}
+          meta={`${pad(projects.length)} projects · ${range}`}
         >
           Selected work
         </SectionLabel>

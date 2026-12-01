@@ -5,6 +5,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { WorkIndex } from "@/components/sections/work-index";
 import { Container } from "@/components/ui/container";
 import { projects } from "@/config/projects";
+import { pad } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -18,7 +19,7 @@ export default function WorkPage() {
     <>
       <PageHero
         label="Work"
-        meta={`${projects.length.toString().padStart(2, "0")} projects`}
+        meta={`${pad(projects.length)} projects`}
         title={[{ text: "Things we've" }, { text: "built", tone: "dim" }]}
         description="AI systems, products and brands we've designed and shipped. Filter by discipline, or switch to the grid to see the work."
       />
