@@ -29,6 +29,10 @@ export const projectPage = {
     stack: "Stack",
   },
   results: "Results",
+  gallery: "Gallery",
+  /** Label for the project's link: source code or the live site. */
+  link: (url: string) =>
+    new URL(url).hostname === "github.com" ? "View source" : "Visit site",
   next: "Next project",
   ctaTitle: [
     { text: "Want results" },

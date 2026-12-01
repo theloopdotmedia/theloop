@@ -1,15 +1,24 @@
+import Image from "next/image";
+
 import type { ProjectSummary } from "@/lib/content";
-import { cn } from "@/lib/utils";
+import { assetUrl, cn } from "@/lib/utils";
 
 interface ProjectCoverProps {
   project: Pick<
     ProjectSummary,
-    "title" | "category" | "coverPattern" | "coverHue"
+    | "title"
+    | "category"
+    | "coverPattern"
+    | "coverHue"
+    | "coverInk"
+    | "coverPaper"
   >;
-  /** Alternate compositions of the same pattern, for galleries. */
-  variant?: 0 | 1 | 2;
-  /** Show the project title on the art. */
+  /** Show the project title on the generated art. */
   showTitle?: boolean;
+  /** Rendered width, for the image's `sizes`. */
+  sizes?: string;
+  /** Load the image early: set on the above-the-fold cover only. */
+  preload?: boolean;
   /** Scale up on hover of the nearest `group` ancestor. */
   zoom?: boolean;
   /** Classes for the rounded frame around the art. */
@@ -20,25 +29,63 @@ const W = 1600;
 const H = 1000;
 
 /**
- * Generated cover art, used until real project imagery exists. Each project
- * gets a pattern and a hue; everything else is the brand's ink and paper.
- * Covers are always dark, like photography, so they read the same in both
- * themes.
+ * A project's cover. Uses the Contentful cover image, swapping the Ink and
+ * Paper versions with the theme; without one, it falls back to generated art
+ * from the project's pattern and hue, which is always dark like photography.
  */
 export function ProjectCover({
   project,
-  variant = 0,
   showTitle = true,
   zoom = false,
+  sizes = "100vw",
+  preload = false,
   className,
 }: ProjectCoverProps) {
+  const { coverInk, coverPaper } = project;
+  const zoomClass =
+    zoom &&
+    "transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]";
+
+  if (coverInk) {
+    const alt =
+      coverInk.description ?? `${project.title} — ${project.category}`;
+    const image = { fill: true, sizes, preload };
+    return (
+      <div
+        className={cn(
+          "relative aspect-[8/5] overflow-hidden rounded-md bg-surface",
+          className,
+        )}
+      >
+        <Image
+          {...image}
+          src={assetUrl(coverInk.url)}
+          alt={alt}
+          className={cn(
+            "object-cover",
+            zoomClass,
+            coverPaper && "light:hidden",
+          )}
+        />
+        {coverPaper ? (
+          <Image
+            {...image}
+            src={assetUrl(coverPaper.url)}
+            alt={coverPaper.description ?? alt}
+            className={cn("hidden object-cover light:block", zoomClass)}
+          />
+        ) : null}
+      </div>
+    );
+  }
+
   const { coverPattern: pattern, coverHue: hue } = project;
   const bg = `hsl(${hue} 22% 9%)`;
   const tint = `hsl(${hue} 30% 16%)`;
   const accent = `hsl(${hue} 95% 60%)`;
   const line = "rgba(241,239,234,0.16)";
   const ink = "rgba(241,239,234,0.9)";
-  const id = `${project.title.replace(/\W/g, "")}-${variant}`;
+  const id = project.title.replace(/\W/g, "");
 
   return (
     <div className={cn("overflow-hidden rounded-md", className)}>
@@ -46,11 +93,7 @@ export function ProjectCover({
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={`${project.title} — ${project.category}`}
-        className={cn(
-          "block h-auto w-full",
-          zoom &&
-            "transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]",
-        )}
+        className={cn("block h-auto w-full", zoomClass)}
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
@@ -62,10 +105,7 @@ export function ProjectCover({
         <rect width={W} height={H} fill={`url(#g-${id})`} />
 
         {pattern === "orbit" ? (
-          <g
-            transform={`translate(${variant === 1 ? 500 : 1050} ${variant === 2 ? 620 : 500})`}
-            fill="none"
-          >
+          <g transform="translate(1050 500)" fill="none">
             {[1, 2, 3, 4, 5].map((ring) => (
               <ellipse
                 key={ring}
@@ -91,9 +131,7 @@ export function ProjectCover({
               Array.from({ length: 8 }).map((__, row) => {
                 const x = 150 + col * 110;
                 const y = 130 + row * 110;
-                const lit =
-                  (col + row + variant) % 7 === 0 ||
-                  (row === 3 + variant && col > 4);
+                const lit = (col + row) % 7 === 0 || (row === 3 && col > 4);
                 return (
                   <circle
                     key={`${col}-${row}`}
@@ -105,17 +143,13 @@ export function ProjectCover({
                 );
               }),
             )}
-            <path
-              d={`M 590 ${460 + variant * 110} H 1470`}
-              stroke={accent}
-              strokeWidth="6"
-            />
-            <circle cx="1470" cy={460 + variant * 110} r="28" fill={accent} />
+            <path d="M 590 460 H 1470" stroke={accent} strokeWidth="6" />
+            <circle cx="1470" cy="460" r="28" fill={accent} />
           </g>
         ) : null}
 
         {pattern === "stack" ? (
-          <g transform={`translate(${variant === 1 ? 300 : 620} 180)`}>
+          <g transform="translate(620 180)">
             {[0, 1, 2, 3].map((layer) => (
               <rect
                 key={layer}
@@ -147,7 +181,7 @@ export function ProjectCover({
           <g fill="none">
             {Array.from({ length: 14 }).map((_, i) => {
               const y = 220 + i * 48;
-              const amp = 60 + ((i + variant) % 4) * 25;
+              const amp = 60 + (i % 4) * 25;
               return (
                 <path
                   key={i}

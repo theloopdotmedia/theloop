@@ -7,7 +7,6 @@ import { PageSections } from "@/components/sections/page-sections";
 import { WorkIndex } from "@/components/sections/work-index";
 import { Container } from "@/components/ui/container";
 import { workPage } from "@/config/projects";
-import { ui } from "@/config/ui";
 import { getPage, getProjects } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { headlineSegments, pad } from "@/lib/utils";
@@ -38,7 +37,6 @@ export default async function WorkPage() {
       <section className="pb-24 sm:pb-36">
         <Container>
           <WorkIndex projects={projects} />
-          <p className="mt-8 label text-dim">{ui.illustrative}</p>
         </Container>
       </section>
       <PageSections sections={page.sections} />

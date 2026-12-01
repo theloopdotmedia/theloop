@@ -106,7 +106,11 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
                   data-cursor={ui.cursor.view}
                   className="group grid gap-5"
                 >
-                  <ProjectCover project={project} zoom />
+                  <ProjectCover
+                    project={project}
+                    zoom
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                  />
                   <div className="flex items-baseline justify-between gap-4">
                     <h2 className="display-sm">
                       {project.title}

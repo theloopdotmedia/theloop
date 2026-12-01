@@ -47,7 +47,6 @@ export function SelectedWork({
           </Button>
         </div>
         <WorkList projects={projects} />
-        <p className="mt-6 label text-dim">{ui.illustrative}</p>
       </Container>
     </Section>
   );

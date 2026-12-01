@@ -36,6 +36,14 @@ export interface Pillar extends Entry, Headline {
 
 export type Discipline = Pick<Pillar, "key" | "shortName">;
 
+/** A Contentful image; `description` is its alt text and caption. */
+export interface ContentImage {
+  url: string;
+  width: number;
+  height: number;
+  description: string | null;
+}
+
 export interface ProjectSummary extends Entry {
   slug: string;
   title: string;
@@ -45,6 +53,8 @@ export interface ProjectSummary extends Entry {
   summary: string;
   coverPattern: "orbit" | "grid" | "stack" | "wave";
   coverHue: number;
+  coverInk: ContentImage | null;
+  coverPaper: ContentImage | null;
   disciplines: Discipline[];
 }
 
@@ -54,7 +64,9 @@ export interface Project extends ProjectSummary {
   outcome: string;
   services: string[];
   stack: string[];
+  url: string | null;
   results: (Entry & { value: string; label: string })[];
+  gallery: ContentImage[];
 }
 
 export interface Step extends Entry {
@@ -161,6 +173,15 @@ export interface Page extends Headline {
   sections: Section[];
 }
 
+const IMAGE = /* GraphQL */ `
+  fragment ImageFields on Asset {
+    url
+    width
+    height
+    description
+  }
+`;
+
 const PROJECT_SUMMARY = /* GraphQL */ `
   fragment ProjectSummary on Project {
     sys {
@@ -174,6 +195,12 @@ const PROJECT_SUMMARY = /* GraphQL */ `
     summary
     coverPattern
     coverHue
+    coverInk {
+      ...ImageFields
+    }
+    coverPaper {
+      ...ImageFields
+    }
     disciplines: disciplinesCollection(limit: 3) {
       items {
         key
@@ -181,6 +208,7 @@ const PROJECT_SUMMARY = /* GraphQL */ `
       }
     }
   }
+  ${IMAGE}
 `;
 
 const STAT = /* GraphQL */ `
@@ -398,6 +426,12 @@ const PROJECT = /* GraphQL */ `
         outcome
         services
         stack
+        url
+        gallery: galleryCollection(limit: 12) {
+          items {
+            ...ImageFields
+          }
+        }
         results: resultsCollection(limit: 6) {
           items {
             sys {
