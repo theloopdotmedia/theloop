@@ -163,6 +163,9 @@ export const workPage = {
 export const projectPage = {
   back: "← All work",
   notFoundTitle: "Not found",
+  /** Share-image alt text. */
+  imageAlt: (project: Project) =>
+    `${project.title}: ${project.category} for ${project.client}`,
   story: { challenge: "Challenge", approach: "Approach", outcome: "Outcome" },
   meta: {
     client: "Client",

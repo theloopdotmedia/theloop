@@ -6,22 +6,25 @@ import { Cta } from "@/components/sections/cta";
 import { FaqList } from "@/components/sections/faq";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/section";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Tag } from "@/components/ui/tag";
 import { pillars, servicesPage } from "@/config/services";
 import { engagements, faqs, process } from "@/config/studio";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { pad } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: servicesPage.label,
   description: servicesPage.metaDescription,
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={faqJsonLd(faqs)} />
       <PageHero
         label={servicesPage.label}
         meta={servicesPage.meta(pillars.length)}

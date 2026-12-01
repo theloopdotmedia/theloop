@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { SplitText } from "@/components/motion/split-text";
 import { Cta } from "@/components/sections/cta";
 import { Container } from "@/components/ui/container";
+import { JsonLd } from "@/components/ui/json-ld";
 import { ProjectCover } from "@/components/ui/project-cover";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Stat } from "@/components/ui/stat";
@@ -14,8 +15,10 @@ import {
   getProjectBySlug,
   projectPage,
   projects,
+  workPage,
 } from "@/config/projects";
 import { ui } from "@/config/ui";
+import { breadcrumbJsonLd, pageMetadata, projectJsonLd } from "@/lib/seo";
 import { pad } from "@/lib/utils";
 
 interface PageProps {
@@ -36,11 +39,11 @@ export async function generateMetadata({
     return { title: projectPage.notFoundTitle };
   }
 
-  return {
+  return pageMetadata({
     title: `${project.title} — ${project.client}`,
     description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
-  };
+    path: `/work/${project.slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps) {
@@ -66,6 +69,13 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <article>
+      <JsonLd data={projectJsonLd(project)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: workPage.label, path: "/work" },
+          { name: project.title, path: `/work/${project.slug}` },
+        ])}
+      />
       <section className="hero-offset pb-12">
         <Container>
           <SectionLabel meta={project.category}>

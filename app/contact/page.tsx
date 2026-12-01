@@ -8,12 +8,13 @@ import { LiveClock } from "@/components/ui/live-clock";
 import { StatusDot } from "@/components/ui/status-dot";
 import { contactPage } from "@/config/contact";
 import { siteConfig, socials } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: contactPage.label,
   description: contactPage.metaDescription(siteConfig.replyTime),
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

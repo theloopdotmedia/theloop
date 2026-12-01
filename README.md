@@ -42,6 +42,8 @@ It loads only after a visitor accepts the cookie banner.
 | `components/`      | `ui/` primitives, `motion/`, `layout/`, `sections/`      |
 | `config/`          | All copy and data, one file per page plus shared `ui.ts` |
 | `lib/brand.ts`     | Logo geometry, the single source for every rendering     |
+| `lib/seo.ts`       | Page metadata helper and JSON-LD (schema.org) builders   |
+| `lib/og.tsx`       | Share-card and app-icon renderer for `opengraph-image`s  |
 | `app/api/contact/` | Contact endpoint: wire to email, CRM or Slack here       |
 
 To edit content, change `config/` only. Projects in `config/projects.ts`

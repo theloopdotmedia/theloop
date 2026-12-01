@@ -8,33 +8,50 @@ import { Cursor } from "@/components/motion/cursor";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { CookieConsent } from "@/components/ui/cookie-consent";
+import { JsonLd } from "@/components/ui/json-ld";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { siteConfig, socials } from "@/config/site";
+import { founder } from "@/config/about";
+import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
+import { brandHex } from "@/lib/og";
+import { openGraphBase, siteJsonLd } from "@/lib/seo";
 import { themeInitScript } from "@/lib/theme";
 
 const title = `${siteConfig.name} — ${siteConfig.positioning}`;
+const titleTemplate = `%s — ${siteConfig.name}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: title,
-    template: `%s — ${siteConfig.name}`,
-  },
+  title: { default: title, template: titleTemplate },
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
-  openGraph: {
-    title,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    type: "website",
-    locale: "en_US",
+  applicationName: siteConfig.name,
+  authors: [{ name: founder.name, url: founder.link.href }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    // Let search show the large share images and full snippets.
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  openGraph: {
+    ...openGraphBase,
+    title: { default: title, template: titleTemplate },
+    description: siteConfig.description,
+    url: "/",
+  },
+  // Title, description and image fill in from each page's Open Graph.
   twitter: {
     card: "summary_large_image",
-    title,
-    description: siteConfig.description,
+    site: siteConfig.socials.x.handle,
     creator: siteConfig.socials.x.handle,
   },
   alternates: { canonical: "/" },
@@ -42,25 +59,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1efea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+    { media: "(prefers-color-scheme: light)", color: brandHex.paper },
+    { media: "(prefers-color-scheme: dark)", color: brandHex.ink },
   ],
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/logo.svg`,
-  email: siteConfig.email,
-  description: siteConfig.description,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: siteConfig.location.city,
-    addressCountry: siteConfig.location.country,
-  },
-  sameAs: socials.map((social) => social.href),
 };
 
 export default function RootLayout({
@@ -72,12 +73,7 @@ export default function RootLayout({
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
+        <JsonLd data={siteJsonLd} />
         <MotionProvider>
           <SmoothScroll>
             <Header />

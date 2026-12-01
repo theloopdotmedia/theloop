@@ -13,13 +13,14 @@ import { Stat } from "@/components/ui/stat";
 import { aboutPage, founder, howWeWork, story, values } from "@/config/about";
 import { siteConfig } from "@/config/site";
 import { principles, stats } from "@/config/studio";
+import { pageMetadata } from "@/lib/seo";
 import { pad } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: aboutPage.label,
   description: aboutPage.metaDescription,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

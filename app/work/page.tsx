@@ -6,13 +6,14 @@ import { WorkIndex } from "@/components/sections/work-index";
 import { Container } from "@/components/ui/container";
 import { projects, workPage } from "@/config/projects";
 import { ui } from "@/config/ui";
+import { pageMetadata } from "@/lib/seo";
 import { pad } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: workPage.label,
   description: workPage.metaDescription,
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
