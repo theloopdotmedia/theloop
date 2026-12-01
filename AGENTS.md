@@ -8,14 +8,14 @@ it too.
 ## Commands
 
 ```bash
-npm run dev          # local server
-npm run lint         # ESLint (must pass)
-npm run typecheck    # tsc --noEmit (must pass)
-npm run format       # Prettier + Tailwind class sorting
-npm run build        # run before calling routing/metadata work done
+pnpm dev             # local server
+pnpm lint            # ESLint (must pass)
+pnpm typecheck       # tsc --noEmit (must pass)
+pnpm format          # Prettier + Tailwind class sorting
+pnpm build           # run before calling routing/metadata work done
 ```
 
-Use npm (package-lock.json is the source of truth). Don't add dependencies
+Use pnpm (pnpm-lock.yaml is the source of truth). Don't add dependencies
 without asking.
 
 ## Where things live
@@ -89,7 +89,7 @@ These rules apply `BRAND.md` to the code.
 
 ## Workflow
 
-- Run `npm run lint && npm run typecheck` before you finish. Fix the issues;
+- Run `pnpm lint && pnpm typecheck` before you finish. Fix the issues;
   don't suppress rules.
 - Use Conventional Commits (`feat(home): …`, `fix(logo): …`), enforced by
   commitlint. Work on `dev` and open PRs into `main`.

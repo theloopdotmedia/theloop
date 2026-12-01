@@ -13,26 +13,26 @@
   <img src="https://img.shields.io/badge/React-19-0A0A0B?style=flat-square&logo=react&logoColor=F1EFEA" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-strict-0A0A0B?style=flat-square&logo=typescript&logoColor=F1EFEA" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind-v4-0A0A0B?style=flat-square&logo=tailwindcss&logoColor=F1EFEA" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/Motion-12-0A0A0B?style=flat-square&logo=framer&logoColor=F1EFEA" alt="Motion" />
+  <img src="https://img.shields.io/badge/Motion-14-0A0A0B?style=flat-square&logo=framer&logoColor=F1EFEA" alt="Motion" />
   <img src="https://img.shields.io/badge/commits-conventional-0A0A0B?style=flat-square&logo=conventionalcommits&logoColor=F1EFEA" alt="Conventional Commits" />
 </p>
 
 ## Quick start
 
 ```bash
-npm install
-npm run dev   # http://localhost:3000
+pnpm install
+pnpm dev   # http://localhost:3000
 ```
 
 Set `NEXT_PUBLIC_GA_ID` (e.g. in `.env.local`) to turn on Google Analytics.
 It loads only after a visitor accepts the cookie banner.
 
-| Command                        | What it does                            |
-| ------------------------------ | --------------------------------------- |
-| `npm run build` · `start`      | Production build and serve              |
-| `npm run lint` · `typecheck`   | ESLint and `tsc` (both must pass)       |
-| `npm run format`               | Prettier with Tailwind class sorting    |
-| `npm run commit` · `changelog` | Guided commit and `CHANGELOG.md` update |
+| Command                   | What it does                         |
+| ------------------------- | ------------------------------------ |
+| `pnpm build` · `start`    | Production build and serve           |
+| `pnpm lint` · `typecheck` | ESLint and `tsc` (both must pass)    |
+| `pnpm format`             | Prettier with Tailwind class sorting |
+| `pnpm changelog`          | Update `CHANGELOG.md` from commits   |
 
 ## Where things live
 
