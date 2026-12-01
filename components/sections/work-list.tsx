@@ -93,7 +93,7 @@ export function WorkList({ projects }: { projects: ProjectSummary[] }) {
                 "w-[min(30vw,26rem)]",
               )}
             >
-              <ProjectCover project={active} showTitle={false} />
+              <ProjectCover project={active} showTitle={false} sizes="26rem" />
             </m.div>
           ) : null}
         </AnimatePresence>

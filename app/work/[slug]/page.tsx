@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitText } from "@/components/motion/split-text";
 import { Cta } from "@/components/sections/cta";
+import { ProjectGallery } from "@/components/sections/project-gallery";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ProjectCover } from "@/components/ui/project-cover";
@@ -101,6 +103,22 @@ export default async function ProjectPage({ params }: PageProps) {
           >
             {project.summary}
           </p>
+          {project.url ? (
+            <div
+              className="fade-in mt-10"
+              style={{ "--delay": "0.6s" } as React.CSSProperties}
+            >
+              <Button
+                href={project.url}
+                variant="secondary"
+                arrow="up-right"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {projectPage.link(project.url)}
+              </Button>
+            </div>
+          ) : null}
         </Container>
       </section>
 
@@ -111,7 +129,7 @@ export default async function ProjectPage({ params }: PageProps) {
             { "--duration": "1.2s", "--delay": "0.6s" } as React.CSSProperties
           }
         >
-          <ProjectCover project={project} />
+          <ProjectCover project={project} preload />
         </div>
 
         <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-b border-border pb-10 lg:grid-cols-4">
@@ -139,12 +157,9 @@ export default async function ProjectPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <Container>
-        <div className="grid gap-4 md:grid-cols-2">
-          <ProjectCover project={project} variant={1} showTitle={false} />
-          <ProjectCover project={project} variant={2} showTitle={false} />
-        </div>
-      </Container>
+      {project.gallery.length > 0 ? (
+        <ProjectGallery images={project.gallery} />
+      ) : null}
 
       <section className="py-20 sm:py-32">
         <Container>
@@ -185,6 +200,7 @@ export default async function ProjectPage({ params }: PageProps) {
               project={next}
               showTitle={false}
               zoom
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="lg:col-span-5"
             />
           </Link>

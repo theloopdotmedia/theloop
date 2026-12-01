@@ -106,7 +106,7 @@ export const termsOfUse: LegalDocument = {
     {
       title: "Case studies",
       body: [
-        "Project names and details on this site are illustrative. Results depend on each project and aren't a promise of what we'll deliver for you.",
+        "Results depend on each project and aren't a promise of what we'll deliver for you.",
       ],
     },
     {

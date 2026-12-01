@@ -25,3 +25,7 @@ export function headlineSegments({
     ? [{ text: headline }, { text: headlineDim, tone: "dim" }]
     : [{ text: headline }];
 }
+
+/** Contentful serves asset URLs without a scheme; next/image needs one. */
+export const assetUrl = (url: string) =>
+  url.startsWith("//") ? `https:${url}` : url;

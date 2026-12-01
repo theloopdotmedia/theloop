@@ -12,7 +12,6 @@ export const ui = {
   startProject: "Start a project",
   seeWork: "See work",
   allWork: "All work",
-  illustrative: "Names and details are illustrative.",
   backToTop: "Back to top",
   themeToggle: "Toggle light and dark theme",
   cursor: { view: "View", next: "Next" },
