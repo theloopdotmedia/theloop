@@ -24,6 +24,9 @@ npm install
 npm run dev   # http://localhost:3000
 ```
 
+Set `NEXT_PUBLIC_GA_ID` (e.g. in `.env.local`) to turn on Google Analytics.
+It loads only after a visitor accepts the cookie banner.
+
 | Command                        | What it does                            |
 | ------------------------------ | --------------------------------------- |
 | `npm run build` · `start`      | Production build and serve              |

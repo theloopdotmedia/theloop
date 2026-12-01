@@ -22,6 +22,16 @@ export const siteConfig = {
   status: "Booking Q1 2027",
   /** Typical reply time promised on the contact page. */
   replyTime: "two business days",
+  /** GA4 measurement ID. Unset means no analytics and no cookie banner. */
+  gaId: process.env.NEXT_PUBLIC_GA_ID,
+  cookies: {
+    label: "Cookies",
+    message:
+      "We use Google Analytics to see which pages work. It only loads if you say yes.",
+    accept: "Accept",
+    decline: "Decline",
+    settings: "Cookie settings",
+  },
   socials: {
     instagram: {
       label: "Instagram",

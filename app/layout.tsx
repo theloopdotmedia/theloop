@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/header";
 import { Cursor } from "@/components/motion/cursor";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
+import { CookieConsent } from "@/components/ui/cookie-consent";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { siteConfig } from "@/config/site";
 
@@ -126,6 +127,7 @@ export default function RootLayout({
             <Footer />
             <ScrollProgress />
             <Cursor />
+            <CookieConsent />
           </SmoothScroll>
         </MotionProvider>
       </body>

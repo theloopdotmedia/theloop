@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { BackToTop } from "@/components/layout/back-to-top";
+import { CookieSettings } from "@/components/layout/cookie-settings";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { LiveClock, StatusDot } from "@/components/ui/live-clock";
@@ -106,7 +107,10 @@ export function Footer() {
           <p className="hidden md:block">
             Smart by content. Always in the loop.
           </p>
-          <BackToTop />
+          <div className="flex items-center gap-6">
+            <CookieSettings />
+            <BackToTop />
+          </div>
         </div>
       </Container>
     </footer>
