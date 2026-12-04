@@ -50,7 +50,7 @@ export function WorkList({ projects }: { projects: ProjectSummary[] }) {
               <span className="col-span-2 label text-dim sm:col-span-1">
                 {pad(index + 1)}
               </span>
-              <h3 className="col-span-10 text-[clamp(2rem,5.6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.05em] transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-3 sm:col-span-6">
+              <h3 className="col-span-10 text-[clamp(2rem,5.6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.05em] transition-[translate] duration-500 ease-out-expo group-hover:translate-x-3 sm:col-span-6">
                 {project.title}
                 <span
                   aria-hidden
